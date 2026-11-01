@@ -1,38 +1,29 @@
+# Data and outputs
+data/
+Output/
+_archive/
+
 # Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Virtual environments
-stellar/
+# Filetypes
+*.parquet
+*.csv
+*.zip
+
+# Virtual environments & local files
+.venv/
 venv/
-env/
 Lib/
 Scripts/
-include/
+Include/
 share/
 pyvenv.cfg
-
-# Jupyter / temp
-.ipynb_checkpoints/
+stellar/
 TempChunks/
-etc/jupyter/
-# Data & outputs
-data/*.csv
-*.parquet
-*.csv~
-dataset_creation_log.txt
-view.pdf
-data/processed/*.zip
-
-# Scratch / personal
-111.py
-INFORMATION.txt
-
-# OS
+etc/
 .DS_Store
-
-# Remove devcontainer folder
-.devcontainer/
 Thumbs.db

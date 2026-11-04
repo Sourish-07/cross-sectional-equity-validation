@@ -18,8 +18,9 @@ def build_weights(
     - Normalizes by gross exposure: denom = sum(|w_raw|) + 1e-12
     - Clips weights to [-max_weight, max_weight]
     """
-    demeaned = df.groupby("date")[pred_col].transform(lambda x: x - x.mean())
-    denom = df.groupby("date")[pred_col].transform(lambda x: (x - x.mean()).abs().sum() + 1e-12)
+    mean_val = df.groupby("date")[pred_col].transform("mean")
+    demeaned = df[pred_col] - mean_val
+    denom = demeaned.abs().groupby(df["date"]).transform("sum") + 1e-12
     weights = (demeaned / denom).clip(-max_weight, max_weight)
     return weights
 
@@ -90,9 +91,8 @@ def compute_daily_returns(
     turnover: Optional[pd.Series] = None,
 ) -> pd.Series:
     """Computes daily gross and net portfolio returns."""
-    gross = df.groupby("date").apply(
-        lambda x: np.sum(x[weight_col] * x[ret_col]), include_groups=False
-    ).sort_index()
+    prod = df[weight_col] * df[ret_col]
+    gross = prod.groupby(df["date"]).sum().sort_index()
 
     if cost_per_turnover > 0.0:
         if turnover is None:
@@ -140,3 +140,4 @@ def stream_portfolio_sharpe(
     if len(gross) < 5 or gross.std(ddof=1) == 0:
         return np.nan
     return float(np.sqrt(trading_days) * gross.mean() / gross.std(ddof=1))
+

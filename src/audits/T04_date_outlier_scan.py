@@ -21,13 +21,16 @@ def run_t04(universe: str) -> None:
     df = pd.read_parquet(feat_path, columns=["date", "ret_fwd"])
     df["date"] = pd.to_datetime(df["date"])
 
-    # Group by date
+    df["gt_30"] = (df["ret_fwd"].abs() > 0.30).astype("float32")
+    df["gt_50"] = (df["ret_fwd"].abs() > 0.50).astype("float32")
+
+    # Group by date vectorized
     g = df.groupby("date")
     date_stats = pd.DataFrame({
         "count": g["ret_fwd"].count(),
         "mean_ret": g["ret_fwd"].mean(),
-        "share_gt_30": g["ret_fwd"].apply(lambda x: (x.abs() > 0.30).mean()),
-        "share_gt_50": g["ret_fwd"].apply(lambda x: (x.abs() > 0.50).mean()),
+        "share_gt_30": g["gt_30"].mean(),
+        "share_gt_50": g["gt_50"].mean(),
     })
 
     # Find March 2020 peak
@@ -98,3 +101,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t04(args.universe)
+

@@ -149,3 +149,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t27(args.universe)
+

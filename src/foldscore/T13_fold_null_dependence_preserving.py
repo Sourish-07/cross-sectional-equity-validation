@@ -25,7 +25,13 @@ def run_t13(universe: str, n_draws: int = 2000) -> None:
 
     df_pred = pd.read_parquet(preds_path)
     df_feat = pd.read_parquet(feat_path, columns=["date", "ticker", "ret_fwd"])
-    df = pd.merge(df_pred, df_feat, on=["date", "ticker"]).sort_values("date").reset_index(drop=True)
+    if len(df_pred) == len(df_feat) and (df_pred["date"].values == df_feat["date"].values).all() and (df_pred["ticker"].values == df_feat["ticker"].values).all():
+        df = df_pred
+        df["ret_fwd"] = df_feat["ret_fwd"].values
+    else:
+        df = pd.merge(df_pred, df_feat, on=["date", "ticker"])
+    if not df["date"].is_monotonic_increasing:
+        df = df.sort_values("date").reset_index(drop=True)
 
     df["w"] = build_weights(df)
     daily = compute_daily_returns(df).dropna()
@@ -34,21 +40,24 @@ def run_t13(universe: str, n_draws: int = 2000) -> None:
     r = daily.values.astype("float64")
     T = len(r)
 
-    splits = list(get_cpcv_splits(df["date"], n_splits=20, embargo_days=EMBARGO_DAYS))
+    embargo = pd.Timedelta(days=EMBARGO_DAYS)
     tr_masks = []
     te_masks = []
-    for tr_idx, te_idx in splits:
-        d_tr = pd.Index(df["date"].iloc[tr_idx].unique()).intersection(dates)
-        d_te = pd.Index(df["date"].iloc[te_idx].unique()).intersection(dates)
-        m_tr = np.zeros(T, dtype=bool)
-        m_te = np.zeros(T, dtype=bool)
-        m_tr[pos_map.loc[d_tr].values] = True
-        m_te[pos_map.loc[d_te].values] = True
-        tr_masks.append(m_tr)
-        te_masks.append(m_te)
+    for tr_idx, te_idx in get_cpcv_splits(df["date"], n_splits=20, embargo_days=EMBARGO_DAYS):
+        te_dates = pd.Index(df["date"].iloc[te_idx].unique()).intersection(dates)
+        min_te = te_dates.min()
+        max_te = te_dates.max()
+        m_te = (dates >= min_te) & (dates <= max_te)
+        m_tr = (dates < min_te - embargo) | (dates > max_te + embargo)
+        tr_masks.append(m_tr.values if hasattr(m_tr, "values") else m_tr)
+        te_masks.append(m_te.values if hasattr(m_te, "values") else m_te)
+        del tr_idx, te_idx
 
     TR = np.array(tr_masks, dtype="float64")
     TE = np.array(te_masks, dtype="float64")
+    del df, df_pred, df_feat
+    import gc
+    gc.collect()
     ANN = np.sqrt(252)
 
     def calc_sharpes(ret_series, masks):

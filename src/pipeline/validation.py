@@ -40,3 +40,4 @@ def get_cpcv_splits(
         train_mask = ~test_mask & ~embargo_mask
 
         yield np.where(train_mask)[0], np.where(test_mask)[0]
+

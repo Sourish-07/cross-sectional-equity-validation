@@ -107,3 +107,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], default="etf")
     args = parser.parse_args()
     generate_g01(args.universe)
+

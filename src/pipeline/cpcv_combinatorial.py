@@ -51,3 +51,4 @@ def get_combinatorial_cpcv_splits(
 def count_combinations(n_blocks: int = 10, k_test_blocks: int = 2) -> int:
     """Returns number of CPCV combinations C(n_blocks, k_test_blocks)."""
     return comb(n_blocks, k_test_blocks)
+

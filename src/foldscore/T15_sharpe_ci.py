@@ -22,11 +22,20 @@ def run_t15(universe: str, n_boot: int = 2000) -> None:
 
     df_pred = pd.read_parquet(preds_path)
     df_feat = pd.read_parquet(feat_path, columns=["date", "ticker", "ret_fwd"])
-    df = pd.merge(df_pred, df_feat, on=["date", "ticker"]).sort_values("date").reset_index(drop=True)
+    if len(df_pred) == len(df_feat) and (df_pred["date"].values == df_feat["date"].values).all() and (df_pred["ticker"].values == df_feat["ticker"].values).all():
+        df = df_pred
+        df["ret_fwd"] = df_feat["ret_fwd"].values
+    else:
+        df = pd.merge(df_pred, df_feat, on=["date", "ticker"])
+    if not df["date"].is_monotonic_increasing:
+        df = df.sort_values("date").reset_index(drop=True)
 
     df["w"] = build_weights(df)
     daily = compute_daily_returns(df).dropna()
     r = daily.values.astype("float64")
+    del df, df_pred, df_feat
+    import gc
+    gc.collect()
     T = len(r)
     ANN = np.sqrt(252)
 
@@ -120,3 +129,4 @@ if __name__ == "__main__":
     parser.add_argument("--n-boot", type=int, default=2000)
     args = parser.parse_args()
     run_t15(args.universe, n_boot=args.n_boot)
+

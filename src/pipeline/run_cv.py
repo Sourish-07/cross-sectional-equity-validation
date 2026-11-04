@@ -96,7 +96,17 @@ def run_cv_streaming(
     y_path = work_dir / "y.npy"
     dates_path = work_dir / "dates.npy"
 
-    if not (x_path.exists() and y_path.exists() and dates_path.exists()):
+    cache_valid = False
+    if x_path.exists() and y_path.exists() and dates_path.exists():
+        try:
+            x_test = np.load(x_path, mmap_mode="r")
+            dates_test = np.load(dates_path, mmap_mode="r")
+            if x_test.shape == (n, 8) and dates_test.shape == (n,):
+                cache_valid = True
+        except Exception:
+            cache_valid = False
+
+    if not cache_valid:
         x = np.lib.format.open_memmap(x_path, mode="w+", dtype="float32", shape=(n, 8))
         y = np.lib.format.open_memmap(y_path, mode="w+", dtype="int8", shape=(n,))
         dates = np.lib.format.open_memmap(dates_path, mode="w+", dtype="int64", shape=(n,))
@@ -115,8 +125,16 @@ def run_cv_streaming(
         y = np.load(y_path, mmap_mode="r")
         dates = np.load(dates_path, mmap_mode="r")
 
-    ret_path = work_dir / "ret_fwd.npy"
-    if not ret_path.exists():
+    ret_cache_valid = False
+    if ret_path.exists():
+        try:
+            ret_test = np.load(ret_path, mmap_mode="r")
+            if ret_test.shape == (n,):
+                ret_cache_valid = True
+        except Exception:
+            ret_cache_valid = False
+
+    if not ret_cache_valid:
         ret = np.lib.format.open_memmap(ret_path, mode="w+", dtype="float32", shape=(n,))
         pos = 0
         for batch in pf.iter_batches(batch_size=200_000, columns=["ret_fwd"]):
@@ -245,3 +263,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

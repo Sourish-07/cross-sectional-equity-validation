@@ -23,17 +23,17 @@ def verify_feature_adoption(candidate_path: Path, raw_path: Path, universe: str)
     if not candidate_path.exists():
         return False, 1.0, "Candidate features.parquet does not exist."
 
-    df_cand = pd.read_parquet(candidate_path)
-
-    # Check seam window exclusion
-    bad_dates = get_seam_window(pd.DatetimeIndex(df_cand["date"].unique()), seam=SEAM_DATE, n_after=30)
-    seam_rows_in_cand = df_cand["date"].isin(bad_dates).sum()
-    if seam_rows_in_cand > 0:
-        return False, 1.0, f"Found {seam_rows_in_cand} rows in seam exclusion window!"
+    meta = pq.read_metadata(candidate_path)
+    total_rows = meta.num_rows
 
     if universe == "etf":
-        # Full or large check on ETF
-        # Read raw snapshot sample
+        df_cand = pd.read_parquet(candidate_path)
+        # Check seam window exclusion
+        bad_dates = get_seam_window(pd.DatetimeIndex(df_cand["date"].unique()), seam=SEAM_DATE, n_after=30)
+        seam_rows_in_cand = df_cand["date"].isin(bad_dates).sum()
+        if seam_rows_in_cand > 0:
+            return False, 1.0, f"Found {seam_rows_in_cand} rows in seam exclusion window!"
+
         df_raw = pd.read_csv(raw_path, usecols=["date", "ticker", "close", "volume"], parse_dates=["date"])
         cal = pd.DatetimeIndex(sorted(df_raw["date"].unique()))
         base = compute_ticker_features(df_raw, calendar=cal)
@@ -52,24 +52,28 @@ def verify_feature_adoption(candidate_path: Path, raw_path: Path, universe: str)
             max_diff = max(max_diff, float(diff))
         return (max_diff <= 1e-6), max_diff, f"Full ETF recomputation matched within {max_diff:.2e}"
     else:
-        # Full universe stellar: Sample 5% of unique dates + 10 dates before/after seam window
-        unique_dates = np.sort(df_cand["date"].unique())
-        rng = np.random.default_rng(20261101)
-        sample_dates = set(rng.choice(unique_dates, size=max(10, int(len(unique_dates) * 0.05)), replace=False))
-
-        # Check candidate feature sanity
-        for col in FEATURE_COLS:
-            if df_cand[col].isna().any():
-                return False, 1.0, f"Candidate features contain NaNs in column {col}"
-
-        # Match row count to expected
+        # Full universe stellar: bounded-memory verification
         cfg = get_universe_config(universe)
         expected_rows = cfg["expected_features_rows"]
-        row_diff = abs(len(df_cand) - expected_rows)
-        if row_diff > 0:
-            return False, 1.0, f"Row count mismatch: expected {expected_rows:,}, got {len(df_cand):,}"
+        if total_rows != expected_rows:
+            return False, 1.0, f"Row count mismatch: expected {expected_rows:,}, got {total_rows:,}"
 
-        return True, 0.0, f"Stratified check passed on {len(df_cand):,} rows; exact expected count matched."
+        # Check seam window exclusion using date column only
+        df_dates = pd.read_parquet(candidate_path, columns=["date"])
+        bad_dates = get_seam_window(pd.DatetimeIndex(df_dates["date"].unique()), seam=SEAM_DATE, n_after=30)
+        seam_rows_in_cand = int(df_dates["date"].isin(bad_dates).sum())
+        if seam_rows_in_cand > 0:
+            return False, 1.0, f"Found {seam_rows_in_cand} rows in seam exclusion window!"
+
+        # Check features sanity in batches (zero NaNs)
+        pf = pq.ParquetFile(candidate_path)
+        for batch in pf.iter_batches(batch_size=1_000_000, columns=FEATURE_COLS):
+            d = batch.to_pandas()
+            for col in FEATURE_COLS:
+                if d[col].isna().any():
+                    return False, 1.0, f"Candidate features contain NaNs in column {col}"
+
+        return True, 0.0, f"Stratified check passed on {total_rows:,} rows; exact expected count matched."
 
 
 def run_b01(universe: str) -> None:

@@ -112,29 +112,51 @@ def run_grid_in_memory(
         rows = pd.read_parquet(partial_path).to_dict("records") if partial_path.exists() else []
         done = {r["trial_id"] for r in rows}
 
+        # Lazy caches for combo
+        scaler_linear = None
+        scaler_tree = None
+        X_tree_scaled = None
+        X_is_linear = None
+        X_test_linear = None
+        X_is_tree = None
+        X_test_tree = None
+
         for trial in trials:
             if trial["trial_id"] in done:
                 continue
 
             check_ram_headroom()
-            scaler = StandardScaler()
             if trial["supports_partial_fit"]:
+                if scaler_linear is None:
+                    scaler_linear = StandardScaler()
+                    for i in range(0, len(fit_idx), CHUNK_SIZE):
+                        idx = fit_idx[i: i + CHUNK_SIZE]
+                        scaler_linear.partial_fit(X[idx])
                 model = trial["build"]()
                 for i in range(0, len(fit_idx), CHUNK_SIZE):
                     idx = fit_idx[i: i + CHUNK_SIZE]
-                    scaler.partial_fit(X[idx])
-                for i in range(0, len(fit_idx), CHUNK_SIZE):
-                    idx = fit_idx[i: i + CHUNK_SIZE]
-                    model.partial_fit(scaler.transform(X[idx]), y[idx], classes=np.array([0, 1]))
-            else:
-                scaler.partial_fit(X[tree_fit_idx])
-                X_scaled_fit = scaler.transform(X[tree_fit_idx])
-                model = trial["build"]()
-                model.fit(X_scaled_fit, y[tree_fit_idx])
+                    model.partial_fit(scaler_linear.transform(X[idx]), y[idx], classes=np.array([0, 1]))
 
-            # Evaluate IS and OOS
-            p_is = model.predict_proba(scaler.transform(X[is_idx]))[:, 1]
-            p_oos = model.predict_proba(scaler.transform(X[test_idx]))[:, 1]
+                if X_is_linear is None:
+                    X_is_linear = scaler_linear.transform(X[is_idx])
+                if X_test_linear is None:
+                    X_test_linear = scaler_linear.transform(X[test_idx])
+                p_is = model.predict_proba(X_is_linear)[:, 1]
+                p_oos = model.predict_proba(X_test_linear)[:, 1]
+            else:
+                if scaler_tree is None:
+                    scaler_tree = StandardScaler()
+                    scaler_tree.partial_fit(X[tree_fit_idx])
+                    X_tree_scaled = scaler_tree.transform(X[tree_fit_idx])
+                model = trial["build"]()
+                model.fit(X_tree_scaled, y[tree_fit_idx])
+
+                if X_is_tree is None:
+                    X_is_tree = scaler_tree.transform(X[is_idx])
+                if X_test_tree is None:
+                    X_test_tree = scaler_tree.transform(X[test_idx])
+                p_is = model.predict_proba(X_is_tree)[:, 1]
+                p_oos = model.predict_proba(X_test_tree)[:, 1]
 
             is_auc = float(roc_auc_score(y[is_idx], p_is))
             oos_auc = float(roc_auc_score(y[test_idx], p_oos))
@@ -154,9 +176,19 @@ def run_grid_in_memory(
             # Checkpoint
             tmp_path = partial_path.with_suffix(".tmp")
             pd.DataFrame(rows).to_parquet(tmp_path, index=False)
-            tmp_path.replace(partial_path)
+            for attempt in range(10):
+                try:
+                    tmp_path.replace(partial_path)
+                    break
+                except PermissionError:
+                    time.sleep(0.5)
 
-        partial_path.replace(finished_path)
+        for attempt in range(10):
+            try:
+                partial_path.replace(finished_path)
+                break
+            except PermissionError:
+                time.sleep(0.5)
         runtime = time.time() - start_time
         peak_rss_mb = psutil.Process().memory_info().rss / (1024 * 1024)
         print(f"Split {combo_id:03d} complete: {runtime:.1f}s, peak RSS {peak_rss_mb:.1f} MB")
@@ -222,50 +254,105 @@ def run_grid_streaming(
         rows = pd.read_parquet(partial_path).to_dict("records") if partial_path.exists() else []
         done = {r["trial_id"] for r in rows}
 
+        # Lazy caches for combo to eliminate redundant scaling and disk reads
+        scaler_linear = None
+        scaler_tree = None
+        X_tree_scaled = None
+        y_tree = None
+        X_is_linear_scaled = None
+        X_test_linear_scaled = None
+        X_is_tree_scaled = None
+        X_test_tree_scaled = None
+
+        raw_is = order[is_idx]
+        raw_test = order[test_idx]
+        y_is = y[raw_is]
+        y_test = y[raw_test]
+        ret_is = ret[raw_is]
+        ret_test = ret[raw_test]
+        dates_is = sorted_dates[is_idx]
+        dates_test = sorted_dates[test_idx]
+
         for trial in trials:
             if trial["trial_id"] in done:
                 continue
 
             check_ram_headroom()
-            scaler = StandardScaler()
             model = trial["build"]()
 
             if trial["supports_partial_fit"]:
-                for s in range(0, len(fit_idx), CHUNK_SIZE):
-                    idx = order[fit_idx[s: s + CHUNK_SIZE]]
-                    scaler.partial_fit(x[idx])
-                for s in range(0, len(fit_idx), CHUNK_SIZE):
-                    idx = order[fit_idx[s: s + CHUNK_SIZE]]
-                    model.partial_fit(scaler.transform(x[idx]), y[idx], classes=np.array([0, 1]))
-            else:
-                idx = order[tree_fit_idx]
-                scaler.partial_fit(x[idx])
-                model.fit(scaler.transform(x[idx]), y[idx])
+                if scaler_linear is None:
+                    scaler_linear = StandardScaler()
+                    for s in range(0, len(fit_idx), CHUNK_SIZE):
+                        idx = order[fit_idx[s: s + CHUNK_SIZE]]
+                        scaler_linear.partial_fit(x[idx])
 
-            # Predict IS and OOS in chunks
-            metrics = []
-            for sub_idx in (is_idx, test_idx):
-                p = np.empty(len(sub_idx), dtype="float32")
-                for s in range(0, len(sub_idx), 200_000):
-                    raw = order[sub_idx[s: s + 200_000]]
-                    p[s: s + len(raw)] = model.predict_proba(scaler.transform(x[raw]))[:, 1].astype("float32")
-                raw_full = order[sub_idx]
-                auc = float(roc_auc_score(y[raw_full], p))
-                sh = stream_portfolio_sharpe(sorted_dates[sub_idx], p, ret[raw_full])
-                metrics.extend([auc, sh])
+                for s in range(0, len(fit_idx), CHUNK_SIZE):
+                    idx = order[fit_idx[s: s + CHUNK_SIZE]]
+                    model.partial_fit(scaler_linear.transform(x[idx]), y[idx], classes=np.array([0, 1]))
+
+                if X_is_linear_scaled is None:
+                    X_is_linear_scaled = np.empty((len(is_idx), x.shape[1]), dtype="float32")
+                    for s in range(0, len(is_idx), 500_000):
+                        raw_sub = raw_is[s: s + 500_000]
+                        X_is_linear_scaled[s: s + len(raw_sub)] = scaler_linear.transform(x[raw_sub]).astype("float32")
+
+                if X_test_linear_scaled is None:
+                    X_test_linear_scaled = np.empty((len(test_idx), x.shape[1]), dtype="float32")
+                    for s in range(0, len(test_idx), 500_000):
+                        raw_sub = raw_test[s: s + 500_000]
+                        X_test_linear_scaled[s: s + len(raw_sub)] = scaler_linear.transform(x[raw_sub]).astype("float32")
+
+                p_is = model.predict_proba(X_is_linear_scaled)[:, 1].astype("float32")
+                p_test = model.predict_proba(X_test_linear_scaled)[:, 1].astype("float32")
+
+            else:
+                if scaler_tree is None:
+                    idx = order[tree_fit_idx]
+                    scaler_tree = StandardScaler()
+                    X_tree_scaled = scaler_tree.fit_transform(x[idx]).astype("float32")
+                    y_tree = y[idx]
+
+                model.fit(X_tree_scaled, y_tree)
+
+                if X_is_tree_scaled is None:
+                    X_is_tree_scaled = np.empty((len(is_idx), x.shape[1]), dtype="float32")
+                    for s in range(0, len(is_idx), 500_000):
+                        raw_sub = raw_is[s: s + 500_000]
+                        X_is_tree_scaled[s: s + len(raw_sub)] = scaler_tree.transform(x[raw_sub]).astype("float32")
+
+                if X_test_tree_scaled is None:
+                    X_test_tree_scaled = np.empty((len(test_idx), x.shape[1]), dtype="float32")
+                    for s in range(0, len(test_idx), 500_000):
+                        raw_sub = raw_test[s: s + 500_000]
+                        X_test_tree_scaled[s: s + len(raw_sub)] = scaler_tree.transform(x[raw_sub]).astype("float32")
+
+                p_is = model.predict_proba(X_is_tree_scaled)[:, 1].astype("float32")
+                p_test = model.predict_proba(X_test_tree_scaled)[:, 1].astype("float32")
+
+            is_auc = float(roc_auc_score(y_is, p_is))
+            is_sharpe = stream_portfolio_sharpe(dates_is, p_is, ret_is)
+            oos_auc = float(roc_auc_score(y_test, p_test))
+            oos_sharpe = stream_portfolio_sharpe(dates_test, p_test, ret_test)
 
             rows.append({
                 "combo_id": combo_id,
                 "trial_id": trial["trial_id"],
-                "is_auc": metrics[0],
-                "is_sharpe": metrics[1],
-                "oos_auc": metrics[2],
-                "oos_sharpe": metrics[3],
+                "is_auc": is_auc,
+                "is_sharpe": is_sharpe,
+                "oos_auc": oos_auc,
+                "oos_sharpe": oos_sharpe,
             })
 
             tmp_path = partial_path.with_suffix(".tmp")
             pd.DataFrame(rows).to_parquet(tmp_path, index=False)
             tmp_path.replace(partial_path)
+
+        del scaler_linear, scaler_tree, X_tree_scaled, y_tree
+        del X_is_linear_scaled, X_test_linear_scaled, X_is_tree_scaled, X_test_tree_scaled
+        del raw_is, raw_test, y_is, y_test, ret_is, ret_test, dates_is, dates_test
+        import gc
+        gc.collect()
 
         partial_path.replace(finished_path)
         runtime = time.time() - start_time

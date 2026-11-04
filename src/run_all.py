@@ -241,7 +241,7 @@ def run_pipeline(universe: str, force: bool = False) -> None:
         print(f"\n>>> Running [{tid}] {slug} on {universe} ...")
 
         # Build command line
-        cmd = [sys.executable, "-m", module]
+        cmd = [sys.executable, "-u", "-m", module]
         if tid not in ["T00", "U01", "T91"]:  # shared scripts don't take --universe
             cmd.extend(["--universe", universe])
 
@@ -251,6 +251,11 @@ def run_pipeline(universe: str, force: bool = False) -> None:
         last_completed = f"[{tid}] {slug}"
         last_runtime = dur
         print(f"<<< Finished [{tid}] {slug} in {dur:.2f}s with status {last_status}")
+
+        if code != 0 and tid in ["B00", "B01", "B02", "B03"]:
+            print(f"CRITICAL: Heavy build step [{tid}] {slug} failed with exit code {code}. Aborting remaining pipeline.")
+            update_live_status(idx + 1, total_steps, f"[{tid}] {slug}", universe, last_completed, last_runtime, f"ABORTED_ON_{tid}")
+            sys.exit(code)
 
         # Clean memory between heavy jobs
         gc.collect()
@@ -330,3 +335,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

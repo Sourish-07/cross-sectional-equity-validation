@@ -22,15 +22,42 @@ from src.config import MASTER_SEED, get_universe_config, REPO_ROOT
 MAX_REPORT_BYTES = 300 * 1024  # 300 KB limit before truncation
 
 def sha256_file(path: Path) -> str:
-    """Computes SHA-256 digest of a file; returns 'none' if file is missing."""
+    """Computes SHA-256 digest of a file; returns 'none' if file is missing.
+    Uses size/mtime-keyed cache to avoid repeated multi-gigabyte re-hashing.
+    """
     p = Path(path)
     if not p.exists() or p.is_dir():
         return "none"
+    cache_file = REPO_ROOT / "data" / ".sha256_cache.json"
+    cache = {}
+    try:
+        if cache_file.exists():
+            import json
+            cache = json.loads(cache_file.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+
+    stat = p.stat()
+    key = str(p.resolve())
+    if key in cache:
+        entry = cache[key]
+        if entry.get("size") == stat.st_size and entry.get("mtime") == stat.st_mtime:
+            return entry["hash"]
+
     hasher = hashlib.sha256()
     with open(p, "rb") as f:
         while chunk := f.read(1024 * 1024):
             hasher.update(chunk)
-    return hasher.hexdigest()
+    h = hasher.hexdigest()
+
+    cache[key] = {"size": stat.st_size, "mtime": stat.st_mtime, "hash": h}
+    try:
+        import json
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    return h
 
 def sha256_src_tree() -> str:
     """Computes deterministic composite SHA-256 digest across all .py files in src/."""
@@ -218,3 +245,4 @@ def save_report(
 
     print(f"[{status}] Saved report to {primary_path}")
     return primary_path
+

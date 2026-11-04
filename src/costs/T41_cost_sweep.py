@@ -22,7 +22,13 @@ def run_t41(universe: str, n_boot: int = 2000) -> None:
 
     df_pred = pd.read_parquet(preds_path)
     df_feat = pd.read_parquet(feat_path, columns=["date", "ticker", "ret_fwd"])
-    df = pd.merge(df_pred, df_feat, on=["date", "ticker"]).sort_values("date").reset_index(drop=True)
+    if len(df_pred) == len(df_feat) and (df_pred["date"].values == df_feat["date"].values).all() and (df_pred["ticker"].values == df_feat["ticker"].values).all():
+        df = df_pred
+        df["ret_fwd"] = df_feat["ret_fwd"].values
+    else:
+        df = pd.merge(df_pred, df_feat, on=["date", "ticker"])
+    if not df["date"].is_monotonic_increasing:
+        df = df.sort_values("date").reset_index(drop=True)
 
     df["w"] = build_weights(df)
     t_series = compute_turnover(df)
@@ -44,9 +50,14 @@ Cost (bps) | Net Sharpe | 95% Stationary-Bootstrap CI | Annualized Return | Annu
         "mean_daily_turnover": float(t_series.mean())
     }
 
+    gross_daily = compute_daily_returns(df).dropna()
+    del df, df_pred, df_feat
+    import gc
+    gc.collect()
+
     for bps in cost_levels_bps:
         cost_rate = bps / 10_000.0
-        daily_net = compute_daily_returns(df, cost_per_turnover=cost_rate, turnover=t_series).dropna()
+        daily_net = (gross_daily - cost_rate * t_series.reindex(gross_daily.index).fillna(0.0)).dropna()
         r = daily_net.values.astype("float64")
         T = len(r)
 
@@ -104,3 +115,4 @@ if __name__ == "__main__":
     parser.add_argument("--n-boot", type=int, default=2000)
     args = parser.parse_args()
     run_t41(args.universe, n_boot=args.n_boot)
+

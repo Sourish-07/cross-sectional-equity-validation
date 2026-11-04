@@ -22,7 +22,11 @@ def run_t08(universe: str) -> None:
 
     df_pred = pd.read_parquet(preds_path)
     df_feat = pd.read_parquet(feat_path, columns=["date", "ticker", "ret_fwd"])
-    df = pd.merge(df_pred, df_feat, on=["date", "ticker"])
+    if len(df_pred) == len(df_feat) and (df_pred["date"].values == df_feat["date"].values).all() and (df_pred["ticker"].values == df_feat["ticker"].values).all():
+        df = df_pred
+        df["ret_fwd"] = df_feat["ret_fwd"].values
+    else:
+        df = pd.merge(df_pred, df_feat, on=["date", "ticker"])
 
     # Build weights
     df["w"] = build_weights(df, pred_col="pred", max_weight=MAX_WEIGHT)
@@ -91,3 +95,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t08(args.universe)
+

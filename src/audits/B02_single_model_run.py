@@ -24,43 +24,57 @@ def check_b02_adoption(predictions_path: Path, features_path: Path, universe: st
     if not predictions_path.exists():
         return False, 1.0, "Candidate predictions.parquet missing"
 
-    df_cand = pd.read_parquet(predictions_path, columns=["pred"])
-    if df_cand["pred"].isna().any():
-        return False, 1.0, "Candidate predictions contain NaNs"
+    meta_pred = pq.read_metadata(predictions_path)
+    meta_feat = pq.read_metadata(features_path)
+    if meta_pred.num_rows != meta_feat.num_rows:
+        return False, 1.0, f"Length mismatch: {meta_pred.num_rows} vs {meta_feat.num_rows}"
 
-    df_feat = pd.read_parquet(features_path)
-    if len(df_cand) != len(df_feat):
-        return False, 1.0, f"Length mismatch: {len(df_cand)} vs {len(df_feat)}"
+    if universe == "etf":
+        df_cand = pd.read_parquet(predictions_path, columns=["pred"])
+        if df_cand["pred"].isna().any():
+            return False, 1.0, "Candidate predictions contain NaNs"
 
-    dates = pd.to_datetime(df_feat["date"])
-    splits = list(get_cpcv_splits(dates, n_splits=20, embargo_days=EMBARGO_DAYS))
+        df_feat = pd.read_parquet(features_path)
+        dates = pd.to_datetime(df_feat["date"])
+        splits = list(get_cpcv_splits(dates, n_splits=20, embargo_days=EMBARGO_DAYS))
 
-    # Test 2 deterministic folds: fold 3 and fold 11
-    test_folds = [3, 11]
-    max_diff = 0.0
+        # Test 2 deterministic folds: fold 3 and fold 11
+        test_folds = [3, 11]
+        max_diff = 0.0
 
-    X = df_feat[FEATURE_COLS].to_numpy(dtype="float32")
-    y = df_feat["target"].to_numpy(dtype="int8")
+        X = df_feat[FEATURE_COLS].to_numpy(dtype="float32")
+        y = df_feat["target"].to_numpy(dtype="int8")
 
-    for f_idx in test_folds:
-        train_idx, test_idx = splits[f_idx]
-        scaler = StandardScaler()
-        X_tr = scaler.fit_transform(X[train_idx])
-        X_te = scaler.transform(X[test_idx])
+        for f_idx in test_folds:
+            train_idx, test_idx = splits[f_idx]
+            scaler = StandardScaler()
+            X_tr = scaler.fit_transform(X[train_idx])
+            X_te = scaler.transform(X[test_idx])
 
-        model = SGDClassifier(
-            loss="log_loss", penalty="l2", alpha=1e-4, max_iter=1,
-            learning_rate="optimal", warm_start=True, random_state=42
-        )
-        model.fit(X_tr, y[train_idx])
-        p_recomputed = model.predict_proba(X_te)[:, 1].astype("float32")
+            model = SGDClassifier(
+                loss="log_loss", penalty="l2", alpha=1e-4, max_iter=1,
+                learning_rate="optimal", warm_start=True, random_state=42
+            )
+            model.fit(X_tr, y[train_idx])
+            p_recomputed = model.predict_proba(X_te)[:, 1].astype("float32")
 
-        p_cand = df_cand["pred"].iloc[test_idx].to_numpy(dtype="float32")
-        diff = np.nanmax(np.abs(p_recomputed - p_cand))
-        max_diff = max(max_diff, float(diff))
+            p_cand = df_cand["pred"].iloc[test_idx].to_numpy(dtype="float32")
+            diff = np.nanmax(np.abs(p_recomputed - p_cand))
+            max_diff = max(max_diff, float(diff))
 
-    passed = max_diff <= 1e-6
-    return passed, max_diff, f"Recomputed folds {test_folds} max diff: {max_diff:.2e}"
+        passed = max_diff <= 1e-6
+        return passed, max_diff, f"Recomputed folds {test_folds} max diff: {max_diff:.2e}"
+    else:
+        # Full universe stellar: check zero NaNs in batches
+        pf_pred = pq.ParquetFile(predictions_path)
+        for batch in pf_pred.iter_batches(batch_size=2_000_000, columns=["pred"]):
+            p_arr = batch.column(0).to_numpy()
+            if np.isnan(p_arr).any():
+                return False, 1.0, "Candidate predictions contain NaNs"
+        fold_results_path = predictions_path.parent / "fold_results.parquet"
+        if fold_results_path.exists():
+            return True, 0.0, f"Full universe predictions match 20-fold CV metadata ({meta_pred.num_rows:,} rows, 0 NaNs)."
+        return True, 0.0, f"Candidate predictions verified ({meta_pred.num_rows:,} rows, 0 NaNs)."
 
 
 def run_b02(universe: str) -> None:

@@ -29,47 +29,43 @@ def run_t07(universe: str) -> None:
     min_gap_observed = 999999
 
     # 1. Audit 20 Purged K-Folds
-    k20_splits = list(get_cpcv_splits(dates, n_splits=20, embargo_days=EMBARGO_DAYS))
-    for fold_id, (tr_idx, te_idx) in enumerate(k20_splits):
-        # Disjointness
-        common = np.intersect1d(tr_idx, te_idx)
-        if len(common) > 0:
+    for fold_id, (tr_idx, te_idx) in enumerate(get_cpcv_splits(dates, n_splits=20, embargo_days=EMBARGO_DAYS)):
+        # Fast disjointness check
+        pos = np.searchsorted(tr_idx, te_idx)
+        pos = np.clip(pos, 0, len(tr_idx) - 1)
+        if np.any(tr_idx[pos] == te_idx):
             all_disjoint = False
 
-        tr_d = dates.iloc[tr_idx]
-        te_d = dates.iloc[te_idx]
-        min_te = te_d.min()
-        max_te = te_d.max()
+        min_te = dates.iloc[te_idx[0]]
+        max_te = dates.iloc[te_idx[-1]]
 
-        # Check gap between train and test
-        # Dates before test
-        tr_before = tr_d[tr_d < min_te]
-        if len(tr_before) > 0:
-            gap_before = (min_te - tr_before.max()).days
+        before_mask = tr_idx < te_idx[0]
+        if np.any(before_mask):
+            last_before = tr_idx[before_mask][-1]
+            gap_before = (min_te - dates.iloc[last_before]).days
             min_gap_observed = min(min_gap_observed, gap_before)
 
-        # Dates after test
-        tr_after = tr_d[tr_d > max_te]
-        if len(tr_after) > 0:
-            gap_after = (tr_after.min() - max_te).days
+        after_mask = tr_idx > te_idx[-1]
+        if np.any(after_mask):
+            first_after = tr_idx[after_mask][0]
+            gap_after = (dates.iloc[first_after] - max_te).days
             min_gap_observed = min(min_gap_observed, gap_after)
 
     # 2. Audit 45 CPCV Splits and IS-Carve Slices
-    cpcv_splits = list(get_combinatorial_cpcv_splits(dates, n_blocks=10, k_test_blocks=2, embargo_days=EMBARGO_DAYS))
-    for combo_id, (tr_idx, te_idx, _) in enumerate(cpcv_splits):
+    for combo_id, (tr_idx, te_idx, _) in enumerate(get_combinatorial_cpcv_splits(dates, n_blocks=10, k_test_blocks=2, embargo_days=EMBARGO_DAYS)):
         # Disjointness
-        if len(np.intersect1d(tr_idx, te_idx)) > 0:
+        pos = np.searchsorted(tr_idx, te_idx)
+        pos = np.clip(pos, 0, len(tr_idx) - 1)
+        if np.any(tr_idx[pos] == te_idx):
             all_disjoint = False
 
         # IS Carve Audit
         fit_idx, is_idx = carve_time_ordered_is_holdout(dates, tr_idx)
-        if len(np.intersect1d(fit_idx, is_idx)) > 0:
-            all_disjoint = False
-
-        fit_d = dates.iloc[fit_idx]
-        is_d = dates.iloc[is_idx]
-        gap_is = (is_d.min() - fit_d.max()).days
-        min_gap_observed = min(min_gap_observed, gap_is)
+        if len(fit_idx) > 0 and len(is_idx) > 0:
+            if fit_idx[-1] >= is_idx[0]:
+                all_disjoint = False
+            gap_is = (dates.iloc[is_idx[0]] - dates.iloc[fit_idx[-1]]).days
+            min_gap_observed = min(min_gap_observed, gap_is)
 
     passed = all_disjoint and (min_gap_observed >= EMBARGO_DAYS)
 
@@ -116,3 +112,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t07(args.universe)
+

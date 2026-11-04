@@ -39,29 +39,39 @@ def run_t10(universe: str) -> None:
 
     df_pred = pd.read_parquet(preds_path)
     df_feat = pd.read_parquet(feat_path, columns=["date", "ticker", "ret_fwd", "target"])
-    df = pd.merge(df_pred, df_feat, on=["date", "ticker"]).sort_values("date").reset_index(drop=True)
+    if len(df_pred) == len(df_feat) and (df_pred["date"].values == df_feat["date"].values).all() and (df_pred["ticker"].values == df_feat["ticker"].values).all():
+        df = df_pred
+        df["ret_fwd"] = df_feat["ret_fwd"].values
+        df["target"] = df_feat["target"].values
+    else:
+        df = pd.merge(df_pred, df_feat, on=["date", "ticker"])
+    if not df["date"].is_monotonic_increasing:
+        df = df.sort_values("date").reset_index(drop=True)
 
     df["w"] = build_weights(df)
     daily = compute_daily_returns(df).dropna()
     dates = daily.index
     pos_map = pd.Series(np.arange(len(dates)), index=dates)
     r = daily.values.astype("float64")
+    df.drop(columns=["w"], inplace=True)
+    import gc
+    gc.collect()
 
-    splits = list(get_cpcv_splits(df["date"], n_splits=20, embargo_days=EMBARGO_DAYS))
     ANN = np.sqrt(252)
 
     fold_rows = []
     is_sharpes = []
     oos_sharpes = []
 
-    for fold_id, (tr_idx, te_idx) in enumerate(splits, 1):
-        tr_dates = pd.Index(df["date"].iloc[tr_idx].unique()).intersection(dates)
-        te_dates = pd.Index(df["date"].iloc[te_idx].unique()).intersection(dates)
+    embargo = pd.Timedelta(days=EMBARGO_DAYS)
 
-        m_tr = np.zeros(len(dates), dtype=bool)
-        m_te = np.zeros(len(dates), dtype=bool)
-        m_tr[pos_map.loc[tr_dates].values] = True
-        m_te[pos_map.loc[te_dates].values] = True
+    for fold_id, (tr_idx, te_idx) in enumerate(get_cpcv_splits(df["date"], n_splits=20, embargo_days=EMBARGO_DAYS), 1):
+        te_dates = pd.Index(df["date"].iloc[te_idx].unique()).intersection(dates)
+        min_te = te_dates.min()
+        max_te = te_dates.max()
+
+        m_te = (dates >= min_te) & (dates <= max_te)
+        m_tr = (dates < min_te - embargo) | (dates > max_te + embargo)
 
         r_tr = r[m_tr]
         r_te = r[m_te]
@@ -70,9 +80,10 @@ def run_t10(universe: str) -> None:
         oos_sh = float(ANN * r_te.mean() / (r_te.std(ddof=1) + 1e-12))
 
         # AUC on test set
-        p_te = df["pred"].iloc[te_idx]
-        y_te = df["target"].iloc[te_idx]
+        p_te = df["pred"].iloc[te_idx].values
+        y_te = df["target"].iloc[te_idx].values
         auc = float(roc_auc_score(y_te, p_te))
+        del tr_idx, te_idx, p_te, y_te
 
         is_sharpes.append(is_sh)
         oos_sharpes.append(oos_sh)

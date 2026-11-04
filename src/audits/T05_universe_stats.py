@@ -23,6 +23,7 @@ def run_t05(universe: str) -> None:
 
     df = pd.read_parquet(feat_path, columns=["date", "ticker"])
     df["date"] = pd.to_datetime(df["date"])
+    df["ticker"] = df["ticker"].astype("category")
 
     n_rows = len(df)
     n_tickers = df["ticker"].nunique()
@@ -101,3 +102,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t05(args.universe)
+

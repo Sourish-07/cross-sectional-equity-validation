@@ -81,3 +81,4 @@ def get_trials(n: int = 30) -> List[Dict[str, Any]]:
     if n > len(_FULL_GRID):
         raise ValueError(f"Requested {n} trials, but only {len(_FULL_GRID)} are defined.")
     return _FULL_GRID[:n]
+

@@ -31,9 +31,9 @@ def run_t40(universe: str) -> None:
     toy_passed = bool(np.allclose(toy_turnover, expected_toy, atol=1e-10))
 
     # 2. Real Data Comparison
-    df_pred = pd.read_parquet(preds_path)
-    df_feat = pd.read_parquet(feat_path, columns=["date", "ticker"])
-    df = pd.merge(df_pred, df_feat, on=["date", "ticker"]).sort_values("date").reset_index(drop=True)
+    df = pd.read_parquet(preds_path)
+    if not df["date"].is_monotonic_increasing:
+        df = df.sort_values("date").reset_index(drop=True)
     df["w"] = build_weights(df)
 
     t_corrected = compute_turnover(df)
@@ -93,3 +93,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t40(args.universe)
+

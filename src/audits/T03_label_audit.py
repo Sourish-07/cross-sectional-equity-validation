@@ -22,6 +22,7 @@ def run_t03(universe: str) -> None:
     # Sample or stream dates and tickers
     df = pd.read_parquet(feat_path, columns=["date", "ticker", "ret_fwd"])
     df["date"] = pd.to_datetime(df["date"])
+    df["ticker"] = df["ticker"].astype("category")
 
     # Compute calendar day gap between dates for same ticker
     df_sorted = df.sort_values(["ticker", "date"]).reset_index(drop=True)
@@ -81,3 +82,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t03(args.universe)
+

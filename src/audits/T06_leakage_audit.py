@@ -9,6 +9,7 @@ import datetime
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 from sklearn.linear_model import SGDClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
@@ -28,13 +29,26 @@ def run_t06(universe: str) -> None:
     cfg = get_universe_config(universe)
     feat_path = cfg["features"]
 
-    df = pd.read_parquet(feat_path)
+    cols_to_load = ["date", "target"] + FEATURE_COLS
+    if universe == "stellar":
+        # Memory-bounded load and sample for full universe
+        pf = pq.ParquetFile(feat_path)
+        batches = []
+        # Sample every 20th batch
+        for i, batch in enumerate(pf.iter_batches(batch_size=200_000, columns=cols_to_load)):
+            if i % 20 == 0:
+                batches.append(batch.to_pandas())
+        df = pd.concat(batches, ignore_index=True)
+    else:
+        df = pd.read_parquet(feat_path, columns=cols_to_load)
+
     X_cols = set(FEATURE_COLS)
     forbidden_present = list(X_cols.intersection(FORBIDDEN_COLS))
 
     # Evaluate shuffled-label AUC across 5 folds
     dates = pd.to_datetime(df["date"])
-    splits = list(get_cpcv_splits(dates, n_splits=20, embargo_days=EMBARGO_DAYS))[:5]
+    n_splits_cv = 20 if universe == "etf" else 5
+    splits = list(get_cpcv_splits(dates, n_splits=n_splits_cv, embargo_days=EMBARGO_DAYS))[:5]
 
     rng = np.random.default_rng(20261101)
     # Permute target within each date
@@ -98,3 +112,4 @@ if __name__ == "__main__":
     parser.add_argument("--universe", choices=["stellar", "etf"], required=True)
     args = parser.parse_args()
     run_t06(args.universe)
+

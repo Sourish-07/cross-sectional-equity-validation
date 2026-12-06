@@ -1,0 +1,25 @@
+TEST: B04 subset_grids
+UNIVERSE: etf
+COMMAND: python -m src.audits.B04_subset_grids --universe etf
+STARTED: 2026-11-04T19:30:51.491259+00:00 / FINISHED: 2026-11-04T19:30:52.697420+00:00 / RUNTIME: 1.21s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Derive nested N=7 and N=15 sub-grids from completed N=30 runs.
+-----------------------------------------------------------------------
+B04 Nested Subset Grids Derived:
+Source N=30 Directory: data\etf\processed\multi_trial_summaries_n30 (45 splits, 1,350 rows)
+Target N=15 Directory: data\etf\processed\multi_trial_summaries_n15 (45 splits, 675 rows)
+Target N=7  Directory: data\etf\processed\multi_trial_summaries_n7  (45 splits, 315 rows)
+
+Row count checks:
+- N=15 rows / split: 15.0 (expected 15.0)
+- N=7  rows / split: 7.0 (expected 7.0)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+n_splits = 45
+n30_rows = 1350
+n15_rows = 675
+n7_rows = 315
+PRE-DECLARED CRITERION: Exact match: total rows equal n_splits * 15 and n_splits * 7
+STATUS: PASS

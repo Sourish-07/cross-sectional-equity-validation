@@ -1,0 +1,73 @@
+TEST: T28 r_not_sufficient
+UNIVERSE: shared
+COMMAND: python -m src.multitrial.T28_r_not_sufficient
+STARTED: 2026-11-04T19:37:26.638316+00:00 / FINISHED: 2026-11-04T19:37:45.681141+00:00 / RUNTIME: 19.04s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=none  features=none  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Demonstrate analytically and empirically that Pearson correlation does not uniquely determine PBO.
+-----------------------------------------------------------------------
+Analytical Counterexample (Within-Split Pearson r Is Not a Sufficient Statistic):
+IS Vector:   [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+OOS Vector 1: [0.0, 1.0, 2.0, 6.0, 5.0, 4.0, 3.0] -> Pearson r = 0.642857, Winner OOS = 3.0, Median = 3.0, Below Median = False
+OOS Vector 2: [0.0, 1.0, 3.0, 4.0, 5.0, 6.0, 2.0] -> Pearson r = 0.642857, Winner OOS = 2.0, Median = 3.0, Below Median = True
+Identical Pearson r (r = 18/28 = 0.642857) produces completely opposite PBO outcomes!
+
+(b) Fixed-r Distributional Sensitivity Simulation (200,000 draws each):
+Evaluates how tail heaviness and non-Gaussian contamination alter PBO while holding Pearson r exactly constant.
+
+Results Table:
+Target r | Grid Size (M) | Gaussian PBO | Student-t (df=5) | Student-t (df=3) | 5% Contaminated Mixture
+r=0.2   | M= 7          | 0.3213       | 0.3070           | 0.2932           | 0.3262
+r=0.2   | M=15          | 0.3301       | 0.3030           | 0.2806           | 0.3405
+r=0.2   | M=30          | 0.3370       | 0.2954           | 0.2576           | 0.3557
+r=0.5   | M= 7          | 0.1682       | 0.1591           | 0.1524           | 0.1761
+r=0.5   | M=15          | 0.1446       | 0.1251           | 0.1150           | 0.1623
+r=0.5   | M=30          | 0.1273       | 0.0970           | 0.0847           | 0.1588
+r=0.8   | M= 7          | 0.0415       | 0.0485           | 0.0527           | 0.0483
+r=0.8   | M=15          | 0.0194       | 0.0251           | 0.0288           | 0.0321
+r=0.8   | M=30          | 0.0098       | 0.0133           | 0.0158           | 0.0287
+-----------------------------------------------------------------------
+KEY NUMBERS:
+counterexample_r1 = 0.642857
+counterexample_r2 = 0.642857
+counterexample_below1 = 0
+counterexample_below2 = 1
+pbo_gauss_r2_m7 = 0.321345
+pbo_t5_r2_m7 = 0.307015
+pbo_t3_r2_m7 = 0.293245
+pbo_mix_r2_m7 = 0.326165
+pbo_gauss_r2_m15 = 0.330065
+pbo_t5_r2_m15 = 0.302975
+pbo_t3_r2_m15 = 0.280555
+pbo_mix_r2_m15 = 0.340475
+pbo_gauss_r2_m30 = 0.336960
+pbo_t5_r2_m30 = 0.295355
+pbo_t3_r2_m30 = 0.257630
+pbo_mix_r2_m30 = 0.355650
+pbo_gauss_r5_m7 = 0.168170
+pbo_t5_r5_m7 = 0.159060
+pbo_t3_r5_m7 = 0.152385
+pbo_mix_r5_m7 = 0.176105
+pbo_gauss_r5_m15 = 0.144615
+pbo_t5_r5_m15 = 0.125065
+pbo_t3_r5_m15 = 0.114965
+pbo_mix_r5_m15 = 0.162310
+pbo_gauss_r5_m30 = 0.127330
+pbo_t5_r5_m30 = 0.097000
+pbo_t3_r5_m30 = 0.084685
+pbo_mix_r5_m30 = 0.158780
+pbo_gauss_r8_m7 = 0.041530
+pbo_t5_r8_m7 = 0.048495
+pbo_t3_r8_m7 = 0.052670
+pbo_mix_r8_m7 = 0.048260
+pbo_gauss_r8_m15 = 0.019435
+pbo_t5_r8_m15 = 0.025110
+pbo_t3_r8_m15 = 0.028835
+pbo_mix_r8_m15 = 0.032105
+pbo_gauss_r8_m30 = 0.009810
+pbo_t5_r8_m30 = 0.013315
+pbo_t3_r8_m30 = 0.015800
+pbo_mix_r8_m30 = 0.028720
+PRE-DECLARED CRITERION: Document counterexample and distributional sensitivity table (INFO)
+STATUS: INFO

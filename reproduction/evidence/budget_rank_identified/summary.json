@@ -1,0 +1,141 @@
+{
+  "results": {
+    "tabrepo": {
+      "all": {
+        "datasets": 244,
+        "splits": 732,
+        "changed": 499,
+        "sign_identified": 140,
+        "strictly_opposite_signs_possible": 354,
+        "worse": 194,
+        "opposite": 28,
+        "material_opposite": 13,
+        "favorable_flip_worse": 0,
+        "cross_default": 6,
+        "affected_tasks": 26,
+        "task_weighted_rate": 0.03825136612021857,
+        "dataset_bootstrap_95": [
+          0.02459016393442623,
+          0.05327868852459016
+        ]
+      }
+    },
+    "arena": {
+      "all": {
+        "datasets": 51,
+        "splits": 816,
+        "changed": 162,
+        "sign_identified": 33,
+        "strictly_opposite_signs_possible": 129,
+        "worse": 91,
+        "opposite": 19,
+        "material_opposite": 7,
+        "favorable_flip_worse": 0,
+        "cross_default": 8,
+        "affected_tasks": 13,
+        "task_weighted_rate": 0.026143790849673196,
+        "dataset_bootstrap_95": [
+          0.012854030501089322,
+          0.040964052287581675
+        ]
+      },
+      "screened": {
+        "datasets": 31,
+        "splits": 531,
+        "changed": 63,
+        "sign_identified": 12,
+        "strictly_opposite_signs_possible": 51,
+        "worse": 38,
+        "opposite": 11,
+        "material_opposite": 5,
+        "favorable_flip_worse": 0,
+        "cross_default": 7,
+        "affected_tasks": 7,
+        "task_weighted_rate": 0.024372759856630823,
+        "dataset_bootstrap_95": [
+          0.007885304659498207,
+          0.04372759856630824
+        ]
+      }
+    },
+    "arena_large": {
+      "all": {
+        "datasets": 51,
+        "splits": 816,
+        "changed": 278,
+        "sign_identified": 15,
+        "strictly_opposite_signs_possible": 263,
+        "worse": 151,
+        "opposite": 25,
+        "material_opposite": 12,
+        "favorable_flip_worse": 1,
+        "cross_default": 11,
+        "affected_tasks": 12,
+        "task_weighted_rate": 0.033115468409586055,
+        "dataset_bootstrap_95": [
+          0.014373638344226579,
+          0.055337690631808274
+        ]
+      },
+      "screened": {
+        "datasets": 31,
+        "splits": 531,
+        "changed": 119,
+        "sign_identified": 2,
+        "strictly_opposite_signs_possible": 117,
+        "worse": 75,
+        "opposite": 16,
+        "material_opposite": 10,
+        "favorable_flip_worse": 1,
+        "cross_default": 10,
+        "affected_tasks": 5,
+        "task_weighted_rate": 0.027240143369175622,
+        "dataset_bootstrap_95": [
+          0.006451612903225806,
+          0.054847670250896007
+        ]
+      }
+    }
+  },
+  "overlapping_names": [
+    "APSFailure",
+    "Amazon_employee_access",
+    "Bioresponse",
+    "Diabetes130US",
+    "QSAR-TID-11",
+    "anneal",
+    "bank-marketing",
+    "blood-transfusion-service-center",
+    "churn",
+    "coil2000_insurance_policies",
+    "credit-g",
+    "diabetes",
+    "diamonds",
+    "hiva_agnostic",
+    "houses",
+    "jm1",
+    "kddcup09_appetency",
+    "qsar-biodeg",
+    "splice",
+    "wine_quality"
+  ],
+  "tabrepo_sha256": "7fca4c288571124e183768b69dfcdfefaeb5ae27889fe702a502914d7786d6e5",
+  "arena": {
+    "CatBoost": {
+      "path": "artifacts/tabarena-2026-07-13/methods/CatBoost/results/model_results.parquet",
+      "sha256": "971f37c2276f4c614e2934fffca85ffe4607f4eec456c4ed0b4c54ce3c71500f"
+    },
+    "ExtraTrees": {
+      "path": "artifacts/tabarena-2026-07-13/methods/ExtraTrees/results/model_results.parquet",
+      "sha256": "8ed2cd3d66155ad57cc4473d2e0377b1d617c84d35f35f485a34b94c569d6aae"
+    },
+    "TabICLv2": {
+      "path": "artifacts/tabarena-2026-07-13/methods/TabICLv2/results/model_results.parquet",
+      "sha256": "a9998bf9a61c0c39695850ad717d2da4599206e31ec782a73ea3cbc0ba4f412f"
+    },
+    "TabPFN-3": {
+      "path": "artifacts/tabarena-2026-07-13/methods/TabPFN-3/results/model_results.parquet",
+      "sha256": "4a71daf32269b4dac9448c3ae874a9be13508d2057d92f7c533bb01c902d1e49"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "results": {
+    "primary": {
+      "all": {
+        "datasets": 51,
+        "splits": 816,
+        "rank_clears": 51,
+        "material_reversals": 10,
+        "rank_clears_with_zero_default_error": 0,
+        "reversal_rate": 0.19607843137254902,
+        "dataset_bootstrap_95": [
+          0.09803921568627451,
+          0.3137254901960784
+        ],
+        "clear_but_worse_any_size": 23,
+        "strict_split_clears": 761,
+        "strict_split_clear_losses": 118
+      },
+      "screened": {
+        "datasets": 31,
+        "splits": 531,
+        "rank_clears": 31,
+        "material_reversals": 5,
+        "rank_clears_with_zero_default_error": 0,
+        "reversal_rate": 0.16129032258064516,
+        "dataset_bootstrap_95": [
+          0.03225806451612903,
+          0.2903225806451613
+        ],
+        "clear_but_worse_any_size": 14,
+        "strict_split_clears": 509,
+        "strict_split_clear_losses": 50
+      }
+    },
+    "expanded_budget": {
+      "all": {
+        "datasets": 51,
+        "splits": 816,
+        "rank_clears": 51,
+        "material_reversals": 12,
+        "rank_clears_with_zero_default_error": 0,
+        "reversal_rate": 0.23529411764705882,
+        "dataset_bootstrap_95": [
+          0.11764705882352941,
+          0.35294117647058826
+        ],
+        "clear_but_worse_any_size": 26,
+        "strict_split_clears": 766,
+        "strict_split_clear_losses": 167
+      },
+      "screened": {
+        "datasets": 31,
+        "splits": 531,
+        "rank_clears": 31,
+        "material_reversals": 6,
+        "rank_clears_with_zero_default_error": 0,
+        "reversal_rate": 0.1935483870967742,
+        "dataset_bootstrap_95": [
+          0.06451612903225806,
+          0.3548387096774194
+        ],
+        "clear_but_worse_any_size": 15,
+        "strict_split_clears": 512,
+        "strict_split_clear_losses": 85
+      }
+    },
+    "classical_only": {
+      "all": {
+        "datasets": 51,
+        "splits": 816,
+        "rank_clears": 49,
+        "material_reversals": 9,
+        "rank_clears_with_zero_default_error": 0,
+        "reversal_rate": 0.1836734693877551,
+        "dataset_bootstrap_95": [
+          0.08163265306122448,
+          0.3
+        ],
+        "clear_but_worse_any_size": 21,
+        "strict_split_clears": 739,
+        "strict_split_clear_losses": 232
+      },
+      "screened": {
+        "datasets": 31,
+        "splits": 531,
+        "rank_clears": 31,
+        "material_reversals": 7,
+        "rank_clears_with_zero_default_error": 0,
+        "reversal_rate": 0.22580645161290322,
+        "dataset_bootstrap_95": [
+          0.0967741935483871,
+          0.3870967741935484
+        ],
+        "clear_but_worse_any_size": 14,
+        "strict_split_clears": 495,
+        "strict_split_clear_losses": 164
+      }
+    }
+  },
+  "passes_gate": false,
+  "overlapping_names": [
+    "APSFailure",
+    "Amazon_employee_access",
+    "Bioresponse",
+    "Diabetes130US",
+    "QSAR-TID-11",
+    "anneal",
+    "bank-marketing",
+    "blood-transfusion-service-center",
+    "churn",
+    "coil2000_insurance_policies",
+    "credit-g",
+    "diabetes",
+    "diamonds",
+    "hiva_agnostic",
+    "houses",
+    "jm1",
+    "kddcup09_appetency",
+    "qsar-biodeg",
+    "splice",
+    "wine_quality"
+  ],
+  "source_files": {
+    "CatBoost": {
+      "path": "artifacts/tabarena-2026-07-13/methods/CatBoost/results/model_results.parquet",
+      "sha256": "971f37c2276f4c614e2934fffca85ffe4607f4eec456c4ed0b4c54ce3c71500f"
+    },
+    "ExtraTrees": {
+      "path": "artifacts/tabarena-2026-07-13/methods/ExtraTrees/results/model_results.parquet",
+      "sha256": "8ed2cd3d66155ad57cc4473d2e0377b1d617c84d35f35f485a34b94c569d6aae"
+    },
+    "TabICLv2": {
+      "path": "artifacts/tabarena-2026-07-13/methods/TabICLv2/results/model_results.parquet",
+      "sha256": "a9998bf9a61c0c39695850ad717d2da4599206e31ec782a73ea3cbc0ba4f412f"
+    },
+    "TabPFN-3": {
+      "path": "artifacts/tabarena-2026-07-13/methods/TabPFN-3/results/model_results.parquet",
+      "sha256": "4a71daf32269b4dac9448c3ae874a9be13508d2057d92f7c533bb01c902d1e49"
+    }
+  }
+}

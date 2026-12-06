@@ -1,0 +1,32 @@
+{
+  "splits": 57,
+  "clear": 50,
+  "clear_but_loses": 11,
+  "fails_but_wins": 2,
+  "median_ties": 0,
+  "datasets": 19,
+  "strictly_above_median": 50,
+  "strictly_above_median_but_loses": 11,
+  "clear_but_loses_by_at_least_one_percent": 10,
+  "clear_but_loses_fraction_dataset_bootstrap_95": [
+    0.09615384615384616,
+    0.3541666666666667
+  ],
+  "by_problem_type": {
+    "classification": {
+      "clear": 50,
+      "clear_but_loses": 11
+    }
+  },
+  "below_or_equal_to_median": 7,
+  "task_level_majority_rule": {
+    "datasets": 19,
+    "majority_strict_rank_clear": 18,
+    "majority_clear_but_mean_loss": 7,
+    "no_majority_but_mean_gain": 1
+  },
+  "sensitivity_only": true,
+  "remaining_exclusions": {
+    "auto_insurance_symboling": "Smallest class has fewer than 15 rows"
+  }
+}

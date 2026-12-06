@@ -1,0 +1,49 @@
+TEST: T04 date_outlier_scan
+UNIVERSE: etf
+COMMAND: python -m src.audits.T04_date_outlier_scan --universe etf
+STARTED: 2026-11-01T22:01:38.899378+00:00 / FINISHED: 2026-11-01T22:01:41.084931+00:00 / RUNTIME: 2.19s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=b85b7dd6a5fcffd5  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Scan post-seam features for uncorrected anomalous single-day return spikes.
+-----------------------------------------------------------------------
+Date Outlier Scan Report:
+Universe: etf (3,126,918 rows across 3,709 dates)
+
+Benchmark March 2020 Crisis Peak Share (|ret_fwd| > 30%): 5.61%
+Maximum Non-Crisis Date Share (|ret_fwd| > 30%): 1.16%
+Pre-declared Threshold (3x March 2020 Peak): 16.84%
+
+Top 5 Dates by Share |ret_fwd| > 30%:
+            count  mean_ret  share_gt_30
+date                                    
+2020-03-13    944 -0.083526     0.056144
+2020-03-11    935 -0.080404     0.036364
+2020-03-23    959  0.064634     0.025026
+2020-03-17    949 -0.062677     0.021075
+2020-03-06    906 -0.062188     0.018764
+
+Top 5 Dates by Absolute Mean Forward Return:
+            count  mean_ret  share_gt_30
+date                                    
+2020-03-13    944 -0.083526     0.056144
+2020-03-11    935 -0.080404     0.036364
+2020-03-23    959  0.064634     0.025026
+2020-03-17    949 -0.062677     0.021075
+2020-03-06    906 -0.062188     0.018764
+
+Top 5 Dates by Share |ret_fwd| > 50%:
+            count  mean_ret  share_gt_50
+date                                    
+2020-03-06    906 -0.062188     0.005519
+2020-03-13    944 -0.083526     0.005297
+2020-04-20    921 -0.017493     0.003257
+2025-04-08    864  0.056677     0.002315
+2020-06-10    869 -0.040986     0.002301
+-----------------------------------------------------------------------
+KEY NUMBERS:
+covid_max_share_gt_30 = 0.056144
+non_crisis_max_share_gt_30 = 0.011574
+max_ratio_to_covid = 0.206150
+PRE-DECLARED CRITERION: No non-crisis date exceeds 3x the March 2020 peak extreme return share
+STATUS: PASS

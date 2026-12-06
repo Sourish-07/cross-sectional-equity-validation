@@ -1,0 +1,35 @@
+TEST: T00 environment
+UNIVERSE: shared
+COMMAND: python -m src.audits.T00_environment
+STARTED: 2026-11-01T21:58:48.789560+00:00 / FINISHED: 2026-11-01T21:59:04.506615+00:00 / RUNTIME: 15.72s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=none  features=none  code=b85b7dd6a5fcffd5  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Record exact hardware, software environment, and cryptographic data provenance.
+-----------------------------------------------------------------------
+Environment & Hardware Provenance:
+Operating System: win32 (Windows nt)
+CPU Cores: 4 physical, 8 logical
+Host RAM: Total 7.78 GB, Available 1.59 GB
+Disk Space: Total 237.29 GB, Free 6.36 GB
+
+Software & Dependencies:
+python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+
+Git Provenance:
+Commit: 7cba5dfe6d89eb9c
+Source Tree (src/) SHA-256: b85b7dd6a5fcffd5cb564b649a3c1c4f3b65ccfa3a2fcca289371cd0a9fcd179
+
+Dataset Artifact SHA-256 Digests:
+Stellar Raw: 742c150f46ef0e094495d831bb05f4a9e93b5b67b4e47cbd049da14f93a5facd
+Stellar Features: 31ba03b813d7294613aca2bccc21b96780bbb19e108f8be238fbe063c1470aae
+ETF Raw: f015495f1674c9957b4d8b8f52ccbeebc3d1d0d2deca5bf01f963326c0d65889
+ETF Features: f54aada9a03690faaa852085879df4be0700f3532463368bdf88017d62e9a8ac
+-----------------------------------------------------------------------
+KEY NUMBERS:
+total_ram_gb = 7.780000
+available_ram_gb = 1.590000
+free_disk_gb = 6.360000
+cpu_count = 8
+PRE-DECLARED CRITERION: All required packages present, RAM > 4 GB, and disk > 5 GB
+STATUS: INFO

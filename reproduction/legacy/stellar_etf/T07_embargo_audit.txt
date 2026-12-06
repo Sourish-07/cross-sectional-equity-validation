@@ -1,0 +1,28 @@
+TEST: T07 embargo_audit
+UNIVERSE: etf
+COMMAND: python -m src.audits.T07_embargo_audit --universe etf
+STARTED: 2026-11-02T03:50:28.423876+00:00 / FINISHED: 2026-11-02T03:51:15.344734+00:00 / RUNTIME: 46.92s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=4d02432c0bffa576  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify zero temporal overlap and strict enforcement of the 35-day embargo.
+-----------------------------------------------------------------------
+Cross-Validation Embargo & Boundary Audit:
+Universe: etf
+
+Checked:
+- 20 Purged K-Folds
+- 45 Combinatorial CPCV Splits (C(10,2))
+- 45 Time-Ordered In-Sample (IS) Holdout Carves
+
+Results:
+All Train / Test / IS Sets Disjoint: True (Expected: True)
+Minimum Calendar-Day Embargo Gap Observed: 36 days
+Pre-declared Criterion: Disjoint sets AND min_gap >= 35 days
+-----------------------------------------------------------------------
+KEY NUMBERS:
+all_disjoint = 1
+min_calendar_gap_days = 36
+required_embargo_days = 35
+PRE-DECLARED CRITERION: Disjoint train/test/IS sets AND min_gap >= 35 calendar days
+STATUS: PASS

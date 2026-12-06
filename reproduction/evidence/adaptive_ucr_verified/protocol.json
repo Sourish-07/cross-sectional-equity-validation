@@ -1,0 +1,542 @@
+{
+  "cohort": [
+    "ACSF1",
+    "Adiac",
+    "ArrowHead",
+    "BME",
+    "Beef",
+    "CBF",
+    "Car",
+    "ChlorineConcentration",
+    "CinCECGTorso",
+    "Coffee",
+    "Computers",
+    "CricketX",
+    "CricketY",
+    "CricketZ",
+    "DistalPhalanxOutlineAgeGroup",
+    "DistalPhalanxOutlineCorrect",
+    "DistalPhalanxTW",
+    "ECG200",
+    "ECG5000",
+    "EOGHorizontalSignal",
+    "EOGVerticalSignal",
+    "Earthquakes",
+    "EthanolLevel",
+    "FaceAll",
+    "FaceFour",
+    "FacesUCR",
+    "FiftyWords",
+    "Fish",
+    "FreezerRegularTrain",
+    "FreezerSmallTrain",
+    "GunPoint",
+    "GunPointAgeSpan",
+    "GunPointMaleVersusFemale",
+    "GunPointOldVersusYoung",
+    "Ham",
+    "Haptics",
+    "Herring",
+    "HouseTwenty",
+    "InlineSkate",
+    "InsectEPGRegularTrain",
+    "InsectWingbeatSound",
+    "ItalyPowerDemand",
+    "LargeKitchenAppliances",
+    "Lightning2",
+    "Lightning7",
+    "Mallat",
+    "Meat",
+    "MedicalImages",
+    "MiddlePhalanxOutlineAgeGroup",
+    "MiddlePhalanxOutlineCorrect",
+    "MiddlePhalanxTW",
+    "MixedShapesRegularTrain",
+    "MixedShapesSmallTrain",
+    "NonInvasiveFetalECGThorax1",
+    "NonInvasiveFetalECGThorax2",
+    "OSULeaf",
+    "OliveOil",
+    "PhalangesOutlinesCorrect",
+    "Phoneme",
+    "PigAirwayPressure",
+    "PigArtPressure",
+    "PigCVP",
+    "Plane",
+    "PowerCons",
+    "ProximalPhalanxOutlineAgeGroup",
+    "ProximalPhalanxOutlineCorrect",
+    "ProximalPhalanxTW",
+    "RefrigerationDevices",
+    "ScreenType",
+    "SemgHandGenderCh2",
+    "SemgHandMovementCh2",
+    "SemgHandSubjectCh2",
+    "ShapesAll",
+    "SmallKitchenAppliances",
+    "SmoothSubspace",
+    "SonyAIBORobotSurface2",
+    "Strawberry",
+    "SwedishLeaf",
+    "Symbols",
+    "SyntheticControl",
+    "ToeSegmentation1",
+    "ToeSegmentation2",
+    "Trace",
+    "TwoPatterns",
+    "UMD",
+    "UWaveGestureLibraryAll",
+    "UWaveGestureLibraryX",
+    "UWaveGestureLibraryY",
+    "UWaveGestureLibraryZ",
+    "Wine",
+    "WordSynonyms",
+    "Worms",
+    "WormsTwoClass",
+    "Yoga"
+  ],
+  "pool": [
+    {
+      "family": "raw_ridge",
+      "params": [
+        0.0001
+      ],
+      "point": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "raw_ridge",
+      "params": [
+        0.001
+      ],
+      "point": [
+        0.14285714285714285,
+        0.0
+      ]
+    },
+    {
+      "family": "raw_ridge",
+      "params": [
+        0.01
+      ],
+      "point": [
+        0.2857142857142857,
+        0.0
+      ]
+    },
+    {
+      "family": "raw_ridge",
+      "params": [
+        0.1
+      ],
+      "point": [
+        0.42857142857142855,
+        0.0
+      ]
+    },
+    {
+      "family": "raw_ridge",
+      "params": [
+        1.0
+      ],
+      "point": [
+        0.5714285714285714,
+        0.0
+      ]
+    },
+    {
+      "family": "raw_ridge",
+      "params": [
+        10.0
+      ],
+      "point": [
+        0.7142857142857143,
+        0.0
+      ]
+    },
+    {
+      "family": "raw_ridge",
+      "params": [
+        100.0
+      ],
+      "point": [
+        0.8571428571428571,
+        0.0
+      ]
+    },
+    {
+      "family": "raw_ridge",
+      "params": [
+        1000.0
+      ],
+      "point": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        0.0001
+      ],
+      "point": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        0.001
+      ],
+      "point": [
+        0.14285714285714285,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        0.01
+      ],
+      "point": [
+        0.2857142857142857,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        0.1
+      ],
+      "point": [
+        0.42857142857142855,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        1.0
+      ],
+      "point": [
+        0.5714285714285714,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        10.0
+      ],
+      "point": [
+        0.7142857142857143,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        100.0
+      ],
+      "point": [
+        0.8571428571428571,
+        0.0
+      ]
+    },
+    {
+      "family": "spectral_ridge",
+      "params": [
+        1000.0
+      ],
+      "point": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        1,
+        "uniform"
+      ],
+      "point": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        1,
+        "distance"
+      ],
+      "point": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        3,
+        "uniform"
+      ],
+      "point": [
+        0.3333333333333333,
+        0.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        3,
+        "distance"
+      ],
+      "point": [
+        0.3333333333333333,
+        1.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        5,
+        "uniform"
+      ],
+      "point": [
+        0.6666666666666666,
+        0.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        5,
+        "distance"
+      ],
+      "point": [
+        0.6666666666666666,
+        1.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        7,
+        "uniform"
+      ],
+      "point": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "family": "euclidean_knn",
+      "params": [
+        7,
+        "distance"
+      ],
+      "point": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        1,
+        "sqrt"
+      ],
+      "point": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        1,
+        0.35
+      ],
+      "point": [
+        0.0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        1,
+        0.65
+      ],
+      "point": [
+        0.0,
+        0.6666666666666666
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        1,
+        1.0
+      ],
+      "point": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        2,
+        "sqrt"
+      ],
+      "point": [
+        0.3333333333333333,
+        0.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        2,
+        0.35
+      ],
+      "point": [
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        2,
+        0.65
+      ],
+      "point": [
+        0.3333333333333333,
+        0.6666666666666666
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        2,
+        1.0
+      ],
+      "point": [
+        0.3333333333333333,
+        1.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        4,
+        "sqrt"
+      ],
+      "point": [
+        0.6666666666666666,
+        0.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        4,
+        0.35
+      ],
+      "point": [
+        0.6666666666666666,
+        0.3333333333333333
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        4,
+        0.65
+      ],
+      "point": [
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        4,
+        1.0
+      ],
+      "point": [
+        0.6666666666666666,
+        1.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        8,
+        "sqrt"
+      ],
+      "point": [
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        8,
+        0.35
+      ],
+      "point": [
+        1.0,
+        0.3333333333333333
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        8,
+        0.65
+      ],
+      "point": [
+        1.0,
+        0.6666666666666666
+      ]
+    },
+    {
+      "family": "summary_extra_trees",
+      "params": [
+        8,
+        1.0
+      ],
+      "point": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "defaults": [
+    4,
+    12,
+    16,
+    24
+  ],
+  "trial_budgets_beyond_defaults": [
+    5,
+    20
+  ],
+  "methods": [
+    "random",
+    "gp_ucb"
+  ],
+  "seed": 20261121,
+  "primary": "5 to 20 proposals beyond the defaults; worse accuracy and lower own-grid midrank",
+  "comparison": "Matched random versus GP-UCB; shared first 5. Validation objective only.",
+  "inference": "Mean dataset-level fold rate; bootstrapped by known archive source groups."
+}

@@ -1,0 +1,31 @@
+TEST: T13 fold_null_dependence_preserving
+UNIVERSE: etf
+COMMAND: python -m src.foldscore.T13_fold_null_dependence_preserving --universe etf
+STARTED: 2026-11-01T22:07:39.287920+00:00 / FINISHED: 2026-11-01T22:08:02.123120+00:00 / RUNTIME: 22.84s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=87a0c528355f1c49  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate fold score against circular time-shift and stationary bootstrap nulls.
+-----------------------------------------------------------------------
+Dependence-Preserving Null Distributions for Fold Scores:
+Universe: etf (3,709 trading days, 2,000 resamples per method)
+Observed Fold Score: 0.9000 (IS/OOS corr: -0.7762)
+
+(a) Circular Time-Shift Null (uniform offset in [250, T-250]):
+- Mean Null Score: 0.8604 (corr: -0.7898)
+- Quantiles: p05=0.8000, p50=0.9000, p95=1.0000
+- P(null >= obs): 0.5820
+
+(b) Stationary Block Bootstrap Null (mean block length 21 days):
+- Mean Null Score: 0.8421 (corr: -0.8557)
+- Quantiles: p05=0.7000, p50=0.8000, p95=1.0000
+- P(null >= obs): 0.4820
+-----------------------------------------------------------------------
+KEY NUMBERS:
+observed_fold_score = 0.900000
+shift_mean_score = 0.860400
+shift_p_ge_obs = 0.582000
+sbb_mean_score = 0.842100
+sbb_p_ge_obs = 0.482000
+PRE-DECLARED CRITERION: Document dependence-preserving null score distributions and empirical p-values (INFO)
+STATUS: INFO

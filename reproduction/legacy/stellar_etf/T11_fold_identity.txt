@@ -1,0 +1,39 @@
+TEST: T11 fold_identity
+UNIVERSE: shared
+COMMAND: python -m src.foldscore.T11_fold_identity
+STARTED: 2026-11-01T22:06:47.991932+00:00 / FINISHED: 2026-11-01T22:07:18.658148+00:00 / RUNTIME: 30.67s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=none  features=none  code=87a0c528355f1c49  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Prove analytically and empirically that fold-based scores mechanically invert held-out performance.
+-----------------------------------------------------------------------
+Mathematical Proof & Verification of the Fold-Complement Identity:
+Status: 10000 / 10000 draws produced a fold score of exactly 1.0 (100.0%).
+
+Theoretical Foundation:
+When K equal folds partition a return series without embargo:
+    IS_k = (T * Total_Mean - n * OOS_k) / (T - n) = a - [1 / (K - 1)] * OOS_k
+Since the slope -1/(K-1) is strictly negative, IS_k is an exact, deterministic affine inversion of OOS_k.
+Consequently, corr(IS, OOS) = -1.0 identically, the IS rank ordering is the exact reverse of the OOS rank ordering,
+and all K/2 top IS folds land strictly in the bottom half of OOS folds.
+The fold score is therefore identically 1.0 by construction.
+
+Toy Case Simulation Results (10,000 independent draws, K=20 equal folds):
+1. Mean Return Version:
+   - Fraction with score == 1.0: 100.00%
+   - Mean Score: 1.000000
+   - Mean IS/OOS Correlation: -1.000000 (std: 1.29e-16)
+
+2. Sharpe Ratio Version:
+   - Mean Score: 0.9976 (IQR: [1.00, 1.00])
+   - Mean IS/OOS Correlation: -0.9991
+   - Share of draws with score >= 0.80: 100.00%
+-----------------------------------------------------------------------
+KEY NUMBERS:
+toy_mean_ret_score_ones_share = 1.000000
+toy_mean_ret_mean_corr = -1.000000
+toy_sharpe_mean_score = 0.997590
+toy_sharpe_mean_corr = -0.999088
+toy_sharpe_share_ge_80 = 1.000000
+PRE-DECLARED CRITERION: Fold score equals 1.0 in all 10,000 draws for the exact additive case
+STATUS: PASS

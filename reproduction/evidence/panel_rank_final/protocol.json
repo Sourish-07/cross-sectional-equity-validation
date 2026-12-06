@@ -1,0 +1,29 @@
+{
+  "tabarena": "8 draws, 20 random settings per tree family, 4 shared defaults",
+  "tabarena_shared_random_settings_per_tree_family": [
+    5,
+    18
+  ],
+  "ucr": "Compare the two already refit validation-selected UCR arms on their own panels",
+  "screening": "Same known-overlap names as nested TabArena audit",
+  "precision": "Round normalized midrank to nearest five percentage points, ties to even",
+  "seed": 20261121,
+  "input_sha256": {
+    "CatBoost": {
+      "path": "artifacts/tabarena-2026-07-13/methods/CatBoost/results/model_results.parquet",
+      "sha256": "971f37c2276f4c614e2934fffca85ffe4607f4eec456c4ed0b4c54ce3c71500f"
+    },
+    "ExtraTrees": {
+      "path": "artifacts/tabarena-2026-07-13/methods/ExtraTrees/results/model_results.parquet",
+      "sha256": "8ed2cd3d66155ad57cc4473d2e0377b1d617c84d35f35f485a34b94c569d6aae"
+    },
+    "TabICLv2": {
+      "path": "artifacts/tabarena-2026-07-13/methods/TabICLv2/results/model_results.parquet",
+      "sha256": "a9998bf9a61c0c39695850ad717d2da4599206e31ec782a73ea3cbc0ba4f412f"
+    },
+    "TabPFN-3": {
+      "path": "artifacts/tabarena-2026-07-13/methods/TabPFN-3/results/model_results.parquet",
+      "sha256": "4a71daf32269b4dac9448c3ae874a9be13508d2057d92f7c533bb01c902d1e49"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+TEST: T30 pairwise_correlation
+UNIVERSE: etf
+COMMAND: python -m src.multitrial.T30_pairwise_correlation --universe etf
+STARTED: 2026-11-04T19:38:12.991881+00:00 / FINISHED: 2026-11-04T19:38:13.794808+00:00 / RUNTIME: 0.80s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Estimate mean pairwise cross-split correlation across model configurations.
+-----------------------------------------------------------------------
+Pairwise Correlation Analysis Across Splits (Shared Macro-Factor Exposure):
+Universe: etf
+
+Summary across Grid Sizes:
+Size (N) | Configurations | Splits | Mean Pairwise Correlation | Median Correlation | IQR
+N= 7     |              7 |     45 | 0.4227                   | 0.2254             | [0.2068, 0.7325]
+N=15     |             15 |     45 | 0.4445                   | 0.3061             | [0.1676, 0.7568]
+N=30     |             30 |     45 | 0.6481                   | 0.8634             | [0.2112, 0.9917]
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_pairwise_corr_n7 = 0.422739
+median_pairwise_corr_n7 = 0.225443
+pairwise_q25_n7 = 0.206759
+pairwise_q75_n7 = 0.732516
+mean_pairwise_corr_n15 = 0.444504
+median_pairwise_corr_n15 = 0.306081
+pairwise_q25_n15 = 0.167594
+pairwise_q75_n15 = 0.756828
+mean_pairwise_corr_n30 = 0.648145
+median_pairwise_corr_n30 = 0.863396
+pairwise_q25_n30 = 0.211177
+pairwise_q75_n30 = 0.991713
+PRE-DECLARED CRITERION: Document pairwise configuration correlation across grid sizes (INFO)
+STATUS: INFO

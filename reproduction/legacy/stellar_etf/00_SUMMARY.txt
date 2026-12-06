@@ -1,0 +1,53 @@
+=======================================================================
+VERIFICATION SUMMARY: ETF
+Generated: 2026-11-04T21:46:57.620138+00:00
+Master Seed: 20261101 | Git Commit: 27ac628d77ebb2ad
+=======================================================================
+Test ID | Slug                      | Status | Criterion
+-----------------------------------------------------------------------
+B00    | verify_inputs             | PASS   | Raw snapshot exists, rows > 1M
+B01    | features                  | PASS   | Features match specification w
+B02    | single_model_run          | PASS   | OOF predictions match specific
+B03    | multitrial_run            | PASS   | 45 splits x 30 trials = 1,350 
+B04    | subset_grids              | PASS   | Exact match: total rows equal 
+B05    | is_slice_runs             | PASS   | Completed N=7 grid across test
+B06    | winner_refits             | PASS   | Refitted IS-winners match comb
+T00    | environment               | INFO   | All required packages present,
+T01    | seam_audit_raw            | INFO   | Document return quantiles, ext
+T02    | seam_fix_verification     | PASS   | Zero rows in seam exclusion wi
+T03    | label_audit               | INFO   | Audit calendar day gaps and co
+T04    | date_outlier_scan         | PASS   | No non-crisis date exceeds 3x 
+T05    | universe_stats            | INFO   | Document universe metrics and 
+T06    | leakage_audit             | PASS   | Zero forbidden columns AND shu
+T07    | embargo_audit             | PASS   | Disjoint train/test/IS sets AN
+T08    | portfolio_checks          | FAIL   | Daily sum ~0, gross <= 1.0, ca
+T09    | sign_convention_check     | PASS   | Zero sign-inversion defect; si
+T10    | fold_score_summary        | INFO   | Document 20-fold metrics, fold
+T11    | fold_identity             | PASS   | Fold score equals 1.0 in all 1
+T12    | fold_null_permutation     | INFO   | Compute null statistics and do
+T13    | fold_null_dependence_preserving | INFO   | Document dependence-preserving
+T14    | fold_sim_by_skill         | INFO   | Document fold score invariance
+T15    | sharpe_ci                 | INFO   | Document point estimates and s
+T16    | nonfinance_foldscore      | INFO   | Document fold-PBO and corr(IS,
+T20    | multitrial_run_log        | PASS   | 45 splits x 30 trials = 1,350 
+T21    | determinism_nesting       | PASS   | Differences <= 1e-9 across (i)
+T22    | multitrial_pbo            | INFO   | Document multi-trial PBO and w
+T23    | multitrial_inference      | INFO   | Document permutation, jackknif
+T24    | within_split_r            | INFO   | Document Pearson r, Spearman r
+T25    | implied_pbo               | PASS   | |observed PBO - implied PBO (v
+T26    | family_analysis           | INFO   | Document linear vs tree family
+T27    | heterogeneity_model       | INFO   | Document two-group predicted v
+T28    | r_not_sufficient          | INFO   | Document counterexample and di
+T29    | variance_decomposition    | INFO   | Document ANOVA variance shares
+T30    | pairwise_correlation      | INFO   | Document pairwise configuratio
+T31    | block_diagnostics         | INFO   | Document per-block metrics and
+T32    | common_factor_appendix    | INFO   | Document synthetic factor swee
+T40    | turnover                  | PASS   | Toy panel matches [1.0, 0.8, 0
+T41    | cost_sweep                | INFO   | Document net Sharpe and statio
+T42    | winner_net_sharpe         | INFO   | Document IS-winner gross and n
+T50    | before_after_seam         | INFO   | Document side-by-side shifts a
+T51    | is_slice_manipulation     | INFO   | Document PBO, Pearson r (mean/
+T90    | numbers_export            | PASS   | NUMBERS.json and paper_numbers
+T91    | package_build             | PASS   | Zero forbidden matches and uni
+T92    | final_check               | PASS   | All required audit files and f
+U01    | unit_tests                | PASS   | 12 of 12 unit tests pass

@@ -1,0 +1,23 @@
+TEST: B00 verify_inputs
+UNIVERSE: etf
+COMMAND: python -m src.audits.B00_verify_inputs --universe etf
+STARTED: 2026-11-01T21:44:42.539055+00:00 / FINISHED: 2026-11-01T21:44:49.456285+00:00 / RUNTIME: 6.92s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=none  code=e0c15e2656a94eab  git_commit=35ac8917d8468309
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify existence and structural integrity of raw equity snapshot input.
+-----------------------------------------------------------------------
+Raw Snapshot Verification Report:
+Path: data\etf\raw\master_stock_data_paper2_snapshot.csv
+File Size: 366.28 MB (384,074,655 bytes)
+SHA-256: f015495f1674c9957b4d8b8f52ccbeebc3d1d0d2deca5bf01f963326c0d65889
+Total Rows: 4,839,956
+Unique Tickers: 1,331
+Date Range: 2000-01-03 to 2026-01-05
+-----------------------------------------------------------------------
+KEY NUMBERS:
+size_mb = 366.282134
+row_count = 4839956
+unique_tickers = 1331
+PRE-DECLARED CRITERION: Raw snapshot exists, rows > 1M, tickers > 100
+STATUS: PASS

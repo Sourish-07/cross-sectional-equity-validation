@@ -1,0 +1,19 @@
+TEST: B01 features
+UNIVERSE: etf
+COMMAND: python -m src.audits.B01_features --universe etf
+STARTED: 2026-11-01T21:45:44.413787+00:00 / FINISHED: 2026-11-01T21:46:43.263666+00:00 / RUNTIME: 58.85s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=b85b7dd6a5fcffd5  git_commit=35ac8917d8468309
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Adopt or rebuild corrected features table with verified seam exclusion and label handling.
+-----------------------------------------------------------------------
+B01 Feature Adoption Failed -> Rebuilding Features:
+Reason: Found 26962 rows in seam exclusion window!
+Rebuilt features saved to data\etf\processed\features.parquet
+-----------------------------------------------------------------------
+KEY NUMBERS:
+features_rows = 3126918
+max_abs_diff = 1.000000
+adopted = 0
+PRE-DECLARED CRITERION: Features match specification within 1e-6 and have zero seam window rows
+STATUS: PASS

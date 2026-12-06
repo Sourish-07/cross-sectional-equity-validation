@@ -218,7 +218,7 @@ def run_pipeline(universe: str, force: bool = False) -> None:
 
     for idx, (tid, slug, module) in enumerate(steps):
         target_report = out_dir / f"{tid}_{slug}.txt"
-        if not force and target_report.exists() and tid not in ["G00", "T90", "T92"]:
+        if not force and target_report.exists() and tid not in ["U01", "G00", "T90", "T92"]:
             # Check if status is recorded
             try:
                 txt = target_report.read_text(encoding="utf-8")
@@ -252,8 +252,8 @@ def run_pipeline(universe: str, force: bool = False) -> None:
         last_runtime = dur
         print(f"<<< Finished [{tid}] {slug} in {dur:.2f}s with status {last_status}")
 
-        if code != 0 and tid in ["B00", "B01", "B02", "B03"]:
-            print(f"CRITICAL: Heavy build step [{tid}] {slug} failed with exit code {code}. Aborting remaining pipeline.")
+        if code != 0 and tid in ["B00", "B01", "B02", "B03", "U01"]:
+            print(f"CRITICAL: Step [{tid}] {slug} failed with exit code {code}. Aborting remaining pipeline.")
             update_live_status(idx + 1, total_steps, f"[{tid}] {slug}", universe, last_completed, last_runtime, f"ABORTED_ON_{tid}")
             sys.exit(code)
 
@@ -279,10 +279,10 @@ def run_smoke_test() -> None:
 
     # 1. Run unit test suite
     print("Running unit test suite for smoke test...")
-    res = subprocess.run([sys.executable, "-m", "pytest", "-v", "tests/test_suite.py"], capture_output=True, text=True)
+    res = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"], capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError(f"Smoke test failed on pytest:\n{res.stdout}\n{res.stderr}")
-    print("Pytest passed 12/12 unit tests.")
+    print(res.stdout.strip())
 
     # 2. Run figure generators
     print("Verifying figure generator functionality...")
@@ -297,10 +297,46 @@ def run_smoke_test() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Master verification pipeline orchestrator.")
-    parser.add_argument("--universe", choices=["stellar", "etf", "both"], default="both")
-    parser.add_argument("--smoke", action="store_true", help="Run synthetic smoke test and verify zero errors.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--universe", choices=["stellar", "etf", "both"], default="both")
+    modes.add_argument("--smoke", action="store_true", help="Run synthetic smoke test and verify zero errors.")
+    modes.add_argument("--selection-audit", action="store_true", help="Run the public TabRepo and M4 selection study.")
+    modes.add_argument("--m5-audit", type=Path, metavar="CSV", help="Run the locked rolling-origin M5 selection study.")
     parser.add_argument("--force", action="store_true", help="Force recomputation of all steps ignoring existing reports.")
+    parser.add_argument("--tabrepo", type=Path, help="TabRepo configs.csv (default: Output/tabrepo_configs.csv).")
+    parser.add_argument("--m4", type=Path, help="M4 train/test CSV directory (default: Output/m4).")
+    parser.add_argument("--selection-output", type=Path, help="Fresh result directory (default: Output/selection_study).")
+    parser.add_argument("--stellar-data", type=Path, help="Include the optional cached Stellar case study.")
     args = parser.parse_args()
+
+    if args.m5_audit:
+        if any((args.force, args.tabrepo, args.m4, args.stellar_data)):
+            parser.error("--m5-audit accepts only --selection-output")
+        from src.multitrial.run_m5_selection import run_m5_selection
+
+        try:
+            run_m5_selection(args.m5_audit, args.selection_output or REPO_ROOT / "Output" / "m5_selection")
+        except (FileExistsError, FileNotFoundError) as error:
+            parser.exit(1, f"{error}\n")
+        return
+
+    if args.selection_audit:
+        if args.force:
+            parser.error("--force applies to the legacy verification pipeline")
+        from src.multitrial.run_selection_study import run_selection_study
+
+        try:
+            run_selection_study(
+                args.tabrepo or REPO_ROOT / "Output" / "tabrepo_configs.csv",
+                args.m4 or REPO_ROOT / "Output" / "m4",
+                args.selection_output or REPO_ROOT / "Output" / "selection_study",
+                stellar_data=args.stellar_data,
+            )
+        except (FileExistsError, FileNotFoundError) as error:
+            parser.exit(1, f"{error}\n")
+        return
+    if any((args.tabrepo, args.m4, args.selection_output, args.stellar_data)):
+        parser.error("--tabrepo, --m4, --selection-output and --stellar-data require --selection-audit")
 
     if args.smoke:
         run_smoke_test()

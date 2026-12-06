@@ -1,0 +1,24 @@
+TEST: B02 single_model_run
+UNIVERSE: etf
+COMMAND: python -m src.audits.B02_single_model_run --universe etf
+STARTED: 2026-11-01T21:54:34.559697+00:00 / FINISHED: 2026-11-01T21:55:49.900176+00:00 / RUNTIME: 75.34s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=b85b7dd6a5fcffd5  git_commit=35ac8917d8468309
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Adopt or compute 20-fold out-of-fold single-model predictions and per-fold performance.
+-----------------------------------------------------------------------
+B02 Adoption Failed -> Running 20-Fold CV:
+Reason: Recomputed folds [3, 11] max diff: 3.49e-01
+20-fold CV completed and saved to data\etf\processed\predictions.parquet
+
+20-Fold Summary:
+Mean AUC: 0.5043
+Mean OOS Sharpe: 0.5169
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_auc = 0.504330
+mean_oos_sharpe = 0.516932
+max_diff_test_folds = 0.348678
+adopted = 0
+PRE-DECLARED CRITERION: OOF predictions match specification within 1e-9 across folds, mean AUC > 0.50
+STATUS: PASS

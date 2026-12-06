@@ -1,0 +1,9 @@
+{
+  "primary": "5 to 20 indexed random trials per tunable family, same defaults and folds",
+  "primary_endpoint": "Strictly lower midrank and strictly worse test loss on the same fold",
+  "secondary": "TabArena 20 to 200 trials per tree family; this budget pair was previously examined for other outcomes",
+  "material": "Increase in test error at least 1% of positive default-policy test error in that fold",
+  "families": "TabRepo families with complete c1 + r1..r20 per split; TabArena four previously audited families",
+  "screen": "TabArena names absent from prior tabular cohorts and candidate allowlist, including known aliases",
+  "order_sensitivity": "16 fixed-seed independent draws of 5 out of the first 20 per family, shared across folds"
+}

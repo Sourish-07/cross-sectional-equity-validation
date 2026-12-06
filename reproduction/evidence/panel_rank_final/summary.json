@@ -1,0 +1,53 @@
+{
+  "ucr": {
+    "fold_comparisons": 186,
+    "changed_winners": 55,
+    "different_losses": 53,
+    "exact": {
+      "identified": 14,
+      "both_strict_signs_possible": 37
+    },
+    "rounded_5pct": {
+      "identified": 12,
+      "both_strict_signs_possible": 42
+    },
+    "cross_membership_only": {
+      "identified": 7,
+      "both_strict_signs_possible": 46
+    }
+  },
+  "arena_low": {
+    "fold_comparisons": 4248,
+    "changed_winners": 741,
+    "different_losses": 740,
+    "exact": {
+      "identified": 16,
+      "both_strict_signs_possible": 725
+    },
+    "rounded_5pct": {
+      "identified": 3,
+      "both_strict_signs_possible": 725
+    },
+    "cross_membership_only": {
+      "identified": 14,
+      "both_strict_signs_possible": 727
+    }
+  },
+  "arena_high": {
+    "fold_comparisons": 4248,
+    "changed_winners": 141,
+    "different_losses": 141,
+    "exact": {
+      "identified": 87,
+      "both_strict_signs_possible": 54
+    },
+    "rounded_5pct": {
+      "identified": 52,
+      "both_strict_signs_possible": 73
+    },
+    "cross_membership_only": {
+      "identified": 11,
+      "both_strict_signs_possible": 130
+    }
+  }
+}

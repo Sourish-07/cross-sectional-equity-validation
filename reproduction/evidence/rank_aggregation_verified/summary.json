@@ -1,0 +1,23 @@
+{
+  "tabrepo": {
+    "datasets": 244,
+    "mean_loss_differs": 219,
+    "lower_rank_higher_loss": 5,
+    "higher_rank_lower_loss": 9,
+    "tied_rank_different_loss": 6
+  },
+  "arena_screened": {
+    "datasets": 31,
+    "mean_loss_differs": 15,
+    "lower_rank_higher_loss": 1,
+    "higher_rank_lower_loss": 0,
+    "tied_rank_different_loss": 1
+  },
+  "ucr_equal_budget": {
+    "datasets": 62,
+    "mean_loss_differs": 38,
+    "lower_rank_higher_loss": 0,
+    "higher_rank_lower_loss": 0,
+    "tied_rank_different_loss": 0
+  }
+}

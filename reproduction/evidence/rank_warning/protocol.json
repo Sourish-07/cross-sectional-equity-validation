@@ -1,0 +1,18 @@
+{
+  "event": "Validation winner differs from default, ranks in the better pooled test half, and loses to own default",
+  "training": "TabRepo only, fixed 70% dataset split, standardized logistic regression C=1",
+  "baseline": [
+    "relative_validation_gain"
+  ],
+  "geometry_model": [
+    "relative_validation_gain",
+    "default_percentile",
+    "default_family_gap",
+    "winner_margin",
+    "family_share",
+    "grid_size"
+  ],
+  "seed": 20261121,
+  "success": "On TabRepo holdout and M5, paired AUROC gain >=0.03 with positive lower 95% cluster-bootstrap bound",
+  "secondary": "M4 replication cohort, no refitting on either forecasting benchmark"
+}

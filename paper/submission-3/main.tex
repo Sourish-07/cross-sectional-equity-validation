@@ -1,0 +1,362 @@
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx,hyperref}
+\hypersetup{hidelinks}
+
+\newtheorem{proposition}{Proposition}
+\input{evidence_values.tex}
+\input{selection_revision_results.tex}
+\title{Identifying Test-Loss Order from Ranks on Overlapping Search Grids}
+\author{Anonymous Author(s)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hyperparameter searches often report the held-out percentile of a validation-selected model among the configurations they tried. When two searches tried different configurations, their reported percentiles use different references. We characterize exactly which orderings of the winners' test losses are compatible with two such reports. The test uses the panel sizes, their overlap, and whether each winner occurred in the other panel. It allows ties and rounded reports. In a high-overlap TabArena replay, retaining the overlap count increased uniquely resolved comparisons from \Evidence{PanelArenaHighCross} to \Evidence{PanelArenaHighExact} out of \Evidence{PanelArenaHighChanged} pairs with different winners. Rounding to the nearest five percentage points reduced that count to \Evidence{PanelArenaHighRounded}. In freshly fitted random and Gaussian-process-guided searches on the UCR archive, both strict orderings remained possible for \Evidence{PanelUcrAmbiguous} of \Evidence{PanelUcrChanged} such pairs even with exact ranks and overlap. We derive the corresponding result for nested budgets and distinguish fold-level rank comparisons from dataset-level comparisons of mean loss.
+\end{abstract}
+
+\section{Introduction}
+
+A search report may save the selected model's test rank while discarding the test scores of all configurations.\footnote{A language-model assistant was used in research brainstorming, experimental design, development and checking of derivations, analysis-code development, and manuscript drafting.} Suppose two searches used the same evaluation fold but tried different configurations. One reports that its winner placed in the top 10\%, the other in the top 20\%. Can those reports establish which selected model had lower test loss? Overlap between the two candidate sets can help answer this question. The amount of information it supplies depends on the ranks, how they were rounded, and which winners appeared in both sets.
+
+We give a sharp test that returns every test-loss order compatible with the recorded ranks and overlap. An order is certified when it is the only compatible one. The test uses a fixed number of arithmetic operations once the overlap is known. It treats each configuration shared across searches as a single fitted candidate with one test loss. We apply it to equal-budget searches on TabArena and to random and Gaussian-process-guided searches fitted on \Evidence{AdaptiveTasks} UCR tasks. We then specialize it to nested search budgets, where both the selected model and its reference can change.
+
+\paragraph{Related work.}
+\citet{bailey2017probability} use a selection's rank among the attempted configurations and warn that changing this reference can distort the diagnostic. \citet{benavoli2016meanranks} study the dependence of post-hoc mean-rank tests on the included algorithms. \citet{lopez2019overlapping} derive joint distributions of order statistics from overlapping random samples. Here the input is two fixed rank reports from validation-selected candidates. The objective is to rule out loss orders for those candidates without making a distributional assumption. The question arises alongside work on overtuning \citep{probst2019tunability,schneider2025overtuning}, evaluation design \citep{cawley2010overfitting,nagler2024reshuffling,kasimbeg2025hyperparameter}, and checks of ranking proxies against actual selection outcomes \citep{chaves2026transfer,nakai2026regime,pant2026geofm}.
+
+\section{What can two rank reports identify?}
+\label{sec:panel}
+
+For a candidate $w$ scored on a fixed held-out fold, write $L(w)$ for its test loss, with smaller values better. Its normalized midrank in a reference set $A$ is
+\[
+R_A(w)=\frac{1}{|A|}\sum_{i\in A}\left(\mathbf{1}\{L(i)<L(w)\}+\tfrac12\mathbf{1}\{L(i)=L(w)\}\right).
+\]
+For a reported winner in $A$, the doubled rank count $2|A|R_A(w)$ is an integer that includes one point from the winner itself. We compare observed losses on the same fold. The certificate makes no inference about performance on future data.
+
+Let distinct validation winners $u$ and $v$ belong to their own panels $A$ and $B$. A shared candidate has the same test loss in both panels. This requires the same evaluation fold and metric and the same fitted realization when training is stochastic. Let $c$ be the number of shared candidates excluding $u,v$, and $e_A,e_B$ the numbers of other candidates exclusive to each panel. These three numbers follow from the panel sizes, the overlap count, and whether $v\in A$ and $u\in B$. The two rank reports give integer intervals $[a_-,a_+]$ and $[b_-,b_+]$ for the respective doubled midranks $2|A|R_A(u)$ and $2|B|R_B(v)$. Exact reports use singleton intervals. A known rounding convention gives an interval by retaining the integers that would round to the reported percentile.
+
+\begin{proposition}[Exact comparison from two rank reports]
+\label{prop:overlap}
+For a hypothesized sign $s=\mathrm{sgn}(L(v)-L(u))$, put $d_A=1+\mathbf{1}\{v\in A\}(1-s)$ and $d_B=1+\mathbf{1}\{u\in B\}(1+s)$. Define the integer intervals
+\[
+ X=[\max(0,a_- - d_A-2e_A),\,\min(2c,a_+-d_A)],\qquad
+ Y=[\max(0,b_- - d_B-2e_B),\,\min(2c,b_+-d_B)].
+\]
+An empty interval rules out the sign. Otherwise, the sign is feasible exactly under the following conditions:
+\begin{itemize}
+\item For $s=0$, $X$ and $Y$ intersect.
+\item For $s=1$, $\min X<\max Y$, or $\min X=\max Y$ and this common endpoint is even.
+\item For $s=-1$, $\min Y<\max X$, or $\min Y=\max X$ and this common endpoint is even.
+\end{itemize}
+The comparison is identified if exactly one sign is feasible.
+\end{proposition}
+\begin{proof}
+$d_A,d_B$ are the two winners' contributions. Each exclusive candidate can contribute zero, one, or two points, and their sums fill $[0,2e_A]$ or $[0,2e_B]$. The possible contributions from common candidates must therefore lie in $X$ and $Y$. If the winners tie, every common candidate contributes equally to both ranks and all diagonal totals from $(0,0)$ to $(2c,2c)$ are possible. If $s=1$, each common candidate contributes one of $(0,0),(0,1),(0,2),(1,2),(2,2)$. Hence the possible totals $(x,y)$ satisfy $0\leq x\leq y\leq 2c$, with diagonal totals possible only at even values. To realize any $x<y$, allocate $\lfloor x/2\rfloor$ candidates to $(2,2)$ and, for odd $x$, one to $(1,2)$. Assign the remaining required contribution to $y$ using $(0,1)$ and $(0,2)$. The remaining candidates supply enough capacity because $y\leq 2c$. Intersecting these feasible totals with $X\times Y$ gives the endpoint tests. Swapping the panels gives $s=-1$.
+\end{proof}
+
+With disjoint panels and distinct winners, valid rank reports admit all three loss orderings. If only a lower bound on $c$ is known and there are no other restrictions on candidate identities, using that bound is sharp: any additional shared candidate can be replaced by two distinct candidates with the same loss, retaining both reports. For an example where overlap is informative, let each size-four panel contain its own winner and three shared candidates. If both doubled midranks are $2$, the winners must tie. If both are $3$, all three signs remain possible. An auditor can distinguish an identified comparison, an ambiguous record, and a record inconsistent with its declared overlap.
+
+\begin{proposition}[Comparing ranks on the same reference]
+\label{prop:common}
+For any fixed reference $F$, $L(u)<L(v)$ implies $R_F(u)\le R_F(v)$. The inequality is strict if $F$ contains either winner.
+\end{proposition}
+\begin{proof}
+Every summand of a common-reference midrank is nondecreasing in the winner's loss. A summand at either winner's loss increases by one half, which gives the strict inequality.
+\end{proof}
+
+\section{Equal-budget comparisons}
+
+On UCR time-series classification \citep{dau2019ucr}, we fit two searches per validation fold using a common space of ridge, nearest-neighbor, and ExtraTrees configurations. Both start at the four family defaults and the same five random proposals. One continues without replacement in random order \citep{bergstra2012random}. The other chooses proposals by a Gaussian-process upper confidence bound using only previous validation accuracies \citep{srinivas2010gp}. Both stop after 20 proposals beyond the defaults. Proposals and winners are determined by validation scores; predictions on the archive's official test partition are used for the subsequent audit. We use three grouped validation folds within the official training data and resample known archive source groups. Appendix~\ref{app:adaptive} records the settings and fold safeguards.
+
+\subsection{What overlap adds to the record}
+
+We applied Proposition~\ref{prop:overlap} to the fitted UCR search pairs and to a separate replay on the screened TabArena cohort from the checksum-pinned \texttt{tabarena-2026-07-13} release \citep{erickson2026tabarena}. We remove known shared dataset names and aliases with the prior tabular corpora. This does not establish record-level disjointness or exclude pretraining overlap. The TabArena replay used eight fixed-seed draws of two searches, each with 20 random configurations per tree family and four shared defaults from CatBoost, ExtraTrees, TabICLv2, and TabPFN-3. Within each family the searches shared either 5 or 18 settings, with disjoint remaining settings. We compared the information in exact ranks and winner memberships alone with the information when the overlap count was also available. In the former condition, a disjoint set of nonwinner candidates is always admissible and imposes the fewest constraints. We also rounded the ranks to the nearest five percentile points and recomputed the feasible signs with overlap recorded.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Number of uniquely identified loss comparisons among pairs with different winners. All columns use panel sizes and winner memberships. The two rightmost columns add the shared-candidate count. Rounded ranks are reported to the nearest five percentile points. TabArena draws reuse tasks and folds.}
+\label{tab:panel-audit}
+\begin{tabular}{lrrrr}
+\toprule
+Equal-budget comparison & Distinct winners & Exact & Exact + overlap & Rounded + overlap \\
+\midrule
+UCR random vs.\ GP & \Evidence{PanelUcrChanged} & \Evidence{PanelUcrCross} & \Evidence{PanelUcrExact} & \Evidence{PanelUcrRounded} \\
+TabArena, 5 shared per family & \Evidence{PanelArenaLowChanged} & \Evidence{PanelArenaLowCross} & \Evidence{PanelArenaLowExact} & \Evidence{PanelArenaLowRounded} \\
+TabArena, 18 shared per family & \Evidence{PanelArenaHighChanged} & \Evidence{PanelArenaHighCross} & \Evidence{PanelArenaHighExact} & \Evidence{PanelArenaHighRounded} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the high-overlap replay, the same \Evidence{PanelArenaHighChanged} records support substantially more identified comparisons when the shared count is available (Table~\ref{tab:panel-audit}). Rounding loses some of that information. In the UCR comparison, both strict signs remained compatible in \Evidence{PanelUcrAmbiguous} cases even with the exact reports and overlap. Every actual loss ordering was in the corresponding feasible set. The low- and high-overlap settings changed which queries produced distinct winners, so the table compares information available on a fixed set of winner pairs within each row.
+
+\subsection{Disagreement with observed losses}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Fresh time-series fits. Rows compare each search at 5 and 20 proposals, beyond four defaults. Opposite changes are higher test loss with lower own-grid midrank. Intervals resample known source groups for the mean task-level fold rate.}
+\label{tab:adaptive}
+\begin{tabular}{lrrrrc}
+\toprule
+Search & Folds & Worse loss & Opposite & Default crossings & Rate (95\% interval) \\
+\midrule
+Random & \Evidence{AdaptiveRandomFolds} & \Evidence{AdaptiveRandomWorse} & \Evidence{AdaptiveRandomOpposite} & \Evidence{AdaptiveRandomCross} & \Evidence{AdaptiveRandomCI} \\
+Gaussian-process UCB & \Evidence{AdaptiveGpFolds} & \Evidence{AdaptiveGpWorse} & \Evidence{AdaptiveGpOpposite} & \Evidence{AdaptiveGpCross} & \Evidence{AdaptiveGpCI} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 20 proposals, the two searches chose winners with different test accuracy on \Evidence{AdaptiveMatchedDifferent} folds. The separate reference ranks favored the less accurate winner on \Evidence{AdaptiveMatchedWrong} of these, including \Evidence{AdaptiveMatchedMaterial} losses of at least one percentage point (mean task-level rate across all folds \Evidence{AdaptiveMatchedCI}). All of these cases involved a less accurate, better-ranked random-search winner. We then scored both winners against the union of tried configurations, counting each shared configuration once. The union ranks ordered the winners correctly on every fold with unequal accuracy, as guaranteed by Proposition~\ref{prop:common}. Within each search, reversals were also rare. The paired difference in rates (GP-guided minus random) was \Evidence{AdaptiveDifference}. These searches use identical trial counts but can incur different compute costs.
+
+\section{When the search budget grows}
+
+Let $A$ denote the smaller search grid and $B=A\cup D$ the larger grid, where $D$ is the set of added configurations. Both winners use the same validation scores and tie-breaking order. Write $u$ and $v$ for the respective winners and interpret $R_A(v)$ by comparing $v$ to the scores in $A$, whether or not $v$ belongs to $A$.
+
+\begin{proposition}[When a worse winner moves up]
+\label{prop:budget}
+Suppose $L(v)>L(u)$, $\lvert A\rvert=n$ and $\lvert D\rvert=m>0$. The larger search's reported rank improves, $R_B(v)<R_A(u)$, exactly when
+\[
+  m\{R_A(u)-R_D(v)\} > n\{R_A(v)-R_A(u)\}.
+\]
+\end{proposition}
+\begin{proof}
+Partition the larger rank into its contributions from $A$ and $D$ and rearrange $(n+m)R_B(v)<(n+m)R_A(u)$.
+\end{proof}
+
+The right side is the additional rank mass incurred by the worse winner among the original candidates. The left side is the effect of how the new candidates compare with that winner. This inequality can hold even when the test-loss increase is large: if the added configurations apart from $v$ all have losses higher than $L(v)$ and validation scores too weak to select them, then $R_B(v)$ tends to zero as their number grows. The selected models and their test losses remain fixed in this construction.
+
+On observed folds we evaluate both winners against both grids. Let $\Delta_{\mathrm{winner}}$ be the mean of $R_A(v)-R_A(u)$ and $R_B(v)-R_B(u)$. Let $\Delta_{\mathrm{ref}}$ be the mean of $R_B(u)-R_A(u)$ and $R_B(v)-R_A(v)$. These two contrasts sum exactly to $R_B(v)-R_A(u)$ by cancellation. When loss worsens, both terms in the winner contrast are nonnegative. An observed rank improvement thus requires the reference contrast to more than offset that nonnegative contribution. This decomposition compares observed scores on one test fold. It does not estimate which candidates would be proposed by a different adaptive optimizer.
+
+\begin{proposition}[What two saved ranks identify]
+\label{prop:two-ranks}
+Suppose the validation winner changes from $u$ to $v$ under the nested search, so $v\in D$. Given only $a=2nR_A(u)$ and $b=2(n+m)R_B(v)$ and the panel sizes, put $p=(a-1)\bmod 2$. In this special case of Proposition~\ref{prop:overlap}, the feasible values of $b$, inclusive of endpoints, are
+\[
+\begin{array}{ll}
+L(v)<L(u): & 1\le b\le a+2m-2-p,\\
+L(v)=L(u): & a+1\le b\le a+2m-1,\\
+L(v)>L(u): & a+2+p\le b\le 2(n+m)-1.
+\end{array}
+\]
+The loss-change sign is identified exactly when $b$ belongs to only one of the intervals.
+\end{proposition}
+\begin{proof}
+If $A\setminus\{u\}$ contains $\ell$ losses strictly below $L(u)$ and $t$ ties, then $a=1+2\ell+t$. The smallest feasible $t$ is $p$. When $L(v)<L(u)$, only those $\ell$ losses can contribute to $v$'s doubled rank in $A$. They can contribute any integer from $0$ to $2\ell$, and choosing $t=p$ maximizes the upper endpoint. When $L(v)>L(u)$, the $\ell+t+1$ losses at or below $L(u)$ each contribute $2$. The other candidates can add any integer from $0$ to $2(n-\ell-t-1)$, and choosing $t=p$ minimizes the lower endpoint. For a tie the contribution from $A$ equals $a$. In all three cases $v$ contributes one point in $D$ and the remaining $m-1$ candidates can add any integer between $0$ and $2(m-1)$. These assignments realize every integer in the stated intervals.
+\end{proof}
+
+\paragraph{Matched-budget replay.}
+The primary comparison expands the first five indexed random settings per tunable family to 20. On TabRepo, each fold retains at least two families, each complete at the larger budget, with $c1$ included at both budgets. On TabArena, CatBoost and ExtraTrees are searched and the two tabular foundation defaults are included at both budgets. The default-only comparator is the validation-best default at either budget. We prefer a default when validation scores tie and then use candidate identifiers. We screen TabArena for known names and aliases shared with the earlier tabular cohorts as described below. The endpoint is strictly lower midrank with strictly higher held-out loss on the same fold. We also count loss increases of at least 1\% of the positive fold-level default error, and cases in which the new winner falls below a default that the old winner matched or beat.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Opposite changes in midrank and test loss after search expansion. The interval is for the mean of dataset-level reversal fractions, bootstrapped over datasets with all folds kept together. Default crossings are a subset of opposite changes.}
+\label{tab:budget}
+\begin{tabular}{lrrrrc}
+\toprule
+Benchmark and budget & Folds & Worse loss & Opposite & Default crossings & Rate (95\% interval) \\
+\midrule
+TabRepo, 5 to 20 & \Evidence{BudgetRepoSplits} & \Evidence{BudgetRepoWorse} & \Evidence{BudgetRepoOpposite} & \Evidence{BudgetRepoCross} & \Evidence{BudgetRepoInterval} \\
+TabArena screened, 5 to 20 & \Evidence{BudgetArenaSplits} & \Evidence{BudgetArenaWorse} & \Evidence{BudgetArenaOpposite} & \Evidence{BudgetArenaCross} & \Evidence{BudgetArenaInterval} \\
+TabArena screened, 20 to 200 & \Evidence{BudgetArenaLargeSplits} & \Evidence{BudgetArenaLargeWorse} & \Evidence{BudgetArenaLargeOpposite} & \Evidence{BudgetArenaLargeCross} & \Evidence{BudgetArenaLargeInterval} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the primary comparison, reversals appeared on \Evidence{BudgetRepoAffected} TabRepo datasets and \Evidence{BudgetArenaAffected} screened TabArena datasets. Of the opposite-direction changes, \Evidence{BudgetRepoMaterial} and \Evidence{BudgetArenaMaterial}, respectively, had material loss increases. When drawing alternative five-setting prefixes from the same 20-setting grids in 16 fixed-seed draws per benchmark, the fold counts ranged from \Evidence{BudgetRepoPrefix} on TabRepo and from \Evidence{BudgetArenaPrefix} on screened TabArena. These draws measure sensitivity to which settings appear first and reuse the same folds and candidates. No worse-loss fold switched from unfavorable to favorable at $R<1/2$ in the primary comparison. The secondary 20-to-200 replay gave \Evidence{BudgetArenaLargeFlips} such switch in the screened cohort. The empirical pattern is thus primarily a change in rank strength, with weaker evidence for changes in the binary label.
+
+Proposition~\ref{prop:two-ranks} gives a separate measure of information loss. Among folds with different winners, the saved ranks alone were compatible with both strict signs on \Evidence{BudgetRepoAmbiguous} of \Evidence{BudgetRepoChanged} TabRepo folds and on \Evidence{BudgetArenaAmbiguous} of \Evidence{BudgetArenaChanged} screened TabArena folds. The actual paired test losses always satisfied the bounds.
+
+\section{Implications and limits}
+
+\paragraph{Common-reference ranks after aggregation.}
+The fold-level result does not carry over to mean ranks. Consider the same reference losses $(0.39,0.392,0.394,0.396,0.398,0.40,0.55)$ on two folds. A change from $0.40$ to $0.39$ on the first fold improves midrank by $5/7$, while a change from $0.40$ to $0.55$ on the second worsens it by $1/7$. The mean rank improves even though mean loss increases by $0.07$. In a retrospective check of the 5-to-20 replays, mean common-reference rank and mean native loss ordered the budgets in opposite directions on \Evidence{AggregateRepoOpposite} of \Evidence{AggregateRepoCompared} TabRepo datasets and \Evidence{AggregateArenaOpposite} of \Evidence{AggregateArenaCompared} screened TabArena datasets with nonzero mean loss differences. We found \Evidence{AggregateUcrOpposite} such cases among \Evidence{AggregateUcrCompared} UCR datasets with different mean accuracies at the matched 20-proposal budget. All averages are within dataset and weight folds equally.
+
+\paragraph{What to report.}
+Fix the comparator policy before viewing test scores. Save winner and comparator identifiers and their paired held-out losses on every split. If only rank summaries can be retained, keep the integer doubled rank masses, panel sizes and overlap metadata required by Proposition~\ref{prop:overlap}. When reporting ranks across budgets or search procedures, score winners against a shared declared reference and record how ties and repeated configurations are handled. Summarize benefit using paired losses within each dataset. If a rule is intended to improve a future selection, evaluate it on data held out from the diagnostic itself. Appendices~\ref{app:defaults}--\ref{app:warning} include default comparisons, later-horizon checks, and a validation-only warning experiment. The latter two did not establish a reliable rule for selecting future winners. Our adaptive experiment evaluates one acquisition rule on finite spaces of time-series classifiers. The observed rates are specific to these search spaces, budgets, metrics, and dataset sources.
+
+\paragraph{Reproducibility.}
+The anonymous supplement contains the implementation, rank and trial records, input checksums, and the scripts to rebuild the results and to refit the adaptive search from the public UCR files. Its independent integer-feasibility check covers every distinct-winner pair in Table~\ref{tab:panel-audit}. The protocols identify retrospective checks and list the data versions and selection rules.
+
+\bibliographystyle{tmlr}
+\bibliography{references}
+
+\appendix
+\section{Adaptive-search implementation and audit trail}
+\label{app:adaptive}
+
+UCR eligibility and split construction are shared with the fixed-grid UCR experiment. The archive's original test split is retained and exact duplicate feature vectors cannot cross the fixed training/test boundary. Identical training series share validation groups, and both policies use identical training and validation indices on every fold. The archive test labels are used for the unseen-class eligibility check and to score frozen schedules and validation winners. The GP sees neither them nor the accuracy of any test prediction.
+
+We use samplewise normalization before downsampling to at most 128 time samples, taking log Fourier magnitudes, or forming summaries of up to 16 windows. Ridge uses either time samples or Fourier magnitudes, with penalty $10^j$ for $j\in\{-4,\ldots,3\}$ and default 1. Training-fitted feature scales are used for each ridge fit. Nearest neighbors uses the time samples, $k\in\{1,3,5,7\}$ and uniform or distance weighting, with default uniform 1-NN. ExtraTrees uses 48 trees on the window summary features, leaf size in $\{1,2,4,8\}$, and candidate feature counts given by square root or fractions $\{0.35,0.65,1\}$, with default leaf size 1 and square root. The candidate pool has 40 settings including the four defaults.
+
+The GP surrogate uses independent squared-exponential kernels per family on coordinates scaled to $[0,1]$, with length scale 0.45 and diagonal regularization 0.05. It standardizes observed validation accuracy using a minimum scale of 0.02. Each adaptive proposal maximizes the posterior mean plus one posterior standard deviation over unseen settings. The same preassigned random order breaks acquisition ties. The final validation selection prefers a default in a tie and then the smaller candidate index. Shared settings use the same trained estimator in both schedules. The ledger saves the proposed configuration, validation and test accuracy, and training size for every fold. The replay rebuilds both proposal orders with the saved validation scores and checks all shared fits. The experiment comprised \Evidence{AdaptiveFits} distinct fits and took \Evidence{AdaptiveMinutes} minutes of wall time on an Intel Core i5-10300H CPU using three workers, with numerical-library threads limited to one. The fit count excludes duplicated ledger entries for shared candidates. Runtime excludes downloads.
+
+\section{Ranks and default comparators}
+\label{app:defaults}
+
+\subsection{The default comparison within a panel}
+
+Let $C$ be the candidate set on a split, $C_f$ its candidates from family $f$, $w$ the validation winner, and $d_f$ the designated default of the winner's family. The paired gain is $G=L(d_f)-L(w)$. We use the threshold $R_C(w)<1/2$ in rank-based analyses. The default-policy experiment uses a strict improvement over the test-grid median. These thresholds can differ when there are ties.
+
+\begin{proposition}[Reference composition]
+The pooled rank is the weighted mean $\sum_f |C_f|R_{C_f}/|C|$. Its attainable interval over arbitrary nonnegative family weights summing to one is the interval spanned by the family ranks. Replicating whole families in the reference set can approximate any such weighted rank, while leaving $w$, $G$, and each within-family rank unchanged.
+\end{proposition}
+\begin{proof}
+Partition the sum defining the pooled rank by family. Weighted averages of finitely many scalars fill their convex hull. Increasing multiplicities approaches any desired family-weight vector by rational weights. Selection and all losses are held fixed during reweighting.
+\end{proof}
+
+For a bounded perturbation, let $S_f=|C_f|(R_{C_f}(w)-1/2)$, and let $S_-$ and $S_+$ sum its negative and positive terms, respectively. Keeping or doubling each family's contribution gives minimum centered rank numerator $2S_-+S_+$ and maximum $S_-+2S_+$. Both labels are therefore attainable by this operation precisely when the minimum is strictly negative and the maximum is nonnegative. This is a reference-set stress test that replicates scores, while the selection grid and all fitted models are held fixed.
+
+The next result applies when the rank is known but the default's location in that ranking is unavailable.
+
+\begin{proposition}[What a saved rank identifies]
+Suppose the reference of size $n\geq 2$ contains the winner and its distinct default, and the only information about the losses is the saved midrank $r$. Define the integer $k=2nr$. A default contribution $q\in\{0,1,2\}$, corresponding respectively to a win for the tuned model, a tie, and a loss, is feasible exactly when
+\[
+0 \leq k-1-q \leq 2(n-2).
+\]
+The sign of the gain is identified exactly when this feasible set is a singleton.
+\end{proposition}
+\begin{proof}
+The winner contributes one doubled midrank point and the default contributes $q$. Each remaining candidate contributes zero, one, or two points. Their feasible sums fill all integers from zero through $2(n-2)$, since arbitrary candidates may be assigned a loss above, equal to, or below the winner's. This constructs a compatible loss assignment for every feasible $q$.
+\end{proof}
+
+The proposition applies to pooled and within-family midranks. Moreover, given the within-family rank and family size, adding the pooled rank and grid size cannot resolve any remaining ambiguity. The pooled rank fixes the contribution of candidates outside the family, which can be held fixed while reassigning losses within the family at the same within-family midrank.
+
+\subsection{TabRepo evaluation}
+
+\paragraph{Protocol.}
+We use the public TabRepo configuration-score release \citep{salinas2024tabrepo}, with \Evidence{TabTasks} datasets and three splits per dataset after eligibility filtering. Each split retains families with a finite AutoGluon \texttt{c1} score on validation and test, and at least two retained families. We use \texttt{c1} as the reference and select by validation error, preferring defaults in a tie followed by candidate identifier. The equal-budget check uses \texttt{c1} and the first 20 indexed random configurations of each complete family and selects a winner again under that grid. We resample whole datasets for paired AUROC differences, keeping the folds together.
+
+\paragraph{Magnitude and direction of disagreement.}
+Of the \Evidence{TabFavorable} splits with $R_C<1/2$, \Evidence{TabFalseClear} have negative paired gain. In \Evidence{TabMaterial} of these splits, the degradation is at least 1\% of the absolute default error. Among the \Evidence{TabUnfavorable} splits with $R_C\geq 1/2$, \Evidence{TabUnfavorableWins} have positive paired gain. On the observed scores, arbitrary reweighting could attain both threshold labels on \Evidence{TabUnbounded} of \Evidence{TabSplits} splits. Allowing selected families' multiplicities in the audit reference to double was enough to switch labels on \Evidence{TabDouble} splits in the natural grid and \Evidence{TabEqualDouble} in the equal-budget grid. Simply setting family weights equal in the natural grid changed \Evidence{TabRebalance} labels. These counts bound the sensitivity to particular reference perturbations on this release.
+
+\begin{table}[t]
+\centering
+\caption{Same-test discrimination among winners that differ from their own default. Differences are within-family minus pooled AUROC. Intervals are paired bootstrap intervals, resampled by dataset for TabRepo and by series for M4. The last column removes the selected family's default entry from both reference ranks while holding the outcome fixed.}
+\label{tab:diagnostic}
+\begin{tabular}{lrrr}
+\toprule
+Sample & Changed winners & AUROC difference & With default omitted \\
+\midrule
+TabRepo, natural grid & \Evidence{TabNaturalN} & \Evidence{TabNaturalFull} & \Evidence{TabNaturalWithout} \\
+TabRepo, equal budget & \Evidence{TabEqualN} & \Evidence{TabEqualFull} & \Evidence{TabEqualWithout} \\
+M4, evaluation cohort & \Evidence{MFourEvalN} & \Evidence{MFourEvalFull} & \Evidence{MFourEvalWithout} \\
+M4, replication cohort & \Evidence{MFourHoldN} & \Evidence{MFourHoldFull} & \Evidence{MFourHoldWithout} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Does family matching help beyond counting the default?}
+In the natural grid, pooled rank has AUROC \Evidence{TabPooledAuc} and the within-family rank has AUROC \Evidence{TabFamilyAuc} on splits with a changed configuration. Table~\ref{tab:diagnostic} shows that the difference persists after removing the default from both ranks. For this check the default is still used as the definition of the outcome. The ablation addresses the direct contribution of the default entry to the statistic. Scores for the winner still enter both the rank and the outcome on a common test split.
+
+\paragraph{How often does the reported rank settle the comparison?}
+We applied the rank-identification criterion to the \Evidence{TabNaturalN} changed winners in the natural tabular grid. The pooled rank and reference size uniquely identify the sign in \Evidence{TabPooledId} splits. The within-family rank and family size uniquely identify it in \Evidence{TabFamilyId} splits. The within-family summary is compatible with both a strict win and a strict loss in \Evidence{TabAmbiguous} of \Evidence{TabNaturalN} splits, even when the pooled rank is also available. On the equal-budget grid, both signs remain feasible in \Evidence{TabEqualAmbiguous} of \Evidence{TabEqualN} splits. These are compatibility counts for the information in a reported rank. They use no model for how the candidate losses were generated.
+
+\paragraph{Comparison against a default-only selection policy.}
+We also compare the full search against choosing the best of the family defaults on validation. This contrast includes both the choice of family and the tuning decision. The two policies share the validation split and are fixed before scoring on test. There were \Evidence{TabStrictLoss} losses to the default-only policy among \Evidence{TabStrictClear} strictly above-median TabRepo selections (\Evidence{TabStrictRate}). A dataset-level decision that required a favorable rank on a majority of splits cleared \Evidence{TabTaskClear} datasets. On \Evidence{TabTaskLoss} of those, the full search had worse mean test performance than default-only selection. We average paired differences within each dataset, so this comparison does not combine loss units across tasks.
+
+\subsection{Default-only selection with tabular foundation models}
+
+TabArena provides matched validation and test scores for many model configurations \citep{erickson2026tabarena}. From the checksum-pinned \texttt{tabarena-2026-07-13} release, we used the defaults of TabICLv2 and TabPFN-3 alongside CatBoost and ExtraTrees. The default-only policy could choose any of the four released defaults. The search policy could also choose the first 20 indexed random configurations of each tree family. Both policies used the same folds, selected by released validation error, and were compared on the released test error (one minus AUROC, RMSE, or log loss as appropriate). We used this as a fixed configuration-count contrast. Training costs can differ by family and configuration \citep{sivaprasad2020optimizer}.
+
+A task passed the rank rule if the search winner's test error was strictly below the candidate-grid median on more than half its folds. Among these tasks, a material reversal was a mean test error at least 1\% higher than the positive mean test error of the default-only policy. The primary analysis screens out normalized dataset names and known aliases shared with TabRepo or the PMLB candidate list. Name screening cannot establish record-level disjointness or rule out overlap with foundation-model pretraining. We resample complete datasets, keeping folds together. The protocol set out evidence objectives of at least 25 screened tasks, a reversal rate of at least 15\%, and a lower 95\% bootstrap bound above 10\%.
+
+\begin{table}[t]
+\centering
+\small
+\caption{TabArena material reversals among tasks passing the majority rank rule. Each entry gives reversals, eligible rank-clearing tasks, and a dataset-bootstrap interval for their fraction. The screened cohort removes names and known aliases shared with the earlier tabular corpora.}
+\label{tab:arena}
+\begin{tabular}{lcc}
+\toprule
+Search grid & Screened (\Evidence{ArenaTasks} tasks) & All (\Evidence{ArenaAllTasks} tasks) \\
+\midrule
+20 per tree family plus four defaults & \Evidence{ArenaLoss}/\Evidence{ArenaClears}, \Evidence{ArenaCI} & \Evidence{ArenaAllLoss}/\Evidence{ArenaAllClears}, \Evidence{ArenaAllCI} \\
+200 per tree family plus four defaults & \Evidence{ArenaWideLoss}/\Evidence{ArenaWideClears}, \Evidence{ArenaWideCI} & \Evidence{ArenaWideAllLoss}/\Evidence{ArenaWideAllClears}, \Evidence{ArenaWideAllCI} \\
+20 per tree family plus two tree defaults & \Evidence{ArenaClassicalLoss}/\Evidence{ArenaClassicalClears}, \Evidence{ArenaClassicalCI} & \Evidence{ArenaClassicalAllLoss}/\Evidence{ArenaClassicalAllClears}, \Evidence{ArenaClassicalAllCI} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All \Evidence{ArenaClears} screened tasks passed the primary rank rule. The default-only policy nevertheless had lower mean error on \Evidence{ArenaAnyLoss} tasks, including \Evidence{ArenaLoss} material reversals. The point estimate was \Evidence{ArenaRate}. Its lower bound missed the evidence objective in the primary protocol. Reversals also occurred with 200 random configurations per tree family and when both foundation defaults were removed from both policies (Table~\ref{tab:arena}). In particular, the rank rule passed every screened task in all three conditions and provided no task-level warning about these observed losses. The same tasks underlie all three search conditions.
+
+\section{Fixed-grid replication with freshly fitted models}
+\label{app:fixed-grid}
+
+We tested the default-policy comparison on classification tasks from Penn Machine Learning Benchmarks \citep{romano2022pmlb}. We fixed a candidate task list after excluding known overlaps and aliases with TabRepo. We excluded tables with known post-outcome predictors or unresolved grouping risks. We kept duplicate feature rows together, grouped molecules and speakers when identifiers were available, and omitted identifiers from the corresponding predictors. We excluded tasks for which the three disjoint test folds could not all be paired with training and validation folds containing every class. These checks address detectable overlap and leakage in the released inputs.
+
+We fitted logistic regression, random forests, extremely randomized trees, and histogram gradient boosting. Each family had one designated default and four fixed alternatives, varying regularization, minimum leaf size, or maximum leaf count as appropriate. All fits used training rows alone. Both policies selected by validation log loss before comparison on test. The forest size was held fixed at 64 for all candidates in the two forest families. We measured losses among winners strictly above the test-grid median, with a dataset bootstrap over all three splits together. The primary criterion required at least 18 evaluated tasks, disagreement on at least 15\% of favorable-ranked splits, and a lower 95\% bound above 10\%. We retained the thresholds when addressing grouping and provenance problems in the inputs before reviewing the outcome.
+
+\PmlbResults
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{policy_disagreement.pdf}
+\caption{Disagreement with default-only selection among strictly above-median winners. Labels report losses and the number of favorable-ranked splits. Intervals resample whole datasets; the imputation check is exploratory and shares datasets with the PMLB primary run.}
+\label{fig:policy-disagreement}
+\end{figure}
+
+\subsection{Dataset-level replication on time series}
+
+We evaluated the default-policy comparison on the UCR time-series classification archive \citep{dau2019ucr}. Eligibility bounds on training size, test size and series length were applied to the published catalog before fitting. We excluded known name overlaps with the earlier benchmarks, specified simulated tasks, nonfinite series, tasks with inadequate class support, and exact feature duplicates crossing the official train/test boundary. We kept the official test partition for evaluation. Each selection was performed on one of three validation folds inside the original training partition, with exact duplicate training series grouped before allocation. Some datasets share collection protocols or related representations. We cluster the bootstrap by known shared source families and retain singleton clusters for the remaining tasks. This grouping does not establish independent subjects across the archive.
+
+The candidate families were ridge classifiers on normalized time samples, ridge classifiers on log Fourier magnitudes, Euclidean nearest neighbors using the normalized samples, and extremely randomized trees on window summaries. Every family had one designated default and three alternatives. Full search and default-only selection used the same validation folds, accuracy metric, and candidate fits. A dataset passed the rank rule if its selected test accuracy was strictly above the grid median in at least two of three decisions. The primary endpoint was a reduction of at least one percentage point in mean test accuracy among these passing datasets, where the mean is over selection decisions sharing the official test set. The criterion set before scoring required at least 45 source groups, a reversal rate of at least 15\%, and a lower 95\% cluster-bootstrap bound above 10\%.
+
+The final cohort contained \Evidence{UcrTasks} datasets in \Evidence{UcrSources} known source groups. Of \Evidence{UcrClear} datasets that passed the rank rule, \Evidence{UcrReversals} had a material reversal (\Evidence{UcrRate}, 95\% interval \Evidence{UcrInterval}). Across these reversals the mean loss was \Evidence{UcrMeanLoss} percentage points. The primary analysis \Evidence{UcrGate} the source-group count and lower-bound requirements. For comparison, \Evidence{UcrAnyLoss} rank-clearing tasks had a negative mean accuracy difference of any size. At the individual decision level, \Evidence{UcrSplitLoss} of \Evidence{UcrSplitClear} strictly above-median decisions lost to the default-only policy. These decisions reuse the archive test data within each task and are descriptive.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{ucr_policy_gains.pdf}
+\caption{Dataset-level accuracy gain on UCR, measured in percentage points as full-search accuracy minus default-only accuracy. Each point is a task. A blue point on or below the dashed line is a material reversal of the majority-rank decision.}
+\label{fig:ucr-policy}
+\end{figure}
+
+As a descriptive sensitivity check, reversals occurred in \Evidence{UcrReversalSources} source groups, and deleting each source group in turn gave rates from \Evidence{UcrLeaveSourceOut}. This checks concentration of the recorded reversals and leaves the primary criterion unchanged.
+
+\section{Forecasting across horizons}
+
+The M5 study uses \texttt{sales\_train\_evaluation.csv} (\url{https://doi.org/10.5281/zenodo.10203108}). The evaluation covers days $d_{1774}$ to $d_{1941}$ in six consecutive 28-day blocks, following six calibration origins ending at $d_{1745}$.
+
+\paragraph{M4.}
+We evaluate moving-average, exponential smoothing, damped-trend and regularized autoregressive grids on three consecutive horizons per series \citep{makridakis2020m4}. The first horizon selects a configuration, the second supplies the diagnostic, and the final horizon supplies the evaluation loss. Each method is refitted with information available at its forecast origin. The first \Evidence{MFourPilotSize} series calibrate a rule for retaining a changed configuration at 50\% coverage. An evaluation sample of \Evidence{MFourEvalSize} series and an additional sample of \Evidence{MFourHoldSize} series exclude every previously sampled series. Calibration uses diagnostics alone. A cutoff tie contributes expected loss over the randomized action.
+
+In the later-horizon decision, the within-family rule reduced MASE relative to the pooled rule by \Evidence{MFourEvalRank} on the 1,200-series cohort. The corresponding estimate on the 300-series cohort was \Evidence{MFourHoldRank}. A rule based on the earlier measured paired gain reduced MASE relative to keeping the validation winner by \Evidence{MFourEvalPaired} and \Evidence{MFourHoldPaired}, respectively, among changed configurations. Both cohorts belong to the same benchmark. The reference-rank comparisons in Table~\ref{tab:diagnostic} instead use the final horizon for both diagnostic and outcome.
+
+\paragraph{M5.}
+We evaluate four five-candidate families using past daily unit sales from the M5 Accuracy benchmark \citep{makridakis2022m5}. Within each of the three product categories, 40 products calibrate thresholds and 80 separate products are reserved for evaluation. Eligible item--store series have a positive RMSSE scale at the earliest origin. Each policy receives the same candidate forecasts. The audited rules select from the first three of four preceding 28-day blocks and use the fourth as an honest diagnostic. The primary baseline selects by the mean RMSSE across all four preceding blocks. A pooled multi-output ridge model fits jointly on available histories from both cohorts, so the separation is for policy calibration and evaluation. We average bottom-level RMSSE uniformly over eligible item--store series and origins and resample product clusters within category. Inference is conditional on the sampled calendar and stores.
+
+\MFiveResults
+
+\paragraph{Scope check with walk-forward portfolio selection.}
+In each of four regions we selected the best trailing five-year Sharpe ratio among 25 size/book-to-market portfolios \citep{frenchdata}. We compared next-year Sharpe with daily equal allocation \citep{demiguel2009optimal} over 2005--2024. Of \Evidence{FinanceClear} winners at or above the test-grid median, \Evidence{FinanceLoss} lost to equal allocation, all in Europe. This missed the criterion of 25\% in at least three regions. Equal allocation is a diversification comparator.
+
+\section{Can validation scores flag a misleading rank?}
+\label{app:warning}
+
+Among winners that differed from their defaults, we tested whether validation scores flag a favorable test rank paired with a strict loss to the selected family's default. The logistic baseline uses validation gain over default divided by the validation-score range. The expansion adds the default percentile, its score relative to other defaults, the winner margin, the selected family's candidate share, and log grid size. We used \Evidence{WarningTrain} TabRepo datasets for fitting, \Evidence{WarningHoldout} separate datasets for evaluation, and the same fitted models for retrospective transfer to M4 and M5. The criterion set before fitting required a paired AUROC increase of at least 0.03 with a positive lower 95\% bound on both TabRepo and M5.
+
+\begin{table}[!ht]
+\centering
+\caption{Prediction of a misleading rank from validation scores. Intervals resample TabRepo datasets, M4 series, or M5 products as complete clusters.}
+\begin{tabular}{lrrr}
+\toprule
+Evaluation & Gain baseline & Expanded model & Paired change in AUROC \\
+\midrule
+TabRepo holdout & \Evidence{WarningTabBase} & \Evidence{WarningTabModel} & \Evidence{WarningTabDelta} \\
+M4 replication & \Evidence{WarningMFourBase} & \Evidence{WarningMFourModel} & \Evidence{WarningMFourDelta} \\
+M5 evaluation & \Evidence{WarningMFiveBase} & \Evidence{WarningMFiveModel} & \Evidence{WarningMFiveDelta} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The expanded rule missed the criterion. AUROC rose on M4 and fell on both held-out TabRepo and M5.
+
+
+\section{Forecasting search grids}
+
+\paragraph{M4.} Comparator settings come first. Trailing means use windows $(1,2,4,8,16,32)$, exponential smoothing uses $(0.2,0.05,0.1,0.4,0.6,0.9)$, and damped trends use windows $(16,4,8,24,32,64)$ with damping $0.9$. Ridge autoregression uses lags $(3,1,2,4,6,8)$. MASE uses the mean absolute seasonal difference available at each origin. We resample series for discrimination comparisons and resample within frequency for policy comparisons.
+
+\paragraph{M5.} The trailing mean uses $(28,7,14,56,112)$ days. The weekday mean uses $(4,1,2,8,13)$ weeks. Croston's SBA method \citep{syntetos2005accuracy} uses smoothing $(0.1,0.05,0.2,0.3,0.5)$ and a 364-day lookback. Pooled ridge uses penalties $(10,0.1,1,100,1000)$ to predict 28 log counts from recent means and weekday means using the 14 most recent nonoverlapping blocks. Converted counts are clipped at zero. Cohorts are fixed by $d_{1465}$. The RMSSE scale uses historical first differences after the first nonzero sale at each origin.
+\end{document}

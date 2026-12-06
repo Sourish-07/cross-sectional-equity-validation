@@ -1,0 +1,30 @@
+TEST: T22 multitrial_pbo
+UNIVERSE: etf
+COMMAND: python -m src.multitrial.T22_multitrial_pbo --universe etf
+STARTED: 2026-11-04T19:36:15.488488+00:00 / FINISHED: 2026-11-04T19:36:16.033096+00:00 / RUNTIME: 0.54s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Quantify observed PBO across N=7, 15, 30 and compare against combinatorial chance levels.
+-----------------------------------------------------------------------
+Multi-Trial PBO Analysis across Grid Sizes:
+Universe: etf
+
+Summary Table:
+Size (N) | Splits | Observed PBO | Exact Chance Level | Winner IS Sharpe | Winner OOS Sharpe | Winner Tree Share
+N= 7     |     45 | 0.1333       | 0.4286             | 0.9010           | 0.8311            | 42.2%
+N=15     |     45 | 0.1333       | 0.4667             | 0.9646           | 0.9374            | 31.1%
+N=30     |     45 | 0.2667       | 0.5000             | 0.9772           | 0.9089            | 37.8%
+-----------------------------------------------------------------------
+KEY NUMBERS:
+pbo_n7 = 0.133333
+pbo_n15 = 0.133333
+pbo_n30 = 0.266667
+chance_n7 = 0.428571
+chance_n15 = 0.466667
+chance_n30 = 0.500000
+tree_share_n7 = 0.422222
+tree_share_n15 = 0.311111
+tree_share_n30 = 0.377778
+PRE-DECLARED CRITERION: Document multi-trial PBO and winner performance across grid sizes (INFO)
+STATUS: INFO

@@ -1,0 +1,53 @@
+TEST: T24 within_split_r
+UNIVERSE: etf
+COMMAND: python -m src.multitrial.T24_within_split_r --universe etf
+STARTED: 2026-11-04T19:36:34.583950+00:00 / FINISHED: 2026-11-04T19:36:35.350462+00:00 / RUNTIME: 0.77s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Quantify within-split IS/OOS rank agreement and linear correlation.
+-----------------------------------------------------------------------
+Within-Split Correlation Analysis (IS vs OOS Sharpe):
+Universe: etf
+
+Summary across Grid Sizes:
+
+--- Grid Size N=7 (M=7 trials, 45 splits) ---
+- Pearson r:  Mean = 0.5753 (SE_jack = 0.1588) | Median = 0.8775 | SD = 0.5109
+- Spearman rho: Mean = 0.4857 (SE_jack = 0.1325) | Median = 0.6786 | SD = 0.4553
+- Kendall tau:  Mean = 0.4158 | Median = 0.5238 | SD = 0.3742
+- Splits with negative Pearson r (r < 0): 13.3% (6/45)
+
+--- Grid Size N=15 (M=15 trials, 45 splits) ---
+- Pearson r:  Mean = 0.5753 (SE_jack = 0.1608) | Median = 0.8025 | SD = 0.4681
+- Spearman rho: Mean = 0.5257 (SE_jack = 0.1300) | Median = 0.7000 | SD = 0.3974
+- Kendall tau:  Mean = 0.4243 | Median = 0.5048 | SD = 0.3103
+- Splits with negative Pearson r (r < 0): 15.6% (7/45)
+
+--- Grid Size N=30 (M=30 trials, 45 splits) ---
+- Pearson r:  Mean = 0.5135 (SE_jack = 0.1659) | Median = 0.7338 | SD = 0.4844
+- Spearman rho: Mean = 0.3316 (SE_jack = 0.0928) | Median = 0.3826 | SD = 0.3062
+- Kendall tau:  Mean = 0.2497 | Median = 0.2702 | SD = 0.2278
+- Splits with negative Pearson r (r < 0): 22.2% (10/45)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_pearson_r_n7 = 0.575316
+jack_se_pearson_n7 = 0.158776
+mean_spearman_rho_n7 = 0.485700
+jack_se_spearman_n7 = 0.132529
+mean_kendall_tau_n7 = 0.415767
+share_neg_r_n7 = 0.133333
+mean_pearson_r_n15 = 0.575288
+jack_se_pearson_n15 = 0.160763
+mean_spearman_rho_n15 = 0.525712
+jack_se_spearman_n15 = 0.130018
+mean_kendall_tau_n15 = 0.424302
+share_neg_r_n15 = 0.155556
+mean_pearson_r_n30 = 0.513451
+jack_se_pearson_n30 = 0.165938
+mean_spearman_rho_n30 = 0.331587
+jack_se_spearman_n30 = 0.092817
+mean_kendall_tau_n30 = 0.249682
+share_neg_r_n30 = 0.222222
+PRE-DECLARED CRITERION: Document Pearson r, Spearman rho, and Kendall tau metrics across splits (INFO)
+STATUS: INFO

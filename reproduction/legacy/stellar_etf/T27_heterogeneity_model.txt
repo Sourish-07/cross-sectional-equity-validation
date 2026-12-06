@@ -1,0 +1,35 @@
+TEST: T27 heterogeneity_model
+UNIVERSE: etf
+COMMAND: python -m src.multitrial.T27_heterogeneity_model --universe etf
+STARTED: 2026-11-04T19:37:07.463734+00:00 / FINISHED: 2026-11-04T19:37:09.505509+00:00 / RUNTIME: 2.04s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate two-group mixture model accounting for family heterogeneity in PBO.
+-----------------------------------------------------------------------
+Two-Group Model Family Heterogeneity Simulation:
+Universe: etf (200,000 Monte Carlo draws per grid size)
+
+Empirical Family Parameters (from N=30 splits):
+- Linear Family: Mean Pearson r = 0.6564, IS Dispersion SD = 0.3495
+- Tree Family:   Mean Pearson r = 0.0125, IS Dispersion SD = 0.0734
+
+Simulation Results:
+Grid Size | Composition (Lin/Tree) | Observed Pooled PBO | Predicted Mixture PBO | Difference
+N= 7      |  4 Lin /  3 Tree     | 0.1333              | 0.1562                 | 0.0229
+N=15      | 10 Lin /  5 Tree     | 0.1333              | 0.0950                 | 0.0383
+N=30      | 10 Lin / 20 Tree     | 0.2667              | 0.1151                 | 0.1516
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_r_lin = 0.656354
+mean_r_tree = 0.012536
+mean_sd_lin = 0.349524
+mean_sd_tree = 0.073398
+sim_pbo_mixture_n7 = 0.156225
+obs_pbo_n7 = 0.133333
+sim_pbo_mixture_n15 = 0.095040
+obs_pbo_n15 = 0.133333
+sim_pbo_mixture_n30 = 0.115115
+obs_pbo_n30 = 0.266667
+PRE-DECLARED CRITERION: Document two-group predicted vs observed PBO across grid sizes (INFO)
+STATUS: INFO

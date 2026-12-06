@@ -1,53 +1,35 @@
-# Backtest Overfitting Verification Suite
+# Identifying Test-Loss Order from Ranks on Overlapping Search Grids
 
-This repository contains the replication and verification pipeline for the study:
-"What do backtest-overfitting scores measure?" (TMLR research project).
+This is the research extension of the original cross-sectional equity preprint. Start with the [current manuscript](paper/submission-3/main.pdf) and its [LaTeX source](paper/submission-3/main.tex). The original preprint remains on the [`main` branch](https://github.com/Sourish-07/cross-sectional-equity-validation/tree/main).
 
-## Purpose
-The project evaluates what combinatorial and fold-based overfitting statistics
-measure across equity and ETF universes under historical market data, examining
-seam-date boundary conditions, combinatorial dependence, and implied PBO models.
+## What the paper establishes
 
-## Setup
-1. Ensure Python 3.10+ is installed.
-2. Install exact pinned dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Two winner ranks from different search grids can leave the direction of the test-loss difference unresolved. The paper gives an exact certificate for the loss orderings consistent with the two ranks, their reporting precision, and the overlap between candidate sets. In the high-overlap TabArena replay, adding the shared-candidate count settled 87 of 141 comparisons with different winners, up from 11 when only ranks and winner memberships were available. Rounding the ranks to five percentage points reduced that to 52. These are descriptive counts from the recorded search pairs. On UCR, both strict loss orderings remained compatible with 37 of 55 distinct-winner comparisons. Common-reference ranks preserve ordering within an evaluation fold. The dataset-level aggregation analysis separately checks whether that ordering survives averaging.
 
-## How to Run
-Run the unified verification orchestrator:
-- **Smoke test** (fast end-to-end check on synthetic data):
-  ```bash
-  python -m src.run_all --smoke --universe both
-  ```
-- **Full experimental pipeline**:
-  ```bash
-  python -m src.run_all --universe both
-  ```
-- **Universe options**: `--universe {stellar, etf, both}`
-- **Unit test suite**:
-  ```bash
-  pytest -v tests/test_suite.py
-  ```
+## Reproduce the manuscript
 
-## Repository Layout
-```text
-README.md                 # Project documentation and reproduction guide
-requirements.txt          # Pinned exact package dependencies
-.gitignore                # Ignored data, archives, outputs, caches
-src/
-  config.py               # Universe definitions, seeds, dates, paths
-  reporting.py            # Standardized test report formatter and hashing
-  run_all.py              # Memory-aware orchestrator
-  pipeline/               # Data ingest, seam fix, features, CV, portfolio, grids
-  audits/                 # Data and environment audit test scripts (T00-T08)
-  foldscore/              # Single-model fold score evaluation (T10-T16)
-  multitrial/             # Combinatorial multi-trial analysis (T20-T32)
-  costs/                  # Portfolio turnover and net cost sweeps (T40-T42)
-  robustness/             # Seam before/after and IS-slice sensitivity (T50-T51)
-  figures/                # Publication figures generator (G01-G08)
-  packaging/              # Numbers export and anonymized packaging (T90-T92)
-tests/
-  test_suite.py           # Comprehensive pytest suite (U01 items 1-12)
+Use Python 3.13 from the repository root.
+
+```bash
+python -m pip install -r requirements-paper.txt pytest==9.2.0
+python -m pytest -q tests --ignore=tests/test_suite.py
+python -m reproduction.verify
+python -m reproduction.verify_panel_integer
 ```
+
+The verification command checks the SHA-256 of the 56 saved inputs and rebuilds the manuscript numbers and figures under `Output/reproduced-submission-3/`. The independent integer solver checks the loss orderings on all 937 records with distinct winners. Both checks run from the committed records without downloading datasets or refitting models.
+
+The [paper directory](paper/submission-3/) includes the bibliography, figure PDFs, generated values, and the TMLR template. Run `pdflatex main.tex`, `bibtex main`, then `pdflatex main.tex` twice in that directory to compile it. The [release](https://github.com/Sourish-07/cross-sectional-equity-validation/releases/tag/submission-3-reproduction-v1) also provides a self-contained anonymous supplement.
+
+## Find the evidence
+
+| Path | Contents |
+| --- | --- |
+| [`paper/submission-3/`](paper/submission-3/) | Current PDF, LaTeX, bibliography, figures, and template |
+| [`reproduction/README.md`](reproduction/README.md) | Claim-to-file map, dataset provenance, checkpoint contents, and rerun commands |
+| [`reproduction/evidence/`](reproduction/evidence/) | Protocols, trial ledgers, rank records, score tables, and summary files |
+| [`reproduction/legacy/`](reproduction/legacy/) | Earlier backtest diagnostics and figures that provide context for the extension |
+| [`src/multitrial/`](src/multitrial/) | Rank certificate, split-level audit, and experiment runners |
+| [`tests/`](tests/) | Logic checks, empirical replay checks, and historical pipeline tests |
+
+The historical numerical reports record the results of their original runs. Their failure flags remain visible. The current manuscript's headline findings come from the TabArena and UCR rank records. The [reproduction guide](reproduction/README.md) explains how to recover the historical run outputs and which source files require local copies.

@@ -1,0 +1,40 @@
+TEST: T42 winner_net_sharpe
+UNIVERSE: etf
+COMMAND: python -m src.costs.T42_winner_net_sharpe --universe etf
+STARTED: 2026-11-04T19:35:09.417470+00:00 / FINISHED: 2026-11-04T19:35:09.483655+00:00 / RUNTIME: 0.07s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate net transaction-cost-adjusted performance of selected IS-winners.
+-----------------------------------------------------------------------
+N=30 In-Sample Winner Out-of-Sample Net Performance:
+Universe: etf (45 split winners evaluated)
+
+Net Sharpe Summary Table:
+Metric       | Gross OOS Sharpe | Net 5 bps Sharpe | Net 10 bps Sharpe | Net 20 bps Sharpe
+-----------------------------------------------------------------------------------------
+Mean         | +0.9089           | -0.3628         | -1.6337          | -4.1700
+Median       | +1.0468           | -0.3052         | -1.3184          | -3.5460
+25th Pct     | +0.3353           | -0.8573         | -2.3730          | -5.6634
+75th Pct     | +1.4894           | +0.4056         | -0.5349          | -2.0380
+IQR          | 1.1540           | 1.2630         | 1.8381          | 3.6254
+
+Mean Daily Winner Turnover: 0.5601
+Max Verification Discrepancy against N=30 Grid: 9.59e-07
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_winner_oos_gross = 0.908925
+mean_winner_oos_5bps = -0.362797
+mean_winner_oos_10bps = -1.633721
+mean_winner_oos_20bps = -4.170046
+median_winner_oos_gross = 1.046755
+median_winner_oos_5bps = -0.305192
+median_winner_oos_10bps = -1.318355
+median_winner_oos_20bps = -3.545974
+iqr_winner_oos_gross = 1.154007
+iqr_winner_oos_5bps = 1.262964
+iqr_winner_oos_10bps = 1.838113
+iqr_winner_oos_20bps = 3.625372
+mean_winner_turnover = 0.560092
+PRE-DECLARED CRITERION: Document IS-winner gross and net Sharpe across splits at 0, 5, 10, 20 bps (INFO)
+STATUS: INFO

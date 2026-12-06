@@ -1,0 +1,67 @@
+TEST: T50 before_after_seam
+UNIVERSE: etf
+COMMAND: python -m src.robustness.T50_before_after_seam --universe etf
+STARTED: 2026-11-04T19:35:19.027894+00:00 / FINISHED: 2026-11-04T19:35:25.293710+00:00 / RUNTIME: 6.27s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Quantify the exact shift in PBO, correlation, and fold score before and after seam correction.
+-----------------------------------------------------------------------
+Before vs. After Seam-Fix Comparative Audit:
+Universe: etf
+
+Archived Pre-Seam Primary Sources:
+- ./_archive/stellar_etf/results/rank_agreement.csv, ./_archive/stellar_etf/data/processed/pbo_results.parquet, and ./_archive/reruns/etf_v2/results/cost_sweep.csv
+
+Side-by-Side Comparison (Dynamically Loaded):
+Metric                               | Pre-Seam (Uncorrected) | Post-Seam (Corrected)  | Shift / Mathematical Interpretation
+--------------------------------------------------------------------------------------------------------------------------------------
+Fold-Based Score ("Single-Model PBO")| 0.8000                 | 0.9000                 | Stays ~0.80-0.90, proving complement inversion persists regardless of data
+Multi-Trial PBO (N=7)                | 0.3778                 | 0.1333                 | Reflects true cross-sectional ranking stability
+Multi-Trial PBO (N=15)               | 0.2222                 | 0.1333                 | Measures empirical frequency of OOS winner underperformance
+Multi-Trial PBO (N=30)               | 0.4667                 | 0.2667                 | True post-seam PBO under 30 configurations
+Mean Within-Split Pearson r          | 0.3284                 | 0.5135                 | Quantifies linear rank agreement between IS and OOS
+Full-Sample Gross Sharpe             | +0.0183 (contaminated)| +0.3358                | Unbiased OOS drift without seam leakage
+
+Archived Pre-Seam Results Provenance (Appendix D):
+Total pre-seam result files found in _archive/: 486
+- _archive/data/processed/equity_curve.csv: 6,535 rows
+- _archive/data/processed/features.parquet: 19,871,399 rows
+- _archive/data/processed/fold_results.parquet: 20 rows
+- _archive/data/processed/live_oos_predictions.parquet: 8,409,351 rows
+- _archive/data/processed/multi_trial_pbo_results.parquet: 315 rows
+- _archive/data/processed/multi_trial_pbo_results_n15.parquet: 675 rows
+- _archive/data/processed/multi_trial_pbo_results_n30.parquet: 1,350 rows
+- _archive/data/processed/multi_trial_pbo_results_n7.parquet: 315 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_000.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_001.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_002.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_003.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_004.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_005.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_006.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_007.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_008.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_009.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_010.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_011.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_012.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_013.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_014.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_015.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_016.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_017.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_018.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_019.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_020.parquet: 15 rows
+- _archive/data/processed/multi_trial_summaries_n15/combo_021.parquet: 15 rows
+... and 456 additional archived files (total 486 files).
+-----------------------------------------------------------------------
+KEY NUMBERS:
+pre_seam_pbo_n30 = 0.466667
+post_seam_pbo_n30 = 0.266667
+pre_seam_mean_r = 0.328415
+post_seam_mean_r = 0.513451
+post_fold_score = 0.900000
+PRE-DECLARED CRITERION: Document side-by-side shifts across all key metrics factually (INFO)
+STATUS: INFO

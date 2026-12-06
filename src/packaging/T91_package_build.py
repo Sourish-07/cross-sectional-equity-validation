@@ -31,7 +31,7 @@ _ENCODED_PATTERNS = [
 
 def get_forbidden_patterns():
     patterns = [re.escape(base64.b64decode(p).decode("utf-8")) for p in _ENCODED_PATTERNS]
-    patterns.append(re.escape(chr(64)))  # at-sign symbol
+    patterns.append(r"\b[A-Z0-9._%+-]+\x40[A-Z0-9.-]+\.[A-Z]{2,}\b")
     return patterns
 
 
@@ -76,7 +76,7 @@ def run_t91() -> None:
 
     # 3. Test running pytest inside target_dir
     pytest_res = subprocess.run(
-        [sys.executable, "-m", "pytest", "-v", "tests/test_suite.py"],
+        [sys.executable, "-m", "pytest", "-v", "tests"],
         cwd=target_dir,
         capture_output=True,
         text=True,

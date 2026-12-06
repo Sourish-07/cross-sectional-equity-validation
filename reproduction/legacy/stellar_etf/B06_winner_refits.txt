@@ -1,0 +1,31 @@
+TEST: B06 winner_refits
+UNIVERSE: etf
+COMMAND: python -m src.audits.B06_winner_refits --universe etf
+STARTED: 2026-11-04T19:31:06.072227+00:00 / FINISHED: 2026-11-04T19:34:43.040773+00:00 / RUNTIME: 216.97s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Refit each split's IS-winner to evaluate daily OOS returns and turnover.
+-----------------------------------------------------------------------
+B06 Winner Refits Completed:
+Universe: etf
+Refitted 45 of 45 IS-winners using faithful chunked training schedule.
+Maximum Discrepancy against stored N=30 OOS Sharpe: 9.59e-07 (Criterion: <= 1e-6)
+
+Performance Summary:
+- Mean OOS Sharpe (Gross):  +0.9089 (Median: +1.0468)
+- Mean OOS Sharpe (5 bps):  -0.3628 (Median: -0.3052)
+- Mean OOS Sharpe (10 bps): -1.6337 (Median: -1.3184)
+- Mean OOS Sharpe (20 bps): -4.1700 (Median: -3.5460)
+- Mean Daily Turnover:      0.5601
+-----------------------------------------------------------------------
+KEY NUMBERS:
+n_refits = 45
+max_refit_discrepancy = 0.000001
+mean_oos_sharpe_gross = 0.908925
+mean_oos_sharpe_5bps = -0.362797
+mean_oos_sharpe_10bps = -1.633721
+mean_oos_sharpe_20bps = -4.170046
+mean_turnover = 0.560092
+PRE-DECLARED CRITERION: Refitted IS-winners match combo_*.parquet within 1e-6 across all splits
+STATUS: PASS

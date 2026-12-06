@@ -1,0 +1,22 @@
+{
+  "exploratory-results.zip": {
+    "bytes": 7355923,
+    "sha256": "2103d0459bf6f6d7adf066acd32215820dffa2bd2cafbea75ee2119e9e3e8e64"
+  },
+  "market-grid-checkpoints.zip": {
+    "bytes": 1016284,
+    "sha256": "aee48fb98a6e270a72c0645332429d16bdd66eddc29c857fe7c60e24d5e03ae5"
+  },
+  "market-prediction-checkpoints.zip": {
+    "bytes": 133544639,
+    "sha256": "e05817935cffd9b082abd41318e4d47832df34447a383a89ef4390be931f290c"
+  },
+  "supplementary_evidence.zip": {
+    "bytes": 3014819,
+    "sha256": "93e7ae7ed54cc34d34aeba98d043a23b25cda9a157a45cd0bb82f63a01e09a81"
+  },
+  "tabarena-score-inputs.zip": {
+    "bytes": 9216003,
+    "sha256": "691e1554ddcc3caf0be617a1c867dc026eb772f364231fed82d66cbf6967d8a9"
+  }
+}

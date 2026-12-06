@@ -1,0 +1,128 @@
+{
+  "by_nondefault_budget": {
+    "1": {
+      "splits": 51,
+      "clear": 42,
+      "clear_but_loses": 6,
+      "fails_but_wins": 2,
+      "median_ties": 0,
+      "datasets": 17,
+      "strictly_above_median": 42,
+      "strictly_above_median_but_loses": 6,
+      "clear_but_loses_by_at_least_one_percent": 6,
+      "clear_but_loses_fraction_dataset_bootstrap_95": [
+        0.04140625000000001,
+        0.26319659442724436
+      ],
+      "by_problem_type": {
+        "classification": {
+          "clear": 42,
+          "clear_but_loses": 6
+        }
+      },
+      "below_or_equal_to_median": 9,
+      "task_level_majority_rule": {
+        "datasets": 17,
+        "majority_strict_rank_clear": 15,
+        "majority_clear_but_mean_loss": 5,
+        "no_majority_but_mean_gain": 1
+      }
+    },
+    "2": {
+      "splits": 51,
+      "clear": 43,
+      "clear_but_loses": 7,
+      "fails_but_wins": 3,
+      "median_ties": 0,
+      "datasets": 17,
+      "strictly_above_median": 43,
+      "strictly_above_median_but_loses": 7,
+      "clear_but_loses_by_at_least_one_percent": 7,
+      "clear_but_loses_fraction_dataset_bootstrap_95": [
+        0.06382978723404255,
+        0.2889035087719297
+      ],
+      "by_problem_type": {
+        "classification": {
+          "clear": 43,
+          "clear_but_loses": 7
+        }
+      },
+      "below_or_equal_to_median": 8,
+      "task_level_majority_rule": {
+        "datasets": 17,
+        "majority_strict_rank_clear": 15,
+        "majority_clear_but_mean_loss": 4,
+        "no_majority_but_mean_gain": 2
+      }
+    },
+    "4": {
+      "splits": 51,
+      "clear": 44,
+      "clear_but_loses": 9,
+      "fails_but_wins": 2,
+      "median_ties": 0,
+      "datasets": 17,
+      "strictly_above_median": 44,
+      "strictly_above_median_but_loses": 9,
+      "clear_but_loses_by_at_least_one_percent": 8,
+      "clear_but_loses_fraction_dataset_bootstrap_95": [
+        0.0851063829787234,
+        0.3409229490022172
+      ],
+      "by_problem_type": {
+        "classification": {
+          "clear": 44,
+          "clear_but_loses": 9
+        }
+      },
+      "below_or_equal_to_median": 7,
+      "task_level_majority_rule": {
+        "datasets": 17,
+        "majority_strict_rank_clear": 16,
+        "majority_clear_but_mean_loss": 6,
+        "no_majority_but_mean_gain": 1
+      }
+    }
+  },
+  "passes_primary_gate": false,
+  "nested_grid_fixed_winner": {
+    "same_winner": 34,
+    "strict_rank_flips": 2
+  },
+  "excluded_datasets": {
+    "auto_insurance_symboling": "Nonfinite table",
+    "biomed": "Observation and hospital identifiers with uncertain grouping",
+    "heart_disease_cleveland": "Nonfinite table",
+    "horse_colic_outcome": "Post-treatment attributes in the released feature table",
+    "movement_libras": "Repeated subjects without a subject identifier",
+    "penguins": "Nonfinite table",
+    "profb": "Final game scores are inputs"
+  },
+  "data_sha256": {
+    "analcatdata_germangss": "4addd55e891f926323ea9563b70754607f9ea0e14862a18bde1aa385ed27bfdb",
+    "analcatdata_lawsuit": "24829ec04c7bcf2a3681c929b9b0b9315d44f6557c6814c4bc398fc21617faf0",
+    "auto_insurance_symboling": "508c08fa0f4bc7554436252e43e720240c46e6a466bd43ac46db44167c9fa476",
+    "biomed": "fc59b38546bd80f92ac7e6b06f418808ee62097d5452c62aff607f792ffd529a",
+    "breast_cancer_wisconsin_diagnostic": "b3845ddf3afff808cd6449daa546caf4d8b18f109b7ebb2344990e4c37fea291",
+    "bupa": "169f66e07a933521e65fbcc4bdfeb1a2ad942441ae0aa48480fcb0a8e78e37a7",
+    "clean2": "c6d768714b6ecfebeb8a1bab4cb45de7c86fddafa769d6de53f52b464ff18bb3",
+    "coil2000": "849976657dc371578819f225ce81eb9a76bd084ce743b5ff6753e415567c68dd",
+    "congressional_voting_records": "fbee2fea90f1e1ce3251869a84b87723e37ab6a512c515a4fb6b9f9d72e5ee0c",
+    "dermatology": "c8852ba546e92249debecd9a897cda3f94fd10872fa13c62eb14ab40e279166e",
+    "ecoli": "65b5b5ccc50a20d50008e94c78d1bc1a56aa1e02869a3d3f66d8e57c5aa8619e",
+    "haberman": "2f44ac12e09d2fd09d9ac70231cecbfbc333356339dec0509ad1ed96e36e94c0",
+    "heart_disease_cleveland": "f901a05ccbd6bd1701b83ea8baa1c454be72cb8c41b00e2cec1bb09d6154e691",
+    "horse_colic_outcome": "2ced489a1f314abe77f99f022eb34ad496e47e83e90a1d10947ea633aee367ac",
+    "ionosphere": "adb6fc877404f2b55f6d59fc7322265c733f5cf0ae6d7c2e52c3468733630023",
+    "irish": "b83ed3585be7a593faa1ae58d7021bed6ffa1af2e3d8298cdfb8f1bc2a0f2879",
+    "movement_libras": "77c9c61118e72c3f49f52fd5eda8ec95ce9a573cb2f1a51b15480966f320fc85",
+    "penguins": "416c13c9349eba384c5af4711f77a7761ffebcef23cb7e780f65172827b29087",
+    "prnn_crabs": "febe62b7a09352cc6e2ede0603c3ebcebe33f90ae567490458a401b806f3c756",
+    "profb": "dee348826f188c8aaa54cb4537f9dc27afd14b077d8484f451f92f46ee255675",
+    "saheart": "bd0e747cb0a16d9f68843ccd6fa0b0d382bb21f2c83ccbc222712426ee42274b",
+    "sonar": "64378cabaecdb50e2e1e644c1d6bc359f0627ebe313870ad09e1e41ed972529b",
+    "spectf": "664081130aa48fc189b2e1d3c44332f0b3eb1ee6d31b79af1643c137697677e4",
+    "vowel": "98d0239c98afa3d94847cd792ce07a316e67927b5e7a178a521fea6a14914eea"
+  }
+}

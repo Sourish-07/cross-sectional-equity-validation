@@ -1,0 +1,2151 @@
+{
+  "coverage": {
+    "input_rows": 1106432,
+    "input_datasets": 244,
+    "input_splits": 732,
+    "nonfinite_rows": 0,
+    "excluded_finite_rows": 302,
+    "retained_rows": 1106130,
+    "input_sha256": "7fca4c288571124e183768b69dfcdfefaeb5ae27889fe702a502914d7786d6e5"
+  },
+  "natural": {
+    "datasets": 244,
+    "splits": 732,
+    "by_reference": {
+      "pooled_loss_rank": {
+        "favorable_count": 666,
+        "favorable_nondefault_count": 649,
+        "favorable_nondefault_nonpositive_count": 150,
+        "favorable_nondefault_negative_count": 142,
+        "favorable_positive_count": 499,
+        "favorable_nonpositive_count": 167,
+        "gain_discrimination_auroc": 0.78391994478951,
+        "nonpositive_gain_rate_at_matched_coverage": {
+          "0.25": 0.09744990892531877,
+          "0.5": 0.10655737704918032,
+          "0.75": 0.18032786885245902,
+          "0.9": 0.24590163934426226
+        }
+      },
+      "balanced_loss_rank": {
+        "favorable_count": 670,
+        "favorable_nondefault_count": 653,
+        "favorable_nondefault_nonpositive_count": 153,
+        "favorable_nondefault_negative_count": 144,
+        "favorable_positive_count": 500,
+        "favorable_nonpositive_count": 170,
+        "gain_discrimination_auroc": 0.7927904301817346,
+        "nonpositive_gain_rate_at_matched_coverage": {
+          "0.25": 0.0546448087431694,
+          "0.5": 0.10382513661202186,
+          "0.75": 0.18214936247723132,
+          "0.9": 0.2471159684274439
+        }
+      },
+      "matched_loss_rank": {
+        "favorable_count": 595,
+        "favorable_nondefault_count": 581,
+        "favorable_nondefault_nonpositive_count": 86,
+        "favorable_nondefault_negative_count": 82,
+        "favorable_positive_count": 495,
+        "favorable_nonpositive_count": 100,
+        "gain_discrimination_auroc": 0.8843524269611227,
+        "nonpositive_gain_rate_at_matched_coverage": {
+          "0.25": 0.01639344262295082,
+          "0.5": 0.05191256830601093,
+          "0.75": 0.13479052823315119,
+          "0.9": 0.21523982999392843
+        }
+      }
+    },
+    "validation_gain_auroc": 0.6540878766965723,
+    "matched_minus_pooled_auroc": {
+      "estimate": 0.1004324821716126,
+      "dataset_bootstrap_95": [
+        0.07132398393200981,
+        0.132396538462505
+      ],
+      "valid_draws": 2000
+    },
+    "nondefault_winners": {
+      "datasets": 243,
+      "splits": 714,
+      "positive_gains": 525,
+      "auroc": {
+        "pooled_loss_rank": 0.8073217435122197,
+        "balanced_loss_rank": 0.8095993953136811,
+        "matched_loss_rank": 0.8980650037792893
+      },
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.09074326026706969,
+        "dataset_bootstrap_95": [
+          0.06395006214565717,
+          0.11909042950123591
+        ],
+        "valid_draws": 2000
+      },
+      "omit_selected_family_default_from_rank": {
+        "splits": 714,
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.08646510456034273,
+          "dataset_bootstrap_95": [
+            0.05981946324868969,
+            0.11418712684335809
+          ],
+          "valid_draws": 2000
+        }
+      }
+    },
+    "metrics": {
+      "positive_tuning_gain": {
+        "dataset_macro_mean": 0.7172131147540983,
+        "dataset_bootstrap_95": [
+          0.6748633879781423,
+          0.756830601092896
+        ],
+        "split_count": 525
+      },
+      "zero_tuning_gain": {
+        "dataset_macro_mean": 0.046448087431693985,
+        "dataset_bootstrap_95": [
+          0.028688524590163928,
+          0.06693989071038252
+        ],
+        "split_count": 34
+      },
+      "negative_tuning_gain": {
+        "dataset_macro_mean": 0.23633879781420764,
+        "dataset_bootstrap_95": [
+          0.20081967213114751,
+          0.27459016393442626
+        ],
+        "split_count": 173
+      },
+      "winner_is_default": {
+        "dataset_macro_mean": 0.02459016393442623,
+        "dataset_bootstrap_95": [
+          0.012295081967213115,
+          0.03961748633879781
+        ],
+        "split_count": 18
+      },
+      "winner_changes_family": {
+        "dataset_macro_mean": 0.53551912568306,
+        "dataset_bootstrap_95": [
+          0.4822404371584699,
+          0.5860655737704921
+        ],
+        "split_count": 392
+      },
+      "total_gain_positive": {
+        "dataset_macro_mean": 0.6366120218579234,
+        "dataset_bootstrap_95": [
+          0.5928961748633881,
+          0.681693989071038
+        ],
+        "split_count": 466
+      },
+      "total_gain_positive_but_tuning_gain_nonpositive": {
+        "dataset_macro_mean": 0.0355191256830601,
+        "dataset_bootstrap_95": [
+          0.021857923497267756,
+          0.04918032786885247
+        ],
+        "split_count": 26
+      },
+      "favorable_pooled": {
+        "dataset_macro_mean": 0.9098360655737705,
+        "dataset_bootstrap_95": [
+          0.8825136612021856,
+          0.9357923497267756
+        ],
+        "split_count": 666
+      },
+      "strictly_below_pooled_median": {
+        "dataset_macro_mean": 0.08469945355191257,
+        "dataset_bootstrap_95": [
+          0.06010928961748635,
+          0.11065573770491799
+        ],
+        "split_count": 62
+      },
+      "pooled_half_threshold_tie": {
+        "dataset_macro_mean": 0.00273224043715847,
+        "dataset_bootstrap_95": [
+          0.0,
+          0.00819672131147541
+        ],
+        "split_count": 2
+      },
+      "favorable_balanced": {
+        "dataset_macro_mean": 0.9153005464480874,
+        "dataset_bootstrap_95": [
+          0.8879781420765027,
+          0.9398907103825135
+        ],
+        "split_count": 670
+      },
+      "favorable_matched": {
+        "dataset_macro_mean": 0.8128415300546448,
+        "dataset_bootstrap_95": [
+          0.7773224043715845,
+          0.8483948087431691
+        ],
+        "split_count": 595
+      },
+      "favorable_pooled_but_nonpositive_gain": {
+        "dataset_macro_mean": 0.22814207650273227,
+        "dataset_bootstrap_95": [
+          0.1926229508196722,
+          0.26912568306010937
+        ],
+        "split_count": 167
+      },
+      "favorable_matched_but_nonpositive_gain": {
+        "dataset_macro_mean": 0.13661202185792348,
+        "dataset_bootstrap_95": [
+          0.10928961748633874,
+          0.16670081967213105
+        ],
+        "split_count": 100
+      },
+      "favorable_pooled_but_negative_gain": {
+        "dataset_macro_mean": 0.19398907103825136,
+        "dataset_bootstrap_95": [
+          0.16120218579234974,
+          0.22950819672131145
+        ],
+        "split_count": 142
+      },
+      "favorable_pooled_but_loses_at_least_one_percent": {
+        "dataset_macro_mean": 0.13934426229508196,
+        "dataset_bootstrap_95": [
+          0.11065573770491798,
+          0.16806693989071025
+        ],
+        "split_count": 102
+      },
+      "matched_filters_negative_gains_cleared_by_pooled": {
+        "dataset_macro_mean": 0.08743169398907104,
+        "dataset_bootstrap_95": [
+          0.06420765027322407,
+          0.11202185792349723
+        ],
+        "split_count": 64
+      },
+      "matched_filters_positive_gains_cleared_by_pooled": {
+        "dataset_macro_mean": 0.028688524590163935,
+        "dataset_bootstrap_95": [
+          0.01639344262295082,
+          0.04234972677595629
+        ],
+        "split_count": 21
+      },
+      "pooled_and_balanced_disagree": {
+        "dataset_macro_mean": 0.02185792349726776,
+        "dataset_bootstrap_95": [
+          0.01092896174863388,
+          0.03278688524590163
+        ],
+        "split_count": 16
+      },
+      "pooled_and_matched_disagree": {
+        "dataset_macro_mean": 0.1598360655737705,
+        "dataset_bootstrap_95": [
+          0.12841530054644804,
+          0.19398907103825122
+        ],
+        "split_count": 117
+      },
+      "opposite_labels_possible_across_family_weights": {
+        "dataset_macro_mean": 0.40027322404371585,
+        "dataset_bootstrap_95": [
+          0.3497267759562841,
+          0.4494535519125684
+        ],
+        "split_count": 293
+      },
+      "double_family_weights_can_flip_rank": {
+        "dataset_macro_mean": 0.06830601092896174,
+        "dataset_bootstrap_95": [
+          0.046448087431694,
+          0.09153005464480872
+        ],
+        "split_count": 50
+      }
+    }
+  },
+  "natural_by_problem_type": {
+    "binary": {
+      "datasets": 117,
+      "splits": 351,
+      "by_reference": {
+        "pooled_loss_rank": {
+          "favorable_count": 298,
+          "favorable_nondefault_count": 289,
+          "favorable_nondefault_nonpositive_count": 83,
+          "favorable_nondefault_negative_count": 75,
+          "favorable_positive_count": 206,
+          "favorable_nonpositive_count": 92,
+          "gain_discrimination_auroc": 0.7650088495575222,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.11396011396011396,
+            "0.5": 0.1581196581196581,
+            "0.75": 0.2621082621082621,
+            "0.9": 0.3289015511237734
+          }
+        },
+        "balanced_loss_rank": {
+          "favorable_count": 301,
+          "favorable_nondefault_count": 292,
+          "favorable_nondefault_nonpositive_count": 86,
+          "favorable_nondefault_negative_count": 77,
+          "favorable_positive_count": 206,
+          "favorable_nonpositive_count": 95,
+          "gain_discrimination_auroc": 0.7625309734513276,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.06837606837606838,
+            "0.5": 0.1623931623931624,
+            "0.75": 0.2668566001899335,
+            "0.9": 0.3260525482747705
+          }
+        },
+        "matched_loss_rank": {
+          "favorable_count": 255,
+          "favorable_nondefault_count": 247,
+          "favorable_nondefault_nonpositive_count": 41,
+          "favorable_nondefault_negative_count": 37,
+          "favorable_positive_count": 206,
+          "favorable_nonpositive_count": 49,
+          "gain_discrimination_auroc": 0.8785309734513274,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.045584045584045586,
+            "0.5": 0.08547008547008547,
+            "0.75": 0.21367521367521367,
+            "0.9": 0.2909148464704021
+          }
+        }
+      },
+      "validation_gain_auroc": 0.5498053097345132,
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.11352212389380534,
+        "dataset_bootstrap_95": [
+          0.07011660900663792,
+          0.156251598324515
+        ],
+        "valid_draws": 2000
+      },
+      "nondefault_winners": {
+        "datasets": 116,
+        "splits": 341,
+        "positive_gains": 226,
+        "auroc": {
+          "pooled_loss_rank": 0.7849172758753367,
+          "balanced_loss_rank": 0.7792035398230088,
+          "matched_loss_rank": 0.8961716044632552
+        },
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.1112543285879184,
+          "dataset_bootstrap_95": [
+            0.07091189369063981,
+            0.15344403301141224
+          ],
+          "valid_draws": 2000
+        },
+        "omit_selected_family_default_from_rank": {
+          "splits": 341,
+          "matched_minus_pooled_auroc": {
+            "estimate": 0.10709888418622537,
+            "dataset_bootstrap_95": [
+              0.06731644378869578,
+              0.14882960789320523
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "metrics": {
+        "positive_tuning_gain": {
+          "dataset_macro_mean": 0.6438746438746439,
+          "dataset_bootstrap_95": [
+            0.5811965811965812,
+            0.7065527065527065
+          ],
+          "split_count": 226
+        },
+        "zero_tuning_gain": {
+          "dataset_macro_mean": 0.07407407407407408,
+          "dataset_bootstrap_95": [
+            0.039886039886039885,
+            0.11111111111111109
+          ],
+          "split_count": 26
+        },
+        "negative_tuning_gain": {
+          "dataset_macro_mean": 0.28205128205128205,
+          "dataset_bootstrap_95": [
+            0.22507122507122515,
+            0.3333333333333335
+          ],
+          "split_count": 99
+        },
+        "winner_is_default": {
+          "dataset_macro_mean": 0.028490028490028487,
+          "dataset_bootstrap_95": [
+            0.008547008547008548,
+            0.05128205128205128
+          ],
+          "split_count": 10
+        },
+        "winner_changes_family": {
+          "dataset_macro_mean": 0.5498575498575499,
+          "dataset_bootstrap_95": [
+            0.47293447293447305,
+            0.6239316239316239
+          ],
+          "split_count": 193
+        },
+        "total_gain_positive": {
+          "dataset_macro_mean": 0.5783475783475782,
+          "dataset_bootstrap_95": [
+            0.5128205128205127,
+            0.6438746438746441
+          ],
+          "split_count": 203
+        },
+        "total_gain_positive_but_tuning_gain_nonpositive": {
+          "dataset_macro_mean": 0.06267806267806267,
+          "dataset_bootstrap_95": [
+            0.03703703703703704,
+            0.08831908831908833
+          ],
+          "split_count": 22
+        },
+        "favorable_pooled": {
+          "dataset_macro_mean": 0.849002849002849,
+          "dataset_bootstrap_95": [
+            0.7977207977207976,
+            0.8945868945868947
+          ],
+          "split_count": 298
+        },
+        "strictly_below_pooled_median": {
+          "dataset_macro_mean": 0.13960113960113962,
+          "dataset_bootstrap_95": [
+            0.09686609686609687,
+            0.188034188034188
+          ],
+          "split_count": 49
+        },
+        "pooled_half_threshold_tie": {
+          "dataset_macro_mean": 0.005698005698005697,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.017094017094017096
+          ],
+          "split_count": 2
+        },
+        "favorable_balanced": {
+          "dataset_macro_mean": 0.8575498575498575,
+          "dataset_bootstrap_95": [
+            0.8034188034188037,
+            0.9031339031339033
+          ],
+          "split_count": 301
+        },
+        "favorable_matched": {
+          "dataset_macro_mean": 0.7264957264957266,
+          "dataset_bootstrap_95": [
+            0.6694444444444443,
+            0.7806980056980056
+          ],
+          "split_count": 255
+        },
+        "favorable_pooled_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.2621082621082621,
+          "dataset_bootstrap_95": [
+            0.20512820512820507,
+            0.32193732193732183
+          ],
+          "split_count": 92
+        },
+        "favorable_matched_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.1396011396011396,
+          "dataset_bootstrap_95": [
+            0.09971509971509973,
+            0.1823361823361823
+          ],
+          "split_count": 49
+        },
+        "favorable_pooled_but_negative_gain": {
+          "dataset_macro_mean": 0.21367521367521367,
+          "dataset_bootstrap_95": [
+            0.16239316239316243,
+            0.2649572649572648
+          ],
+          "split_count": 75
+        },
+        "favorable_pooled_but_loses_at_least_one_percent": {
+          "dataset_macro_mean": 0.17094017094017094,
+          "dataset_bootstrap_95": [
+            0.1253561253561254,
+            0.2193732193732194
+          ],
+          "split_count": 60
+        },
+        "matched_filters_negative_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.11965811965811968,
+          "dataset_bootstrap_95": [
+            0.0826210826210826,
+            0.15954415954415954
+          ],
+          "split_count": 42
+        },
+        "matched_filters_positive_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.037037037037037035,
+          "dataset_bootstrap_95": [
+            0.017094017094017096,
+            0.059829059829059804
+          ],
+          "split_count": 13
+        },
+        "pooled_and_balanced_disagree": {
+          "dataset_macro_mean": 0.03133903133903134,
+          "dataset_bootstrap_95": [
+            0.014245014245014244,
+            0.0485042735042731
+          ],
+          "split_count": 11
+        },
+        "pooled_and_matched_disagree": {
+          "dataset_macro_mean": 0.23076923076923073,
+          "dataset_bootstrap_95": [
+            0.18233618233618232,
+            0.2849002849002849
+          ],
+          "split_count": 81
+        },
+        "opposite_labels_possible_across_family_weights": {
+          "dataset_macro_mean": 0.4957264957264957,
+          "dataset_bootstrap_95": [
+            0.42450142450142453,
+            0.5641025641025641
+          ],
+          "split_count": 174
+        },
+        "double_family_weights_can_flip_rank": {
+          "dataset_macro_mean": 0.09971509971509969,
+          "dataset_bootstrap_95": [
+            0.06552706552706551,
+            0.1396011396011396
+          ],
+          "split_count": 35
+        }
+      }
+    },
+    "multiclass": {
+      "datasets": 94,
+      "splits": 282,
+      "by_reference": {
+        "pooled_loss_rank": {
+          "favorable_count": 276,
+          "favorable_nondefault_count": 274,
+          "favorable_nondefault_nonpositive_count": 47,
+          "favorable_nondefault_negative_count": 47,
+          "favorable_positive_count": 227,
+          "favorable_nonpositive_count": 49,
+          "gain_discrimination_auroc": 0.7994562082887039,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.028368794326241134,
+            "0.5": 0.04964539007092199,
+            "0.75": 0.10874704491725769,
+            "0.9": 0.14184397163120566
+          }
+        },
+        "balanced_loss_rank": {
+          "favorable_count": 276,
+          "favorable_nondefault_count": 274,
+          "favorable_nondefault_nonpositive_count": 47,
+          "favorable_nondefault_negative_count": 47,
+          "favorable_positive_count": 227,
+          "favorable_nonpositive_count": 49,
+          "gain_discrimination_auroc": 0.7867677350251296,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.028368794326241134,
+            "0.5": 0.05673758865248227,
+            "0.75": 0.11347517730496454,
+            "0.9": 0.14499605988967695
+          }
+        },
+        "matched_loss_rank": {
+          "favorable_count": 258,
+          "favorable_nondefault_count": 256,
+          "favorable_nondefault_nonpositive_count": 32,
+          "favorable_nondefault_negative_count": 32,
+          "favorable_positive_count": 224,
+          "favorable_nonpositive_count": 34,
+          "gain_discrimination_auroc": 0.8678833319601218,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.0035460992907801418,
+            "0.5": 0.0425531914893617,
+            "0.75": 0.08037825059101655,
+            "0.9": 0.12923561859732077
+          }
+        }
+      },
+      "validation_gain_auroc": 0.7843783472027683,
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.0684271236714179,
+        "dataset_bootstrap_95": [
+          0.016813550392497736,
+          0.11845798797828377
+        ],
+        "valid_draws": 2000
+      },
+      "nondefault_winners": {
+        "datasets": 94,
+        "splits": 280,
+        "positive_gains": 229,
+        "auroc": {
+          "pooled_loss_rank": 0.813083311927391,
+          "balanced_loss_rank": 0.8028940833975512,
+          "matched_loss_rank": 0.8817963866769415
+        },
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.06871307474955046,
+          "dataset_bootstrap_95": [
+            0.015042383806500512,
+            0.11950050812840803
+          ],
+          "valid_draws": 2000
+        },
+        "omit_selected_family_default_from_rank": {
+          "splits": 280,
+          "matched_minus_pooled_auroc": {
+            "estimate": 0.06541655963695514,
+            "dataset_bootstrap_95": [
+              0.011126326643111467,
+              0.11621099560240576
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "metrics": {
+        "positive_tuning_gain": {
+          "dataset_macro_mean": 0.8120567375886526,
+          "dataset_bootstrap_95": [
+            0.7553191489361702,
+            0.8687943262411346
+          ],
+          "split_count": 229
+        },
+        "zero_tuning_gain": {
+          "dataset_macro_mean": 0.0070921985815602835,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.02127659574468085
+          ],
+          "split_count": 2
+        },
+        "negative_tuning_gain": {
+          "dataset_macro_mean": 0.1808510638297872,
+          "dataset_bootstrap_95": [
+            0.1276595744680851,
+            0.23758865248226946
+          ],
+          "split_count": 51
+        },
+        "winner_is_default": {
+          "dataset_macro_mean": 0.0070921985815602835,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.02127659574468085
+          ],
+          "split_count": 2
+        },
+        "winner_changes_family": {
+          "dataset_macro_mean": 0.5177304964539008,
+          "dataset_bootstrap_95": [
+            0.4290780141843971,
+            0.6063829787234042
+          ],
+          "split_count": 146
+        },
+        "total_gain_positive": {
+          "dataset_macro_mean": 0.7092198581560284,
+          "dataset_bootstrap_95": [
+            0.6418439716312057,
+            0.7695035460992907
+          ],
+          "split_count": 200
+        },
+        "total_gain_positive_but_tuning_gain_nonpositive": {
+          "dataset_macro_mean": 0.010638297872340425,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.02482269503546099
+          ],
+          "split_count": 3
+        },
+        "favorable_pooled": {
+          "dataset_macro_mean": 0.9787234042553191,
+          "dataset_bootstrap_95": [
+            0.9609929078014185,
+            0.9929078014184398
+          ],
+          "split_count": 276
+        },
+        "strictly_below_pooled_median": {
+          "dataset_macro_mean": 0.02127659574468085,
+          "dataset_bootstrap_95": [
+            0.0070921985815602835,
+            0.03900709219858156
+          ],
+          "split_count": 6
+        },
+        "pooled_half_threshold_tie": {
+          "dataset_macro_mean": 0.0,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "split_count": 0
+        },
+        "favorable_balanced": {
+          "dataset_macro_mean": 0.9787234042553191,
+          "dataset_bootstrap_95": [
+            0.9609929078014185,
+            0.9929078014184398
+          ],
+          "split_count": 276
+        },
+        "favorable_matched": {
+          "dataset_macro_mean": 0.9148936170212766,
+          "dataset_bootstrap_95": [
+            0.875886524822695,
+            0.9539007092198583
+          ],
+          "split_count": 258
+        },
+        "favorable_pooled_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.17375886524822695,
+          "dataset_bootstrap_95": [
+            0.12056737588652483,
+            0.2269503546099291
+          ],
+          "split_count": 49
+        },
+        "favorable_matched_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.12056737588652482,
+          "dataset_bootstrap_95": [
+            0.08156028368794324,
+            0.1631205673758866
+          ],
+          "split_count": 34
+        },
+        "favorable_pooled_but_negative_gain": {
+          "dataset_macro_mean": 0.16666666666666666,
+          "dataset_bootstrap_95": [
+            0.11347517730496455,
+            0.2198581560283688
+          ],
+          "split_count": 47
+        },
+        "favorable_pooled_but_loses_at_least_one_percent": {
+          "dataset_macro_mean": 0.10283687943262411,
+          "dataset_bootstrap_95": [
+            0.06382978723404253,
+            0.14539007092198586
+          ],
+          "split_count": 29
+        },
+        "matched_filters_negative_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.05319148936170212,
+          "dataset_bootstrap_95": [
+            0.02482269503546099,
+            0.08510638297872339
+          ],
+          "split_count": 15
+        },
+        "matched_filters_positive_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.017730496453900707,
+          "dataset_bootstrap_95": [
+            0.0035460992907801418,
+            0.039007092198581554
+          ],
+          "split_count": 5
+        },
+        "pooled_and_balanced_disagree": {
+          "dataset_macro_mean": 0.014184397163120567,
+          "dataset_bootstrap_95": [
+            0.0035460992907801418,
+            0.028368794326241134
+          ],
+          "split_count": 4
+        },
+        "pooled_and_matched_disagree": {
+          "dataset_macro_mean": 0.07801418439716312,
+          "dataset_bootstrap_95": [
+            0.0425531914893617,
+            0.1170212765957447
+          ],
+          "split_count": 22
+        },
+        "opposite_labels_possible_across_family_weights": {
+          "dataset_macro_mean": 0.2978723404255319,
+          "dataset_bootstrap_95": [
+            0.2304964539007092,
+            0.37234042553191476
+          ],
+          "split_count": 84
+        },
+        "double_family_weights_can_flip_rank": {
+          "dataset_macro_mean": 0.03546099290780142,
+          "dataset_bootstrap_95": [
+            0.010638297872340425,
+            0.06737588652482267
+          ],
+          "split_count": 10
+        }
+      }
+    },
+    "regression": {
+      "datasets": 33,
+      "splits": 99,
+      "by_reference": {
+        "pooled_loss_rank": {
+          "favorable_count": 92,
+          "favorable_nondefault_count": 86,
+          "favorable_nondefault_nonpositive_count": 20,
+          "favorable_nondefault_negative_count": 20,
+          "favorable_positive_count": 66,
+          "favorable_nonpositive_count": 26,
+          "gain_discrimination_auroc": 0.7374384236453202,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.12121212121212122,
+            "0.5": 0.1414141414141414,
+            "0.75": 0.23737373737373738,
+            "0.9": 0.2704826038159372
+          }
+        },
+        "balanced_loss_rank": {
+          "favorable_count": 93,
+          "favorable_nondefault_count": 87,
+          "favorable_nondefault_nonpositive_count": 20,
+          "favorable_nondefault_negative_count": 20,
+          "favorable_positive_count": 67,
+          "favorable_nonpositive_count": 26,
+          "gain_discrimination_auroc": 0.8029556650246306,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.037037037037037035,
+            "0.5": 0.10101010101010101,
+            "0.75": 0.20202020202020202,
+            "0.9": 0.26936026936026936
+          }
+        },
+        "matched_loss_rank": {
+          "favorable_count": 82,
+          "favorable_nondefault_count": 78,
+          "favorable_nondefault_nonpositive_count": 13,
+          "favorable_nondefault_negative_count": 13,
+          "favorable_positive_count": 65,
+          "favorable_nonpositive_count": 17,
+          "gain_discrimination_auroc": 0.8982758620689655,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.0,
+            "0.5": 0.020202020202020204,
+            "0.75": 0.16498316498316498,
+            "0.9": 0.23681257014590354
+          }
+        }
+      },
+      "validation_gain_auroc": 0.6487684729064039,
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.16083743842364528,
+        "dataset_bootstrap_95": [
+          0.06097295864262996,
+          0.2695477724100912
+        ],
+        "valid_draws": 2000
+      },
+      "nondefault_winners": {
+        "datasets": 33,
+        "splits": 93,
+        "positive_gains": 70,
+        "auroc": {
+          "pooled_loss_rank": 0.791304347826087,
+          "balanced_loss_rank": 0.8347826086956521,
+          "matched_loss_rank": 0.91055900621118
+        },
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.11925465838509319,
+          "dataset_bootstrap_95": [
+            0.035382912266473915,
+            0.2200027173913043
+          ],
+          "valid_draws": 2000
+        },
+        "omit_selected_family_default_from_rank": {
+          "splits": 93,
+          "matched_minus_pooled_auroc": {
+            "estimate": 0.11335403726708082,
+            "dataset_bootstrap_95": [
+              0.025905534913873138,
+              0.2162194878206436
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "metrics": {
+        "positive_tuning_gain": {
+          "dataset_macro_mean": 0.7070707070707071,
+          "dataset_bootstrap_95": [
+            0.5959595959595959,
+            0.8181818181818182
+          ],
+          "split_count": 70
+        },
+        "zero_tuning_gain": {
+          "dataset_macro_mean": 0.06060606060606061,
+          "dataset_bootstrap_95": [
+            0.0202020202020202,
+            0.1212121212121212
+          ],
+          "split_count": 6
+        },
+        "negative_tuning_gain": {
+          "dataset_macro_mean": 0.23232323232323226,
+          "dataset_bootstrap_95": [
+            0.1414141414141414,
+            0.3333333333333333
+          ],
+          "split_count": 23
+        },
+        "winner_is_default": {
+          "dataset_macro_mean": 0.06060606060606061,
+          "dataset_bootstrap_95": [
+            0.0202020202020202,
+            0.1212121212121212
+          ],
+          "split_count": 6
+        },
+        "winner_changes_family": {
+          "dataset_macro_mean": 0.5353535353535352,
+          "dataset_bootstrap_95": [
+            0.393939393939394,
+            0.6767676767676767
+          ],
+          "split_count": 53
+        },
+        "total_gain_positive": {
+          "dataset_macro_mean": 0.6363636363636364,
+          "dataset_bootstrap_95": [
+            0.515151515151515,
+            0.7474747474747476
+          ],
+          "split_count": 63
+        },
+        "total_gain_positive_but_tuning_gain_nonpositive": {
+          "dataset_macro_mean": 0.0101010101010101,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.030303030303030304
+          ],
+          "split_count": 1
+        },
+        "favorable_pooled": {
+          "dataset_macro_mean": 0.9292929292929292,
+          "dataset_bootstrap_95": [
+            0.8585858585858586,
+            0.9797979797979799
+          ],
+          "split_count": 92
+        },
+        "strictly_below_pooled_median": {
+          "dataset_macro_mean": 0.0707070707070707,
+          "dataset_bootstrap_95": [
+            0.0202020202020202,
+            0.14141414141414144
+          ],
+          "split_count": 7
+        },
+        "pooled_half_threshold_tie": {
+          "dataset_macro_mean": 0.0,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "split_count": 0
+        },
+        "favorable_balanced": {
+          "dataset_macro_mean": 0.9393939393939394,
+          "dataset_bootstrap_95": [
+            0.8686868686868687,
+            0.9898989898989901
+          ],
+          "split_count": 93
+        },
+        "favorable_matched": {
+          "dataset_macro_mean": 0.8282828282828283,
+          "dataset_bootstrap_95": [
+            0.7070707070707072,
+            0.9191919191919192
+          ],
+          "split_count": 82
+        },
+        "favorable_pooled_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.2626262626262626,
+          "dataset_bootstrap_95": [
+            0.15151515151515152,
+            0.37373737373737365
+          ],
+          "split_count": 26
+        },
+        "favorable_matched_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.1717171717171717,
+          "dataset_bootstrap_95": [
+            0.09090909090909091,
+            0.2525252525252525
+          ],
+          "split_count": 17
+        },
+        "favorable_pooled_but_negative_gain": {
+          "dataset_macro_mean": 0.202020202020202,
+          "dataset_bootstrap_95": [
+            0.12121212121212122,
+            0.29292929292929293
+          ],
+          "split_count": 20
+        },
+        "favorable_pooled_but_loses_at_least_one_percent": {
+          "dataset_macro_mean": 0.1313131313131313,
+          "dataset_bootstrap_95": [
+            0.0606060606060606,
+            0.21212121212121213
+          ],
+          "split_count": 13
+        },
+        "matched_filters_negative_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.0707070707070707,
+          "dataset_bootstrap_95": [
+            0.0202020202020202,
+            0.1313131313131313
+          ],
+          "split_count": 7
+        },
+        "matched_filters_positive_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.030303030303030304,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0808080808080808
+          ],
+          "split_count": 3
+        },
+        "pooled_and_balanced_disagree": {
+          "dataset_macro_mean": 0.0101010101010101,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.030303030303030304
+          ],
+          "split_count": 1
+        },
+        "pooled_and_matched_disagree": {
+          "dataset_macro_mean": 0.1414141414141414,
+          "dataset_bootstrap_95": [
+            0.0606060606060606,
+            0.24242424242424243
+          ],
+          "split_count": 14
+        },
+        "opposite_labels_possible_across_family_weights": {
+          "dataset_macro_mean": 0.3535353535353535,
+          "dataset_bootstrap_95": [
+            0.2323232323232323,
+            0.48484848484848486
+          ],
+          "split_count": 35
+        },
+        "double_family_weights_can_flip_rank": {
+          "dataset_macro_mean": 0.0505050505050505,
+          "dataset_bootstrap_95": [
+            0.0101010101010101,
+            0.1111111111111111
+          ],
+          "split_count": 5
+        }
+      }
+    }
+  },
+  "equal_budget_20": {
+    "datasets": 244,
+    "splits": 732,
+    "by_reference": {
+      "pooled_loss_rank": {
+        "favorable_count": 688,
+        "favorable_nondefault_count": 642,
+        "favorable_nondefault_nonpositive_count": 165,
+        "favorable_nondefault_negative_count": 153,
+        "favorable_positive_count": 477,
+        "favorable_nonpositive_count": 211,
+        "gain_discrimination_auroc": 0.7417598238482386,
+        "nonpositive_gain_rate_at_matched_coverage": {
+          "0.25": 0.11475409836065574,
+          "0.5": 0.17823850851816136,
+          "0.75": 0.24408014571949,
+          "0.9": 0.2897692774741955
+        }
+      },
+      "balanced_loss_rank": {
+        "favorable_count": 688,
+        "favorable_nondefault_count": 642,
+        "favorable_nondefault_nonpositive_count": 165,
+        "favorable_nondefault_negative_count": 153,
+        "favorable_positive_count": 477,
+        "favorable_nonpositive_count": 211,
+        "gain_discrimination_auroc": 0.7417598238482386,
+        "nonpositive_gain_rate_at_matched_coverage": {
+          "0.25": 0.11475409836065574,
+          "0.5": 0.17823850851816136,
+          "0.75": 0.24408014571949,
+          "0.9": 0.2897692774741955
+        }
+      },
+      "matched_loss_rank": {
+        "favorable_count": 584,
+        "favorable_nondefault_count": 542,
+        "favorable_nondefault_nonpositive_count": 88,
+        "favorable_nondefault_negative_count": 80,
+        "favorable_positive_count": 454,
+        "favorable_nonpositive_count": 130,
+        "gain_discrimination_auroc": 0.8199483401084011,
+        "nonpositive_gain_rate_at_matched_coverage": {
+          "0.25": 0.07572209211553473,
+          "0.5": 0.12070073931211828,
+          "0.75": 0.2068095838587642,
+          "0.9": 0.2659987856709169
+        }
+      }
+    },
+    "validation_gain_auroc": 0.6989075203252032,
+    "matched_minus_pooled_auroc": {
+      "estimate": 0.07818851626016265,
+      "dataset_bootstrap_95": [
+        0.052428088253981264,
+        0.10723516890854175
+      ],
+      "valid_draws": 2000
+    },
+    "nondefault_winners": {
+      "datasets": 241,
+      "splits": 686,
+      "positive_gains": 492,
+      "auroc": {
+        "pooled_loss_rank": 0.7982723577235773,
+        "balanced_loss_rank": 0.7982723577235773,
+        "matched_loss_rank": 0.886624130416562
+      },
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.08835177269298466,
+        "dataset_bootstrap_95": [
+          0.0607573952651849,
+          0.11496369377708472
+        ],
+        "valid_draws": 2000
+      },
+      "omit_selected_family_default_from_rank": {
+        "splits": 686,
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.06791656189757767,
+          "dataset_bootstrap_95": [
+            0.03893188556690831,
+            0.09590667105609378
+          ],
+          "valid_draws": 2000
+        }
+      }
+    },
+    "metrics": {
+      "positive_tuning_gain": {
+        "dataset_macro_mean": 0.6721311475409836,
+        "dataset_bootstrap_95": [
+          0.6297814207650272,
+          0.7117486338797816
+        ],
+        "split_count": 492
+      },
+      "zero_tuning_gain": {
+        "dataset_macro_mean": 0.08469945355191257,
+        "dataset_bootstrap_95": [
+          0.06010928961748635,
+          0.11338797814207645
+        ],
+        "split_count": 62
+      },
+      "negative_tuning_gain": {
+        "dataset_macro_mean": 0.24316939890710382,
+        "dataset_bootstrap_95": [
+          0.20901639344262302,
+          0.2786885245901642
+        ],
+        "split_count": 178
+      },
+      "winner_is_default": {
+        "dataset_macro_mean": 0.06284153005464481,
+        "dataset_bootstrap_95": [
+          0.04234972677595628,
+          0.0860655737704918
+        ],
+        "split_count": 46
+      },
+      "winner_changes_family": {
+        "dataset_macro_mean": 0.4344262295081967,
+        "dataset_bootstrap_95": [
+          0.382513661202186,
+          0.4877390710382512
+        ],
+        "split_count": 318
+      },
+      "total_gain_positive": {
+        "dataset_macro_mean": 0.6106557377049181,
+        "dataset_bootstrap_95": [
+          0.5682718579234967,
+          0.6530054644808744
+        ],
+        "split_count": 447
+      },
+      "total_gain_positive_but_tuning_gain_nonpositive": {
+        "dataset_macro_mean": 0.031420765027322405,
+        "dataset_bootstrap_95": [
+          0.019125683060109287,
+          0.04508196721311476
+        ],
+        "split_count": 23
+      },
+      "favorable_pooled": {
+        "dataset_macro_mean": 0.9398907103825136,
+        "dataset_bootstrap_95": [
+          0.920765027322404,
+          0.9576844262295079
+        ],
+        "split_count": 688
+      },
+      "strictly_below_pooled_median": {
+        "dataset_macro_mean": 0.05327868852459016,
+        "dataset_bootstrap_95": [
+          0.03685109289617485,
+          0.07103825136612023
+        ],
+        "split_count": 39
+      },
+      "pooled_half_threshold_tie": {
+        "dataset_macro_mean": 0.00273224043715847,
+        "dataset_bootstrap_95": [
+          0.0,
+          0.00819672131147541
+        ],
+        "split_count": 2
+      },
+      "favorable_balanced": {
+        "dataset_macro_mean": 0.9398907103825136,
+        "dataset_bootstrap_95": [
+          0.920765027322404,
+          0.9576844262295079
+        ],
+        "split_count": 688
+      },
+      "favorable_matched": {
+        "dataset_macro_mean": 0.7978142076502733,
+        "dataset_bootstrap_95": [
+          0.7650273224043718,
+          0.8306010928961745
+        ],
+        "split_count": 584
+      },
+      "favorable_pooled_but_nonpositive_gain": {
+        "dataset_macro_mean": 0.2882513661202186,
+        "dataset_bootstrap_95": [
+          0.24996584699453553,
+          0.3306010928961748
+        ],
+        "split_count": 211
+      },
+      "favorable_matched_but_nonpositive_gain": {
+        "dataset_macro_mean": 0.17759562841530052,
+        "dataset_bootstrap_95": [
+          0.14344262295081964,
+          0.21311475409836073
+        ],
+        "split_count": 130
+      },
+      "favorable_pooled_but_negative_gain": {
+        "dataset_macro_mean": 0.20901639344262296,
+        "dataset_bootstrap_95": [
+          0.17759562841530055,
+          0.24316939890710382
+        ],
+        "split_count": 153
+      },
+      "favorable_pooled_but_loses_at_least_one_percent": {
+        "dataset_macro_mean": 0.14207650273224043,
+        "dataset_bootstrap_95": [
+          0.11475409836065567,
+          0.16939890710382513
+        ],
+        "split_count": 104
+      },
+      "matched_filters_negative_gains_cleared_by_pooled": {
+        "dataset_macro_mean": 0.10245901639344263,
+        "dataset_bootstrap_95": [
+          0.08060109289617484,
+          0.1256830601092895
+        ],
+        "split_count": 75
+      },
+      "matched_filters_positive_gains_cleared_by_pooled": {
+        "dataset_macro_mean": 0.040983606557377046,
+        "dataset_bootstrap_95": [
+          0.027322404371584688,
+          0.05601092896174866
+        ],
+        "split_count": 30
+      },
+      "pooled_and_balanced_disagree": {
+        "dataset_macro_mean": 0.0,
+        "dataset_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "split_count": 0
+      },
+      "pooled_and_matched_disagree": {
+        "dataset_macro_mean": 0.1721311475409836,
+        "dataset_bootstrap_95": [
+          0.1434426229508196,
+          0.2008196721311477
+        ],
+        "split_count": 126
+      },
+      "opposite_labels_possible_across_family_weights": {
+        "dataset_macro_mean": 0.36612021857923494,
+        "dataset_bootstrap_95": [
+          0.32513661202185784,
+          0.4112021857923497
+        ],
+        "split_count": 268
+      },
+      "double_family_weights_can_flip_rank": {
+        "dataset_macro_mean": 0.06967213114754098,
+        "dataset_bootstrap_95": [
+          0.05191256830601094,
+          0.08883196721311457
+        ],
+        "split_count": 51
+      }
+    }
+  },
+  "equal_budget_20_by_problem_type": {
+    "binary": {
+      "datasets": 117,
+      "splits": 351,
+      "by_reference": {
+        "pooled_loss_rank": {
+          "favorable_count": 318,
+          "favorable_nondefault_count": 295,
+          "favorable_nondefault_nonpositive_count": 88,
+          "favorable_nondefault_negative_count": 76,
+          "favorable_positive_count": 207,
+          "favorable_nonpositive_count": 111,
+          "gain_discrimination_auroc": 0.7478961164378837,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.14743589743589744,
+            "0.5": 0.21652421652421652,
+            "0.75": 0.27587844254510924,
+            "0.9": 0.3482114593225704
+          }
+        },
+        "balanced_loss_rank": {
+          "favorable_count": 318,
+          "favorable_nondefault_count": 295,
+          "favorable_nondefault_nonpositive_count": 88,
+          "favorable_nondefault_negative_count": 76,
+          "favorable_positive_count": 207,
+          "favorable_nonpositive_count": 111,
+          "gain_discrimination_auroc": 0.7478961164378837,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.14743589743589744,
+            "0.5": 0.21652421652421652,
+            "0.75": 0.27587844254510924,
+            "0.9": 0.3482114593225704
+          }
+        },
+        "matched_loss_rank": {
+          "favorable_count": 261,
+          "favorable_nondefault_count": 241,
+          "favorable_nondefault_nonpositive_count": 44,
+          "favorable_nondefault_negative_count": 36,
+          "favorable_positive_count": 197,
+          "favorable_nonpositive_count": 64,
+          "gain_discrimination_auroc": 0.8326205421811409,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.08679962013295348,
+            "0.5": 0.12560386473429952,
+            "0.75": 0.2479989146655813,
+            "0.9": 0.31606125356125364
+          }
+        }
+      },
+      "validation_gain_auroc": 0.6321997654687177,
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.08472442574325723,
+        "dataset_bootstrap_95": [
+          0.04365399350590749,
+          0.12617734922638071
+        ],
+        "valid_draws": 2000
+      },
+      "nondefault_winners": {
+        "datasets": 116,
+        "splits": 328,
+        "positive_gains": 218,
+        "auroc": {
+          "pooled_loss_rank": 0.7922018348623854,
+          "balanced_loss_rank": 0.7922018348623854,
+          "matched_loss_rank": 0.8903669724770643
+        },
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.09816513761467893,
+          "dataset_bootstrap_95": [
+            0.05476589597196842,
+            0.14135640909040334
+          ],
+          "valid_draws": 2000
+        },
+        "omit_selected_family_default_from_rank": {
+          "splits": 328,
+          "matched_minus_pooled_auroc": {
+            "estimate": 0.07912844036697242,
+            "dataset_bootstrap_95": [
+              0.035592882387978114,
+              0.12378528746990139
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "metrics": {
+        "positive_tuning_gain": {
+          "dataset_macro_mean": 0.621082621082621,
+          "dataset_bootstrap_95": [
+            0.564102564102564,
+            0.6809116809116811
+          ],
+          "split_count": 218
+        },
+        "zero_tuning_gain": {
+          "dataset_macro_mean": 0.1111111111111111,
+          "dataset_bootstrap_95": [
+            0.07122507122507121,
+            0.15669515669515668
+          ],
+          "split_count": 39
+        },
+        "negative_tuning_gain": {
+          "dataset_macro_mean": 0.2678062678062678,
+          "dataset_bootstrap_95": [
+            0.21937321937321935,
+            0.31908831908831886
+          ],
+          "split_count": 94
+        },
+        "winner_is_default": {
+          "dataset_macro_mean": 0.06552706552706553,
+          "dataset_bootstrap_95": [
+            0.037037037037037035,
+            0.09401709401709403
+          ],
+          "split_count": 23
+        },
+        "winner_changes_family": {
+          "dataset_macro_mean": 0.44444444444444436,
+          "dataset_bootstrap_95": [
+            0.37321937321937315,
+            0.512820512820513
+          ],
+          "split_count": 156
+        },
+        "total_gain_positive": {
+          "dataset_macro_mean": 0.5754985754985753,
+          "dataset_bootstrap_95": [
+            0.5185185185185186,
+            0.6353276353276354
+          ],
+          "split_count": 202
+        },
+        "total_gain_positive_but_tuning_gain_nonpositive": {
+          "dataset_macro_mean": 0.04843304843304843,
+          "dataset_bootstrap_95": [
+            0.02564102564102564,
+            0.07407407407407406
+          ],
+          "split_count": 17
+        },
+        "favorable_pooled": {
+          "dataset_macro_mean": 0.905982905982906,
+          "dataset_bootstrap_95": [
+            0.8746438746438748,
+            0.9373219373219374
+          ],
+          "split_count": 318
+        },
+        "strictly_below_pooled_median": {
+          "dataset_macro_mean": 0.07977207977207976,
+          "dataset_bootstrap_95": [
+            0.051282051282051266,
+            0.1082621082621083
+          ],
+          "split_count": 28
+        },
+        "pooled_half_threshold_tie": {
+          "dataset_macro_mean": 0.005698005698005697,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.017094017094017096
+          ],
+          "split_count": 2
+        },
+        "favorable_balanced": {
+          "dataset_macro_mean": 0.905982905982906,
+          "dataset_bootstrap_95": [
+            0.8746438746438748,
+            0.9373219373219374
+          ],
+          "split_count": 318
+        },
+        "favorable_matched": {
+          "dataset_macro_mean": 0.7435897435897436,
+          "dataset_bootstrap_95": [
+            0.6923076923076924,
+            0.7891737891737893
+          ],
+          "split_count": 261
+        },
+        "favorable_pooled_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.3162393162393162,
+          "dataset_bootstrap_95": [
+            0.25925925925925913,
+            0.3703703703703704
+          ],
+          "split_count": 111
+        },
+        "favorable_matched_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.18233618233618232,
+          "dataset_bootstrap_95": [
+            0.13390313390313394,
+            0.22792022792022795
+          ],
+          "split_count": 64
+        },
+        "favorable_pooled_but_negative_gain": {
+          "dataset_macro_mean": 0.2165242165242165,
+          "dataset_bootstrap_95": [
+            0.17094017094017097,
+            0.26210826210826205
+          ],
+          "split_count": 76
+        },
+        "favorable_pooled_but_loses_at_least_one_percent": {
+          "dataset_macro_mean": 0.17663817663817663,
+          "dataset_bootstrap_95": [
+            0.1367521367521368,
+            0.2165954415954412
+          ],
+          "split_count": 62
+        },
+        "matched_filters_negative_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.11680911680911682,
+          "dataset_bootstrap_95": [
+            0.08547008547008546,
+            0.15099715099715108
+          ],
+          "split_count": 41
+        },
+        "matched_filters_positive_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.04273504273504273,
+          "dataset_bootstrap_95": [
+            0.02279202279202279,
+            0.06267806267806265
+          ],
+          "split_count": 15
+        },
+        "pooled_and_balanced_disagree": {
+          "dataset_macro_mean": 0.0,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "split_count": 0
+        },
+        "pooled_and_matched_disagree": {
+          "dataset_macro_mean": 0.20797720797720792,
+          "dataset_bootstrap_95": [
+            0.16524216524216523,
+            0.25078347578347543
+          ],
+          "split_count": 73
+        },
+        "opposite_labels_possible_across_family_weights": {
+          "dataset_macro_mean": 0.44729344729344733,
+          "dataset_bootstrap_95": [
+            0.38454415954415944,
+            0.5099715099715098
+          ],
+          "split_count": 157
+        },
+        "double_family_weights_can_flip_rank": {
+          "dataset_macro_mean": 0.08547008547008547,
+          "dataset_bootstrap_95": [
+            0.05698005698005697,
+            0.11680911680911682
+          ],
+          "split_count": 30
+        }
+      }
+    },
+    "multiclass": {
+      "datasets": 94,
+      "splits": 282,
+      "by_reference": {
+        "pooled_loss_rank": {
+          "favorable_count": 274,
+          "favorable_nondefault_count": 256,
+          "favorable_nondefault_nonpositive_count": 51,
+          "favorable_nondefault_negative_count": 51,
+          "favorable_positive_count": 205,
+          "favorable_nonpositive_count": 69,
+          "gain_discrimination_auroc": 0.7244022869022869,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.1111111111111111,
+            "0.5": 0.12056737588652482,
+            "0.75": 0.18321513002364065,
+            "0.9": 0.221591804570528
+          }
+        },
+        "balanced_loss_rank": {
+          "favorable_count": 274,
+          "favorable_nondefault_count": 256,
+          "favorable_nondefault_nonpositive_count": 51,
+          "favorable_nondefault_negative_count": 51,
+          "favorable_positive_count": 205,
+          "favorable_nonpositive_count": 69,
+          "gain_discrimination_auroc": 0.7244022869022869,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.1111111111111111,
+            "0.5": 0.12056737588652482,
+            "0.75": 0.18321513002364065,
+            "0.9": 0.221591804570528
+          }
+        },
+        "matched_loss_rank": {
+          "favorable_count": 240,
+          "favorable_nondefault_count": 223,
+          "favorable_nondefault_nonpositive_count": 28,
+          "favorable_nondefault_negative_count": 28,
+          "favorable_positive_count": 195,
+          "favorable_nonpositive_count": 45,
+          "gain_discrimination_auroc": 0.7941138253638254,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.08247422680412371,
+            "0.5": 0.12056737588652482,
+            "0.75": 0.14384433533369706,
+            "0.9": 0.20225899658523772
+          }
+        }
+      },
+      "validation_gain_auroc": 0.824779106029106,
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.06971153846153844,
+        "dataset_bootstrap_95": [
+          0.029748194770973624,
+          0.10950468589766935
+        ],
+        "valid_draws": 2000
+      },
+      "nondefault_winners": {
+        "datasets": 92,
+        "splits": 264,
+        "positive_gains": 208,
+        "auroc": {
+          "pooled_loss_rank": 0.8191964285714286,
+          "balanced_loss_rank": 0.8191964285714286,
+          "matched_loss_rank": 0.8984374999999999
+        },
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.0792410714285714,
+          "dataset_bootstrap_95": [
+            0.03988126202613697,
+            0.1235456575819838
+          ],
+          "valid_draws": 2000
+        },
+        "omit_selected_family_default_from_rank": {
+          "splits": 264,
+          "matched_minus_pooled_auroc": {
+            "estimate": 0.0591517857142857,
+            "dataset_bootstrap_95": [
+              0.01504457835077228,
+              0.10763004656655922
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "metrics": {
+        "positive_tuning_gain": {
+          "dataset_macro_mean": 0.7375886524822696,
+          "dataset_bootstrap_95": [
+            0.6702127659574467,
+            0.8049645390070921
+          ],
+          "split_count": 208
+        },
+        "zero_tuning_gain": {
+          "dataset_macro_mean": 0.06382978723404255,
+          "dataset_bootstrap_95": [
+            0.028368794326241134,
+            0.10638297872340426
+          ],
+          "split_count": 18
+        },
+        "negative_tuning_gain": {
+          "dataset_macro_mean": 0.19858156028368792,
+          "dataset_bootstrap_95": [
+            0.1418439716312057,
+            0.2589539007092194
+          ],
+          "split_count": 56
+        },
+        "winner_is_default": {
+          "dataset_macro_mean": 0.06382978723404255,
+          "dataset_bootstrap_95": [
+            0.028368794326241134,
+            0.10638297872340426
+          ],
+          "split_count": 18
+        },
+        "winner_changes_family": {
+          "dataset_macro_mean": 0.38652482269503546,
+          "dataset_bootstrap_95": [
+            0.2978723404255319,
+            0.4787234042553192
+          ],
+          "split_count": 109
+        },
+        "total_gain_positive": {
+          "dataset_macro_mean": 0.6666666666666665,
+          "dataset_bootstrap_95": [
+            0.5992021276595744,
+            0.7340425531914893
+          ],
+          "split_count": 188
+        },
+        "total_gain_positive_but_tuning_gain_nonpositive": {
+          "dataset_macro_mean": 0.014184397163120567,
+          "dataset_bootstrap_95": [
+            0.0035460992907801418,
+            0.028368794326241134
+          ],
+          "split_count": 4
+        },
+        "favorable_pooled": {
+          "dataset_macro_mean": 0.9716312056737588,
+          "dataset_bootstrap_95": [
+            0.9468085106382982,
+            0.9893617021276597
+          ],
+          "split_count": 274
+        },
+        "strictly_below_pooled_median": {
+          "dataset_macro_mean": 0.028368794326241134,
+          "dataset_bootstrap_95": [
+            0.010638297872340425,
+            0.05319148936170212
+          ],
+          "split_count": 8
+        },
+        "pooled_half_threshold_tie": {
+          "dataset_macro_mean": 0.0,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "split_count": 0
+        },
+        "favorable_balanced": {
+          "dataset_macro_mean": 0.9716312056737588,
+          "dataset_bootstrap_95": [
+            0.9468085106382982,
+            0.9893617021276597
+          ],
+          "split_count": 274
+        },
+        "favorable_matched": {
+          "dataset_macro_mean": 0.851063829787234,
+          "dataset_bootstrap_95": [
+            0.8014184397163121,
+            0.9007092198581559
+          ],
+          "split_count": 240
+        },
+        "favorable_pooled_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.24468085106382975,
+          "dataset_bootstrap_95": [
+            0.1808510638297872,
+            0.31205673758865243
+          ],
+          "split_count": 69
+        },
+        "favorable_matched_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.15957446808510636,
+          "dataset_bootstrap_95": [
+            0.10638297872340424,
+            0.21631205673758863
+          ],
+          "split_count": 45
+        },
+        "favorable_pooled_but_negative_gain": {
+          "dataset_macro_mean": 0.1808510638297872,
+          "dataset_bootstrap_95": [
+            0.12411347517730499,
+            0.23758865248226949
+          ],
+          "split_count": 51
+        },
+        "favorable_pooled_but_loses_at_least_one_percent": {
+          "dataset_macro_mean": 0.12056737588652483,
+          "dataset_bootstrap_95": [
+            0.07801418439716311,
+            0.16666666666666669
+          ],
+          "split_count": 34
+        },
+        "matched_filters_negative_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.08510638297872339,
+          "dataset_bootstrap_95": [
+            0.04964539007092198,
+            0.12411347517730496
+          ],
+          "split_count": 24
+        },
+        "matched_filters_positive_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.042553191489361694,
+          "dataset_bootstrap_95": [
+            0.017730496453900707,
+            0.07446808510638298
+          ],
+          "split_count": 12
+        },
+        "pooled_and_balanced_disagree": {
+          "dataset_macro_mean": 0.0,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "split_count": 0
+        },
+        "pooled_and_matched_disagree": {
+          "dataset_macro_mean": 0.14184397163120568,
+          "dataset_bootstrap_95": [
+            0.09219858156028367,
+            0.19503546099290783
+          ],
+          "split_count": 40
+        },
+        "opposite_labels_possible_across_family_weights": {
+          "dataset_macro_mean": 0.276595744680851,
+          "dataset_bootstrap_95": [
+            0.20567375886524825,
+            0.3475177304964539
+          ],
+          "split_count": 78
+        },
+        "double_family_weights_can_flip_rank": {
+          "dataset_macro_mean": 0.06382978723404255,
+          "dataset_bootstrap_95": [
+            0.03546099290780142,
+            0.09219858156028367
+          ],
+          "split_count": 18
+        }
+      }
+    },
+    "regression": {
+      "datasets": 33,
+      "splits": 99,
+      "by_reference": {
+        "pooled_loss_rank": {
+          "favorable_count": 96,
+          "favorable_nondefault_count": 91,
+          "favorable_nondefault_nonpositive_count": 26,
+          "favorable_nondefault_negative_count": 26,
+          "favorable_positive_count": 65,
+          "favorable_nonpositive_count": 31,
+          "gain_discrimination_auroc": 0.6955922865013774,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.11616161616161616,
+            "0.5": 0.2474747474747475,
+            "0.75": 0.24579124579124578,
+            "0.9": 0.3041526374859709
+          }
+        },
+        "balanced_loss_rank": {
+          "favorable_count": 96,
+          "favorable_nondefault_count": 91,
+          "favorable_nondefault_nonpositive_count": 26,
+          "favorable_nondefault_negative_count": 26,
+          "favorable_positive_count": 65,
+          "favorable_nonpositive_count": 31,
+          "gain_discrimination_auroc": 0.6955922865013774,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.11616161616161616,
+            "0.5": 0.2474747474747475,
+            "0.75": 0.24579124579124578,
+            "0.9": 0.3041526374859709
+          }
+        },
+        "matched_loss_rank": {
+          "favorable_count": 83,
+          "favorable_nondefault_count": 78,
+          "favorable_nondefault_nonpositive_count": 16,
+          "favorable_nondefault_negative_count": 16,
+          "favorable_positive_count": 62,
+          "favorable_nonpositive_count": 21,
+          "gain_discrimination_auroc": 0.8067033976124884,
+          "nonpositive_gain_rate_at_matched_coverage": {
+            "0.25": 0.0,
+            "0.5": 0.13804713804713806,
+            "0.75": 0.24579124579124578,
+            "0.9": 0.27699214365881036
+          }
+        }
+      },
+      "validation_gain_auroc": 0.6005509641873279,
+      "matched_minus_pooled_auroc": {
+        "estimate": 0.11111111111111116,
+        "dataset_bootstrap_95": [
+          0.029946605644546147,
+          0.19426759432006638
+        ],
+        "valid_draws": 2000
+      },
+      "nondefault_winners": {
+        "datasets": 33,
+        "splits": 94,
+        "positive_gains": 66,
+        "auroc": {
+          "pooled_loss_rank": 0.7261904761904762,
+          "balanced_loss_rank": 0.7261904761904762,
+          "matched_loss_rank": 0.8363095238095238
+        },
+        "matched_minus_pooled_auroc": {
+          "estimate": 0.11011904761904767,
+          "dataset_bootstrap_95": [
+            0.02887414493693421,
+            0.19678088154652437
+          ],
+          "valid_draws": 2000
+        },
+        "omit_selected_family_default_from_rank": {
+          "splits": 94,
+          "matched_minus_pooled_auroc": {
+            "estimate": 0.07548701298701299,
+            "dataset_bootstrap_95": [
+              -0.020866432455414113,
+              0.16838194399005427
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "metrics": {
+        "positive_tuning_gain": {
+          "dataset_macro_mean": 0.6666666666666666,
+          "dataset_bootstrap_95": [
+            0.5654040404040402,
+            0.7777777777777778
+          ],
+          "split_count": 66
+        },
+        "zero_tuning_gain": {
+          "dataset_macro_mean": 0.0505050505050505,
+          "dataset_bootstrap_95": [
+            0.0101010101010101,
+            0.09090909090909091
+          ],
+          "split_count": 5
+        },
+        "negative_tuning_gain": {
+          "dataset_macro_mean": 0.2828282828282829,
+          "dataset_bootstrap_95": [
+            0.18181818181818182,
+            0.38383838383838376
+          ],
+          "split_count": 28
+        },
+        "winner_is_default": {
+          "dataset_macro_mean": 0.0505050505050505,
+          "dataset_bootstrap_95": [
+            0.0101010101010101,
+            0.09090909090909091
+          ],
+          "split_count": 5
+        },
+        "winner_changes_family": {
+          "dataset_macro_mean": 0.5353535353535354,
+          "dataset_bootstrap_95": [
+            0.3939393939393939,
+            0.6666666666666666
+          ],
+          "split_count": 53
+        },
+        "total_gain_positive": {
+          "dataset_macro_mean": 0.5757575757575758,
+          "dataset_bootstrap_95": [
+            0.46464646464646464,
+            0.6969696969696969
+          ],
+          "split_count": 57
+        },
+        "total_gain_positive_but_tuning_gain_nonpositive": {
+          "dataset_macro_mean": 0.0202020202020202,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0505050505050505
+          ],
+          "split_count": 2
+        },
+        "favorable_pooled": {
+          "dataset_macro_mean": 0.9696969696969697,
+          "dataset_bootstrap_95": [
+            0.9191919191919191,
+            1.0
+          ],
+          "split_count": 96
+        },
+        "strictly_below_pooled_median": {
+          "dataset_macro_mean": 0.030303030303030304,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0808080808080808
+          ],
+          "split_count": 3
+        },
+        "pooled_half_threshold_tie": {
+          "dataset_macro_mean": 0.0,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "split_count": 0
+        },
+        "favorable_balanced": {
+          "dataset_macro_mean": 0.9696969696969697,
+          "dataset_bootstrap_95": [
+            0.9191919191919191,
+            1.0
+          ],
+          "split_count": 96
+        },
+        "favorable_matched": {
+          "dataset_macro_mean": 0.8383838383838383,
+          "dataset_bootstrap_95": [
+            0.7575757575757577,
+            0.9090909090909091
+          ],
+          "split_count": 83
+        },
+        "favorable_pooled_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.3131313131313131,
+          "dataset_bootstrap_95": [
+            0.20202020202020202,
+            0.4242424242424242
+          ],
+          "split_count": 31
+        },
+        "favorable_matched_but_nonpositive_gain": {
+          "dataset_macro_mean": 0.2121212121212121,
+          "dataset_bootstrap_95": [
+            0.12095959595959596,
+            0.31313131313131315
+          ],
+          "split_count": 21
+        },
+        "favorable_pooled_but_negative_gain": {
+          "dataset_macro_mean": 0.2626262626262626,
+          "dataset_bootstrap_95": [
+            0.1717171717171717,
+            0.3636363636363636
+          ],
+          "split_count": 26
+        },
+        "favorable_pooled_but_loses_at_least_one_percent": {
+          "dataset_macro_mean": 0.0808080808080808,
+          "dataset_bootstrap_95": [
+            0.030303030303030304,
+            0.1414141414141414
+          ],
+          "split_count": 8
+        },
+        "matched_filters_negative_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.101010101010101,
+          "dataset_bootstrap_95": [
+            0.05025252525252526,
+            0.1616161616161616
+          ],
+          "split_count": 10
+        },
+        "matched_filters_positive_gains_cleared_by_pooled": {
+          "dataset_macro_mean": 0.030303030303030304,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0707070707070707
+          ],
+          "split_count": 3
+        },
+        "pooled_and_balanced_disagree": {
+          "dataset_macro_mean": 0.0,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "split_count": 0
+        },
+        "pooled_and_matched_disagree": {
+          "dataset_macro_mean": 0.1313131313131313,
+          "dataset_bootstrap_95": [
+            0.0707070707070707,
+            0.202020202020202
+          ],
+          "split_count": 13
+        },
+        "opposite_labels_possible_across_family_weights": {
+          "dataset_macro_mean": 0.3333333333333333,
+          "dataset_bootstrap_95": [
+            0.22222222222222218,
+            0.45454545454545464
+          ],
+          "split_count": 33
+        },
+        "double_family_weights_can_flip_rank": {
+          "dataset_macro_mean": 0.030303030303030304,
+          "dataset_bootstrap_95": [
+            0.0,
+            0.0707070707070707
+          ],
+          "split_count": 3
+        }
+      }
+    }
+  }
+}

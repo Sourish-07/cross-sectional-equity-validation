@@ -1,0 +1,216 @@
+{
+  "regions": {
+    "Europe": {
+      "coverage": {
+        "input_days": 7827,
+        "portfolio_missing_days": 0,
+        "factor_missing_days": 0,
+        "aligned_days": 7827,
+        "symmetric_tail_days_discarded": 3
+      },
+      "symmetric": {
+        "equal_weight": {
+          "splits": 70,
+          "below_median": 12,
+          "clear": 58,
+          "clear_but_loses": 0,
+          "fails_but_wins": 0,
+          "median_ties": 0,
+          "mean_paired_gain": 0.17663030678296376,
+          "median_gain_among_clear_losses": null
+        },
+        "market": {
+          "splits": 70,
+          "below_median": 12,
+          "clear": 58,
+          "clear_but_loses": 0,
+          "fails_but_wins": 1,
+          "median_ties": 0,
+          "mean_paired_gain": 0.21564002644959634,
+          "median_gain_among_clear_losses": null
+        }
+      },
+      "walk_forward": {
+        "equal_weight": {
+          "splits": 20,
+          "below_median": 7,
+          "clear": 13,
+          "clear_but_loses": 3,
+          "fails_but_wins": 0,
+          "median_ties": 1,
+          "mean_paired_gain": -0.05264969974918845,
+          "median_gain_among_clear_losses": -0.02883050523865127
+        },
+        "market": {
+          "splits": 20,
+          "below_median": 7,
+          "clear": 13,
+          "clear_but_loses": 2,
+          "fails_but_wins": 0,
+          "median_ties": 1,
+          "mean_paired_gain": 0.009473505236737317,
+          "median_gain_among_clear_losses": -0.09962109358759486
+        }
+      }
+    },
+    "Japan": {
+      "coverage": {
+        "input_days": 7827,
+        "portfolio_missing_days": 0,
+        "factor_missing_days": 0,
+        "aligned_days": 7827,
+        "symmetric_tail_days_discarded": 3
+      },
+      "symmetric": {
+        "equal_weight": {
+          "splits": 70,
+          "below_median": 26,
+          "clear": 44,
+          "clear_but_loses": 4,
+          "fails_but_wins": 0,
+          "median_ties": 5,
+          "mean_paired_gain": 0.01262206184104751,
+          "median_gain_among_clear_losses": -0.022830806923894498
+        },
+        "market": {
+          "splits": 70,
+          "below_median": 26,
+          "clear": 44,
+          "clear_but_loses": 11,
+          "fails_but_wins": 6,
+          "median_ties": 5,
+          "mean_paired_gain": 0.02295901291922965,
+          "median_gain_among_clear_losses": -0.034038980072441216
+        }
+      },
+      "walk_forward": {
+        "equal_weight": {
+          "splits": 20,
+          "below_median": 10,
+          "clear": 10,
+          "clear_but_loses": 0,
+          "fails_but_wins": 0,
+          "median_ties": 0,
+          "mean_paired_gain": -0.028971851145802318,
+          "median_gain_among_clear_losses": null
+        },
+        "market": {
+          "splits": 20,
+          "below_median": 10,
+          "clear": 10,
+          "clear_but_loses": 1,
+          "fails_but_wins": 2,
+          "median_ties": 0,
+          "mean_paired_gain": 0.020134575740276557,
+          "median_gain_among_clear_losses": -0.1756206497158891
+        }
+      }
+    },
+    "Asia_Pacific_ex_Japan": {
+      "coverage": {
+        "input_days": 7827,
+        "portfolio_missing_days": 0,
+        "factor_missing_days": 0,
+        "aligned_days": 7827,
+        "symmetric_tail_days_discarded": 3
+      },
+      "symmetric": {
+        "equal_weight": {
+          "splits": 70,
+          "below_median": 1,
+          "clear": 69,
+          "clear_but_loses": 2,
+          "fails_but_wins": 0,
+          "median_ties": 2,
+          "mean_paired_gain": 0.4610803026597877,
+          "median_gain_among_clear_losses": -0.06877666580379688
+        },
+        "market": {
+          "splits": 70,
+          "below_median": 1,
+          "clear": 69,
+          "clear_but_loses": 3,
+          "fails_but_wins": 0,
+          "median_ties": 2,
+          "mean_paired_gain": 0.39305228718291285,
+          "median_gain_among_clear_losses": -0.008042871375682381
+        }
+      },
+      "walk_forward": {
+        "equal_weight": {
+          "splits": 20,
+          "below_median": 9,
+          "clear": 11,
+          "clear_but_loses": 0,
+          "fails_but_wins": 0,
+          "median_ties": 0,
+          "mean_paired_gain": 0.05794638145929424,
+          "median_gain_among_clear_losses": null
+        },
+        "market": {
+          "splits": 20,
+          "below_median": 9,
+          "clear": 11,
+          "clear_but_loses": 2,
+          "fails_but_wins": 2,
+          "median_ties": 0,
+          "mean_paired_gain": -0.02780815765380622,
+          "median_gain_among_clear_losses": -0.2455758665016462
+        }
+      }
+    },
+    "North_America": {
+      "coverage": {
+        "input_days": 7827,
+        "portfolio_missing_days": 0,
+        "factor_missing_days": 0,
+        "aligned_days": 7827,
+        "symmetric_tail_days_discarded": 3
+      },
+      "symmetric": {
+        "equal_weight": {
+          "splits": 70,
+          "below_median": 25,
+          "clear": 45,
+          "clear_but_loses": 7,
+          "fails_but_wins": 2,
+          "median_ties": 2,
+          "mean_paired_gain": 0.003258344849109591,
+          "median_gain_among_clear_losses": -0.012050756835692955
+        },
+        "market": {
+          "splits": 70,
+          "below_median": 25,
+          "clear": 45,
+          "clear_but_loses": 27,
+          "fails_but_wins": 0,
+          "median_ties": 2,
+          "mean_paired_gain": -0.06036193780861306,
+          "median_gain_among_clear_losses": -0.08101782634001464
+        }
+      },
+      "walk_forward": {
+        "equal_weight": {
+          "splits": 20,
+          "below_median": 7,
+          "clear": 13,
+          "clear_but_loses": 0,
+          "fails_but_wins": 0,
+          "median_ties": 0,
+          "mean_paired_gain": 0.21044005663033868,
+          "median_gain_among_clear_losses": null
+        },
+        "market": {
+          "splits": 20,
+          "below_median": 7,
+          "clear": 13,
+          "clear_but_loses": 2,
+          "fails_but_wins": 0,
+          "median_ties": 0,
+          "mean_paired_gain": -0.00035318544052614367,
+          "median_gain_among_clear_losses": -0.0849565266308015
+        }
+      }
+    }
+  }
+}

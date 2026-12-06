@@ -1,0 +1,22 @@
+{
+  "release": "tabarena-2026-07-13",
+  "families": [
+    "CatBoost",
+    "ExtraTrees",
+    "TabICLv2",
+    "TabPFN-3"
+  ],
+  "primary_budget_per_tunable_family": 20,
+  "tunable_families": [
+    "CatBoost",
+    "ExtraTrees"
+  ],
+  "anchors": "Both other families contribute their released default only",
+  "sensitivity": [
+    "full fixed 200-config budget",
+    "classical models only"
+  ],
+  "overlap": "screen prior TabRepo and PMLB names after punctuation folding and known aliases; no record-level disjointness claim",
+  "primary": "at least 1% relative mean held-out native error increase in tasks with strictly favorable rank on >50% of folds",
+  "gate": "At least 25 screened tasks, estimate >=15%, positive evidence for a rate above 10% at the lower 95% dataset-bootstrap bound"
+}

@@ -1,0 +1,65 @@
+{
+  "dataset": "https://doi.org/10.5281/zenodo.10203108",
+  "sample_seed": 20261121,
+  "bootstrap_draws": 2000,
+  "bootstrap_unit": "product, stratified by category, conditional on fixed stores and origins",
+  "calibration_origins": [
+    1577,
+    1605,
+    1633,
+    1661,
+    1689,
+    1717
+  ],
+  "evaluation_origins": [
+    1773,
+    1801,
+    1829,
+    1857,
+    1885,
+    1913
+  ],
+  "origin_definition": "Last observed day. Target is the following 28 days.",
+  "products_per_category": {
+    "calibration": 40,
+    "evaluation": 80
+  },
+  "eligibility": "Positive RMSSE scale by day 1465; keep every eligible item-store series of sampled items.",
+  "family_candidates_default_first": {
+    "trailing_mean": [
+      28,
+      7,
+      14,
+      56,
+      112
+    ],
+    "weekly_mean": [
+      4,
+      1,
+      2,
+      8,
+      13
+    ],
+    "croston_sba": [
+      0.1,
+      0.05,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "pooled_ridge": [
+      10.0,
+      0.1,
+      1.0,
+      100.0,
+      1000.0
+    ]
+  },
+  "forecast_inputs": "Past unit sales. Pooled ridge fits jointly across both cohorts' available histories at each origin.",
+  "metric": "Mean bottom-level RMSSE, uniform across eligible item-store series and origins.",
+  "selection": "Mean RMSSE over the oldest three of four preceding blocks, with the last block reserved for diagnosis.",
+  "primary_baseline": "Lowest mean RMSSE on all four preceding blocks using the identical candidate forecasts.",
+  "calibration": "Each diagnostic rule targets 50% retention on changed configurations, with expected loss at ties.",
+  "primary": "paired_diagnostic_gain versus rolling_validation",
+  "success": "At least 1% relative mean RMSSE reduction, positive lower bound of paired product-bootstrap 95% interval, positive mean on at least four of six final origins."
+}

@@ -1,0 +1,844 @@
+{
+  "market-local": [
+    {
+      "path": "data/etf/processed/features.parquet",
+      "bytes": 107659299,
+      "sha256": "f54aada9a03690faaa852085879df4be0700f3532463368bdf88017d62e9a8ac"
+    },
+    {
+      "path": "data/etf/raw/master_stock_data_paper2_snapshot.csv",
+      "bytes": 384074655,
+      "sha256": "f015495f1674c9957b4d8b8f52ccbeebc3d1d0d2deca5bf01f963326c0d65889"
+    },
+    {
+      "path": "data/stellar/processed/cv_stream_work/dates.npy",
+      "bytes": 156647704,
+      "sha256": "b9621820661718dfff3da8d74e858653148cc63ea5165ebd24f65a4aaf5d55b8"
+    },
+    {
+      "path": "data/stellar/processed/cv_stream_work/ret_fwd.npy",
+      "bytes": 78323916,
+      "sha256": "c5d7f4f56c16b735cb7984acdad43970ea4fc0c9095f238f3f58433cf9e61659"
+    },
+    {
+      "path": "data/stellar/processed/cv_stream_work/x.npy",
+      "bytes": 626590432,
+      "sha256": "6d4cd627e73e4f6dc5d92da1865b8c150374d5fa4e39511f46ab6886ff2dd3f0"
+    },
+    {
+      "path": "data/stellar/processed/cv_stream_work/y.npy",
+      "bytes": 19581075,
+      "sha256": "069577f7be65d60b9b8b15f6f8219b4bdccbd9f369069fba44e3198bf67d7621"
+    },
+    {
+      "path": "data/stellar/processed/features.parquet",
+      "bytes": 821083579,
+      "sha256": "14d25e9d60d44cc736b95a79184966b6ac36019dda22173b4769b621110a2b71"
+    },
+    {
+      "path": "data/stellar/raw/master_stock_data_paper2_snapshot.csv",
+      "bytes": 1937650795,
+      "sha256": "742c150f46ef0e094495d831bb05f4a9e93b5b67b4e47cbd049da14f93a5facd"
+    }
+  ],
+  "m4": [
+    {
+      "path": "Output/m4/Daily-test.csv",
+      "bytes": 576459,
+      "sha256": "633b0815626ae266d36872c4d53e95eb93ee8d43e79587fceec519eba3e6b05e"
+    },
+    {
+      "path": "Output/m4/Daily-train.csv",
+      "bytes": 95765153,
+      "sha256": "78e94591c60c06309f1e544fd7b2ccba28f3616b01913dd336a1d1d98483a1ec"
+    },
+    {
+      "path": "Output/m4/Hourly-test.csv",
+      "bytes": 132820,
+      "sha256": "71a57fccb15e534d973626ada4fb87febf789e9317715b7cc6dd3b5f90db6f42"
+    },
+    {
+      "path": "Output/m4/Hourly-train.csv",
+      "bytes": 2347115,
+      "sha256": "ea59b7783573c49077a835ab6465c7d66f1474783360f310988a9a737fbca62f"
+    },
+    {
+      "path": "Output/m4/Monthly-test.csv",
+      "bytes": 7942698,
+      "sha256": "5e3538bf23b4a09f4078180c3e2b34859f0382e1c4f22564affc1797e8f3f48f"
+    },
+    {
+      "path": "Output/m4/Monthly-train.csv",
+      "bytes": 91655432,
+      "sha256": "63aaa56198b4a22279a2fec541f56921f3bed6d8e0f84e550206df9276f2e9b9"
+    },
+    {
+      "path": "Output/m4/Quarterly-test.csv",
+      "bytes": 1971754,
+      "sha256": "bf1cab3b969a744c220cdc148e3829803eaa5da2754270fc4f376e775cd7d0ae"
+    },
+    {
+      "path": "Output/m4/Quarterly-train.csv",
+      "bytes": 38788547,
+      "sha256": "4450678cd493aa965c14bde984a5b62a66d8c3b2f7af1e53779bc91ff008ccdc"
+    },
+    {
+      "path": "Output/m4/Weekly-test.csv",
+      "bytes": 44247,
+      "sha256": "3b2bc4be8e636e802260dcd843ca3c5da40536a1fbe1ecb3229a97dae4f44688"
+    },
+    {
+      "path": "Output/m4/Weekly-train.csv",
+      "bytes": 4015067,
+      "sha256": "d478d3f6ed673e6ed3c2cb0fbed5425f72eedd51318ebebeb0b5ecfcefc37714"
+    },
+    {
+      "path": "Output/m4/Yearly-test.csv",
+      "bytes": 1486434,
+      "sha256": "6dc2dd45b3af320389e2d3735cb4b3cdf320b63cbcda15d1a17193ab99702306"
+    },
+    {
+      "path": "Output/m4/Yearly-train.csv",
+      "bytes": 25355736,
+      "sha256": "6aa668d4f04654c0bf5f07b266a51c556f0df2faf4709f852653755396a249e4"
+    }
+  ],
+  "m5": [
+    {
+      "path": "Output/m5/sales_train_evaluation.csv",
+      "bytes": 121736518,
+      "sha256": "4b4a47c44c38380d2a9168216fea8c9ff2f31b1ddb772f8a0995952a038b8aa0"
+    }
+  ],
+  "ucr": [
+    {
+      "path": "Output/ucr_inputs/ACSF1.zip",
+      "bytes": 1767110,
+      "sha256": "d48c43eb08ae6a6615e2ea55f53b54b6f46a5ee31579294c7e4da9235818b464"
+    },
+    {
+      "path": "Output/ucr_inputs/Adiac.zip",
+      "bytes": 2039480,
+      "sha256": "9c808bcfc77f3cab0a640bfa23e680ccde91da6981962e63c0f4f0737dcf6390"
+    },
+    {
+      "path": "Output/ucr_inputs/ArrowHead.zip",
+      "bytes": 776305,
+      "sha256": "790a51e664c347df1e931ffc63afc93b1e718ff75c146e7a2d5c669e51b037c4"
+    },
+    {
+      "path": "Output/ucr_inputs/Beef.zip",
+      "bytes": 432784,
+      "sha256": "e40a58f3f368cea6155a34ecfa0c28bcda7938c04e1e33f2e814999c0b6b143a"
+    },
+    {
+      "path": "Output/ucr_inputs/BeetleFly.zip",
+      "bytes": 311086,
+      "sha256": "76628ae49a3c786157692be5739928e36f8999ac4f7d6f6ec47d29a68cc64a6e"
+    },
+    {
+      "path": "Output/ucr_inputs/BirdChicken.zip",
+      "bytes": 304461,
+      "sha256": "fada1c7119d797b3bdc1aabd5837a3a7f474568765bcb1b64a6ae7d6ed4f70ac"
+    },
+    {
+      "path": "Output/ucr_inputs/BME.zip",
+      "bytes": 254686,
+      "sha256": "630e7c5592ecc8d84555722e507b26e32caf2e82cfa61571431226afa5c9df20"
+    },
+    {
+      "path": "Output/ucr_inputs/Car.zip",
+      "bytes": 1025045,
+      "sha256": "d1191fd7041816f1483fba9e8cd40c0cfe839d5f1acf1d26126904a735d81b3d"
+    },
+    {
+      "path": "Output/ucr_inputs/CBF.zip",
+      "bytes": 1809251,
+      "sha256": "63d74cc72c50b75ea82ba1b5cd7445e105679686490c95c339b09458d4317d70"
+    },
+    {
+      "path": "Output/ucr_inputs/Chinatown.zip",
+      "bytes": 60643,
+      "sha256": "45430f55d176e989d79c33c62b2f1d96edd9bc9c5433df2340b23ed53dc77538"
+    },
+    {
+      "path": "Output/ucr_inputs/ChlorineConcentration.zip",
+      "bytes": 10842306,
+      "sha256": "185d0239049dc138d0917fa8faea19084cf4e0c31cd963833c659714d113a129"
+    },
+    {
+      "path": "Output/ucr_inputs/CinCECGTorso.zip",
+      "bytes": 29418455,
+      "sha256": "12d79e4375e141e93386df8a354367837b5a47cc007ec68c10465fcc1d3d7b64"
+    },
+    {
+      "path": "Output/ucr_inputs/Coffee.zip",
+      "bytes": 246676,
+      "sha256": "bfba9d67f4a0f2041cb8ba88b60b11f10dab60b670e40b904ac47bd7dfdf4749"
+    },
+    {
+      "path": "Output/ucr_inputs/Computers.zip",
+      "bytes": 263702,
+      "sha256": "482d87ec9dd6d933a7c42a393bce7e53f958d6a366c80dbbf01b5e40af57d6d1"
+    },
+    {
+      "path": "Output/ucr_inputs/CricketX.zip",
+      "bytes": 3559019,
+      "sha256": "aec1f7f8b3598f3dcdfce853e7f6eaa5d02f42ea89c7eca588821335b2b4e920"
+    },
+    {
+      "path": "Output/ucr_inputs/CricketY.zip",
+      "bytes": 3553309,
+      "sha256": "ddade2cb3bb8ea341186cb2376cd9406184d1df97f353d94e46823c2013601fe"
+    },
+    {
+      "path": "Output/ucr_inputs/CricketZ.zip",
+      "bytes": 3559711,
+      "sha256": "a44b00e2453fda88710b9b72207d482e9328ed3e31047ff9384beee4439d0b62"
+    },
+    {
+      "path": "Output/ucr_inputs/Crop.zip",
+      "bytes": 6093811,
+      "sha256": "6755bf248661ebfe9c3dba59f757d660f7d8ac97e7174c19543573cbe68909bd"
+    },
+    {
+      "path": "Output/ucr_inputs/DiatomSizeReduction.zip",
+      "bytes": 1623245,
+      "sha256": "88bdd98ee3f1fe0b4e35a6e683147757336a200a8ca6a9d125239025ca98f7ab"
+    },
+    {
+      "path": "Output/ucr_inputs/DistalPhalanxOutlineAgeGroup.zip",
+      "bytes": 548729,
+      "sha256": "979be463cb0aa63e705c4e2298c53c7924837fc9ffa102d505cdf73cd0ea24c6"
+    },
+    {
+      "path": "Output/ucr_inputs/DistalPhalanxOutlineCorrect.zip",
+      "bytes": 902932,
+      "sha256": "27925994c8a21cd4699519cdc07128f8cef8c8f3615088ecf6467ae55499f0a4"
+    },
+    {
+      "path": "Output/ucr_inputs/DistalPhalanxTW.zip",
+      "bytes": 551796,
+      "sha256": "e94cfddd034b2f3e049ff2554a925ccd727f29efb3573d5e5d40018a6efbfd56"
+    },
+    {
+      "path": "Output/ucr_inputs/Earthquakes.zip",
+      "bytes": 781477,
+      "sha256": "927cfb732988055850a74efa169dfd633bc7f578095c35319bebb83453501bf1"
+    },
+    {
+      "path": "Output/ucr_inputs/ECG200.zip",
+      "bytes": 298857,
+      "sha256": "755937ea37849346ea20033666b19d17345bb039971e8fa33458b16b62c09380"
+    },
+    {
+      "path": "Output/ucr_inputs/ECG5000.zip",
+      "bytes": 10614407,
+      "sha256": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4"
+    },
+    {
+      "path": "Output/ucr_inputs/ECGFiveDays.zip",
+      "bytes": 1523014,
+      "sha256": "11457a2d590711598eac1a0ab5c58d43c5e3c5c2c86521809d69f7c0b6b3edd1"
+    },
+    {
+      "path": "Output/ucr_inputs/ElectricDevices.zip",
+      "bytes": 5327513,
+      "sha256": "0d63e83f7b49e90c7d0bd4bb20320e2b26719da596e0d96de6581bbeecca58d5"
+    },
+    {
+      "path": "Output/ucr_inputs/EOGHorizontalSignal.zip",
+      "bytes": 8167785,
+      "sha256": "ad2c70d84b01eae96c84165bef9a1e16256a12065d49ad38a8a77ca850f455a9"
+    },
+    {
+      "path": "Output/ucr_inputs/EOGVerticalSignal.zip",
+      "bytes": 8436384,
+      "sha256": "a2b37c19f46c2fae58b2aedee21426fd92cda67b42b64f62219af5f6644acea6"
+    },
+    {
+      "path": "Output/ucr_inputs/EthanolLevel.zip",
+      "bytes": 24066825,
+      "sha256": "1b0d4614fff10a998bf3abf40aaa915cfe62e97cfb7a7a67e9b24c35fa0f673c"
+    },
+    {
+      "path": "Output/ucr_inputs/FaceAll.zip",
+      "bytes": 4494252,
+      "sha256": "a83d38efac3c646a718d1d9bc27346e55c8b05e5543cf8f6bbe9eebbb8ff41e6"
+    },
+    {
+      "path": "Output/ucr_inputs/FaceFour.zip",
+      "bytes": 377521,
+      "sha256": "86311f527d66aab7e6a17d89870787c9a95fb418ae2056cd6d448241ad8536c1"
+    },
+    {
+      "path": "Output/ucr_inputs/FacesUCR.zip",
+      "bytes": 4508432,
+      "sha256": "fb33ac1bb05dde55532c8e12bf4931b39d3b15d24fef132ebd384a1366ab6724"
+    },
+    {
+      "path": "Output/ucr_inputs/FiftyWords.zip",
+      "bytes": 3693315,
+      "sha256": "769cfba3cbefb5a1762faa616411672bd66a19b990877c37657a50149d45189a"
+    },
+    {
+      "path": "Output/ucr_inputs/Fish.zip",
+      "bytes": 2395350,
+      "sha256": "5bd72f74fc6f4fc591df3138fc8d09cd0be899401d1464fe0392a9ab4648a56f"
+    },
+    {
+      "path": "Output/ucr_inputs/FordA.zip",
+      "bytes": 36365254,
+      "sha256": "4d78a72e5165e8da40c51115a8219c9d01978aafac6334ed8dfabd29da359ffb"
+    },
+    {
+      "path": "Output/ucr_inputs/FordB.zip",
+      "bytes": 29392612,
+      "sha256": "508a4bc7c5d9544e95df5f3cade8dc1c693a44e690b7b87a5ce0f698b0c0ca1a"
+    },
+    {
+      "path": "Output/ucr_inputs/FreezerRegularTrain.zip",
+      "bytes": 10499689,
+      "sha256": "93a0be8980eafc0e34751b743e0b5665c58e8612c33b86a100591a9e6e83023a"
+    },
+    {
+      "path": "Output/ucr_inputs/FreezerSmallTrain.zip",
+      "bytes": 10071497,
+      "sha256": "5f9b3d88247c6a4b20e9e701f42d0407b43763897ad8cd603a6eed7dceb8f3f2"
+    },
+    {
+      "path": "Output/ucr_inputs/GunPoint.zip",
+      "bytes": 435433,
+      "sha256": "d7513cfe222418fabfdb5a6434ffb21ac3de4923e637971e9388ebc857816803"
+    },
+    {
+      "path": "Output/ucr_inputs/GunPointAgeSpan.zip",
+      "bytes": 928731,
+      "sha256": "662f1c4d91a27170e52041158a25be4bf97e4d9e84b83f42bd5a49233ec4b19f"
+    },
+    {
+      "path": "Output/ucr_inputs/GunPointMaleVersusFemale.zip",
+      "bytes": 923648,
+      "sha256": "5c7dd3f4ca5cf449dd62c765b1e9ba11f0800d4851ecb8fcb1a7b0ffda7a8bb8"
+    },
+    {
+      "path": "Output/ucr_inputs/GunPointOldVersusYoung.zip",
+      "bytes": 918660,
+      "sha256": "d172afc584095856cfc9053541ef82d06305dd78103b14bf16ef74f1690eb137"
+    },
+    {
+      "path": "Output/ucr_inputs/Ham.zip",
+      "bytes": 1249796,
+      "sha256": "2f0f001691e414c11725fde43e07994173bd5840b6c289eb59ccc69afb1555a4"
+    },
+    {
+      "path": "Output/ucr_inputs/HandOutlines.zip",
+      "bytes": 42350229,
+      "sha256": "786d456b927fd85e614f42b189c59f23a60678da4ec6c2a08f2519b9e21c25fb"
+    },
+    {
+      "path": "Output/ucr_inputs/Haptics.zip",
+      "bytes": 7490398,
+      "sha256": "dd64941e8e7ab9902920216ef68f1880d3b365aed184960d817fda43650952cb"
+    },
+    {
+      "path": "Output/ucr_inputs/Herring.zip",
+      "bytes": 978852,
+      "sha256": "47883c317b8e11ec119d675140fd3f06289e7bd065956f4125075b336597262c"
+    },
+    {
+      "path": "Output/ucr_inputs/HouseTwenty.zip",
+      "bytes": 1323221,
+      "sha256": "22695841c256be5c20c921ce6c0e2a4e822d4ab6713d02f4ac6382afb53f41c9"
+    },
+    {
+      "path": "Output/ucr_inputs/InlineSkate.zip",
+      "bytes": 17650233,
+      "sha256": "84b7adff1c8ac195debf4a9fdbb1556ac57adce3939f18e937334386e15fc6f7"
+    },
+    {
+      "path": "Output/ucr_inputs/InsectEPGRegularTrain.zip",
+      "bytes": 705195,
+      "sha256": "41b0fa9b1f375e54736c992be6ced4a55d688dc59b4b5791cfec07e5fd2b9da5"
+    },
+    {
+      "path": "Output/ucr_inputs/InsectEPGSmallTrain.zip",
+      "bytes": 599459,
+      "sha256": "98dfcbf3edb8daea8211d4512e148456dd0e22d0616566e8bdef213cf01e28d0"
+    },
+    {
+      "path": "Output/ucr_inputs/InsectWingbeatSound.zip",
+      "bytes": 8324747,
+      "sha256": "1267855b9fe399d47af83e5c5c2a29af5b543d3598b5aef220d62f596a01dafc"
+    },
+    {
+      "path": "Output/ucr_inputs/ItalyPowerDemand.zip",
+      "bytes": 380040,
+      "sha256": "4b68635dc79855fbdb7787d5dff5bac978fd0448afaa8eb7811dae52d43e5e46"
+    },
+    {
+      "path": "Output/ucr_inputs/LargeKitchenAppliances.zip",
+      "bytes": 502873,
+      "sha256": "e3fef6f6dcffcd5f082ea7b562260b413d28cddc371b2ee89347d292d61984af"
+    },
+    {
+      "path": "Output/ucr_inputs/Lightning2.zip",
+      "bytes": 998005,
+      "sha256": "3335b5d8d2a8145c5fafc5e698b229b0cf1f89d623dd0a28f91e844691ed1198"
+    },
+    {
+      "path": "Output/ucr_inputs/Lightning7.zip",
+      "bytes": 594704,
+      "sha256": "0a020f77af1e49d46250ca12ff6fe37997fc6cd1c649828e10d0da01299d5591"
+    },
+    {
+      "path": "Output/ucr_inputs/Mallat.zip",
+      "bytes": 35848228,
+      "sha256": "07ba7641fc81b472eb863ce392b355d5cefda0e7178ac0d30cf7cd735c796292"
+    },
+    {
+      "path": "Output/ucr_inputs/Meat.zip",
+      "bytes": 789828,
+      "sha256": "2a45c20ef4c226a10e18ad36581d7d5cbe9ba12e9b67e6d9d3b091c21a012202"
+    },
+    {
+      "path": "Output/ucr_inputs/MedicalImages.zip",
+      "bytes": 1713895,
+      "sha256": "dd58761619a92eabffc2691f22aa7639040f74a1840238a8512f766a05e2ead4"
+    },
+    {
+      "path": "Output/ucr_inputs/MiddlePhalanxOutlineAgeGroup.zip",
+      "bytes": 578968,
+      "sha256": "c717dd664d40cce23f86caee6f3b16d584c7ca469d1fae45f189e0969fbd20be"
+    },
+    {
+      "path": "Output/ucr_inputs/MiddlePhalanxOutlineCorrect.zip",
+      "bytes": 935493,
+      "sha256": "77ca10ea2c7c6367ce75bd8e2c38377bea5f186a19a706a6e30777fa90c280bf"
+    },
+    {
+      "path": "Output/ucr_inputs/MiddlePhalanxTW.zip",
+      "bytes": 581228,
+      "sha256": "215c861455c1de8c4ea31bbd71cf6bf881a4b9d74f61c2c2b00f2a84791a4d2c"
+    },
+    {
+      "path": "Output/ucr_inputs/MixedShapesRegularTrain.zip",
+      "bytes": 44370328,
+      "sha256": "8e27094692c0f68fac4f6389801626f56a49251540c84a83959de9a799935f79"
+    },
+    {
+      "path": "Output/ucr_inputs/MixedShapesSmallTrain.zip",
+      "bytes": 38310477,
+      "sha256": "6a98c9f72ce3cd32a09e3ff6dc9ac9064133e3cb2f716c5eef8d1d805f8e82ab"
+    },
+    {
+      "path": "Output/ucr_inputs/MoteStrain.zip",
+      "bytes": 1590070,
+      "sha256": "6ccfe013529ae2622283e93e087dc24fefb18d6c4a99bf6274a555c298bbe5e1"
+    },
+    {
+      "path": "Output/ucr_inputs/NonInvasiveFetalECGThorax1.zip",
+      "bytes": 41872612,
+      "sha256": "db84a4b338ddd094777b5c2b8c164a460fa5800adfa7ddf708692a41b88f9810"
+    },
+    {
+      "path": "Output/ucr_inputs/NonInvasiveFetalECGThorax2.zip",
+      "bytes": 41799994,
+      "sha256": "b3c3d5f2485d8b2e94332d19c2440c76c5a7b37d1f5c7c75405d763a67b87ff9"
+    },
+    {
+      "path": "Output/ucr_inputs/OliveOil.zip",
+      "bytes": 520986,
+      "sha256": "eb25894f92858611b641c77f3ce8e1cfca6312dd3945d07b96c392e5dc6b24c6"
+    },
+    {
+      "path": "Output/ucr_inputs/OSULeaf.zip",
+      "bytes": 2853760,
+      "sha256": "9950d9e17d32bd457cf16ad1347d1031e0e0d4d4a205a38ef67beda6f9d66388"
+    },
+    {
+      "path": "Output/ucr_inputs/PhalangesOutlinesCorrect.zip",
+      "bytes": 2693991,
+      "sha256": "41938528ef09228cb31786e63e953b23288855d0453cadb65b7f2d7c0b323f89"
+    },
+    {
+      "path": "Output/ucr_inputs/Phoneme.zip",
+      "bytes": 32948844,
+      "sha256": "409c5cc3feadea461a34e7319e12421e3b1e1477aff061d6ec8a962feba346cb"
+    },
+    {
+      "path": "Output/ucr_inputs/PigAirwayPressure.zip",
+      "bytes": 5493998,
+      "sha256": "a9a1d7d0e6884f35cda6d525fbee1453ff703b6a7d70dcb3a8c39f6efc44ddf3"
+    },
+    {
+      "path": "Output/ucr_inputs/PigArtPressure.zip",
+      "bytes": 7655140,
+      "sha256": "da3831342f6206c3071d1965f5e4af673a46d1c78f71839e35eaaba581ff95b3"
+    },
+    {
+      "path": "Output/ucr_inputs/PigCVP.zip",
+      "bytes": 5277686,
+      "sha256": "6606778188afc3126154a68d5c0a5fb28b3df1b1c1fd9ff6a835c31f3c45e336"
+    },
+    {
+      "path": "Output/ucr_inputs/Plane.zip",
+      "bytes": 464763,
+      "sha256": "7689cc0f02e99c9bf50af573bb67db2b516150906bc4ac430223f73763c58101"
+    },
+    {
+      "path": "Output/ucr_inputs/PowerCons.zip",
+      "bytes": 220584,
+      "sha256": "cd750fb434968606207c2b4e09fe05177c8b6d59d0449b1240bffdac0ffa30d1"
+    },
+    {
+      "path": "Output/ucr_inputs/ProximalPhalanxOutlineAgeGroup.zip",
+      "bytes": 620521,
+      "sha256": "9a67e846b01b5b1d531ecacad4e9eda54966f6f11495532de8ca266c3d972a48"
+    },
+    {
+      "path": "Output/ucr_inputs/ProximalPhalanxOutlineCorrect.zip",
+      "bytes": 878826,
+      "sha256": "afc4c420408e11c4bc2fbc80d455e2cc3743db7e0729cc0c8da50cc03bcd9bc4"
+    },
+    {
+      "path": "Output/ucr_inputs/ProximalPhalanxTW.zip",
+      "bytes": 625665,
+      "sha256": "f6cf40a65f1208c798fcce8f0546069096b190d62f0e4e3faa8cf1ad03ef0ac9"
+    },
+    {
+      "path": "Output/ucr_inputs/RefrigerationDevices.zip",
+      "bytes": 790267,
+      "sha256": "26b5cfa664e5b60e4c5bfa43e802f87178c7e175e01a22df125f97764214318d"
+    },
+    {
+      "path": "Output/ucr_inputs/Rock.zip",
+      "bytes": 1765199,
+      "sha256": "44cd0b251ee43974b35edc13bf899c1a9a2202e2fd9a63446fb17db496b1ae43"
+    },
+    {
+      "path": "Output/ucr_inputs/ScreenType.zip",
+      "bytes": 379543,
+      "sha256": "9b1acf8a4577b81df5af19233c7a347e41eee037ff68782cd5ac87efef1de682"
+    },
+    {
+      "path": "Output/ucr_inputs/SemgHandGenderCh2.zip",
+      "bytes": 19480650,
+      "sha256": "07adf8df8d849abbafc62a9efe4dc1723ef2fadd223b8737b110ba11742042e1"
+    },
+    {
+      "path": "Output/ucr_inputs/SemgHandMovementCh2.zip",
+      "bytes": 19420257,
+      "sha256": "5912cd34efeb064929fa80109d647dba12a4dbf4485fe8e37e522ae5776174bc"
+    },
+    {
+      "path": "Output/ucr_inputs/SemgHandSubjectCh2.zip",
+      "bytes": 19452793,
+      "sha256": "8d3c31d0dc8d80e2bf345dfb9d8798995835263e38b35485c7d8d2dbd96d33a1"
+    },
+    {
+      "path": "Output/ucr_inputs/ShapeletSim.zip",
+      "bytes": 1494221,
+      "sha256": "9cc80688580f04cbea11d9c14d6c0a2bae81250c484520a5f98ea38e47afcdf0"
+    },
+    {
+      "path": "Output/ucr_inputs/ShapesAll.zip",
+      "bytes": 8697296,
+      "sha256": "8fc7262de771e4e70ea1ca8208e79f47007601d46729e324b0dd1d3e89e81a02"
+    },
+    {
+      "path": "Output/ucr_inputs/SmallKitchenAppliances.zip",
+      "bytes": 329438,
+      "sha256": "6a7dad354a9d8dc5c9d6f1615653186bbeb870460095e2929182ff4470d20d9e"
+    },
+    {
+      "path": "Output/ucr_inputs/SmoothSubspace.zip",
+      "bytes": 75131,
+      "sha256": "bb296f5911d01d44f772ae4c47aa6963994f0f25d854f1a18c8d237a458e28f3"
+    },
+    {
+      "path": "Output/ucr_inputs/SonyAIBORobotSurface1.zip",
+      "bytes": 331858,
+      "sha256": "a1bc219e21c73c875f8eebd6ad46598ac696a32794c98c9c7c802ac093d4523b"
+    },
+    {
+      "path": "Output/ucr_inputs/SonyAIBORobotSurface2.zip",
+      "bytes": 497994,
+      "sha256": "0e76ea43816e5f2e67010c09932c1fbffd50513d93633f4fd9073667eeee9fe2"
+    },
+    {
+      "path": "Output/ucr_inputs/StarLightCurves.zip",
+      "bytes": 110113813,
+      "sha256": "f5a3b1646837eabee4b292313263fc40a00524df9ab14e0c4c901829f63bbf33"
+    },
+    {
+      "path": "Output/ucr_inputs/Strawberry.zip",
+      "bytes": 3464338,
+      "sha256": "1293ba770d15817be769958f077cab6f76d65a66465aff80ed393d1e80a71e00"
+    },
+    {
+      "path": "Output/ucr_inputs/SwedishLeaf.zip",
+      "bytes": 2076950,
+      "sha256": "4b088db4c24c909dfc24ddb9bdaca45a16be1ae7883b1f25bb254567db3d0287"
+    },
+    {
+      "path": "Output/ucr_inputs/Symbols.zip",
+      "bytes": 5416693,
+      "sha256": "32e1cb5d5882851e4bf19110580fce5219daa5d09bdf9fa5c499abfb7c55cca3"
+    },
+    {
+      "path": "Output/ucr_inputs/SyntheticControl.zip",
+      "bytes": 552537,
+      "sha256": "cebfae7548078e1de26292fd3b12222a3f63812e03a88cdf48ff5e7cca3511e5"
+    },
+    {
+      "path": "Output/ucr_inputs/ToeSegmentation1.zip",
+      "bytes": 1133086,
+      "sha256": "bfdb133a828e69fad417ae8f36ac673290ec56f7b589c54fed3c2d84f6385ad9"
+    },
+    {
+      "path": "Output/ucr_inputs/ToeSegmentation2.zip",
+      "bytes": 780857,
+      "sha256": "c71d4b53c6dbe0fdcaa0293ac1cc97d05ecd9f6992332d4d19309f6d7086ed54"
+    },
+    {
+      "path": "Output/ucr_inputs/Trace.zip",
+      "bytes": 795844,
+      "sha256": "46fdce1d24e8a1b823c8461b2b9f2b2333c01d4eb55af33e6a8bfd04e41c6a0f"
+    },
+    {
+      "path": "Output/ucr_inputs/TwoLeadECG.zip",
+      "bytes": 1260908,
+      "sha256": "f747b239fdc4f2657546ad2789290029c219b06fe0b58059a83c004a16f3d9a8"
+    },
+    {
+      "path": "Output/ucr_inputs/TwoPatterns.zip",
+      "bytes": 6778727,
+      "sha256": "86e59d0d1bfb917335f54c13b5a9632ba8765b8ce3f06ac481de67778516f960"
+    },
+    {
+      "path": "Output/ucr_inputs/UMD.zip",
+      "bytes": 313950,
+      "sha256": "cf521fa6472ddc5548e90662bd1e7e4cfecc1a932e12c304056da3b839c8af96"
+    },
+    {
+      "path": "Output/ucr_inputs/UWaveGestureLibraryAll.zip",
+      "bytes": 46615822,
+      "sha256": "fedcbb271e7149bd07fb564b66d2d62c98acbb6eb7857ba8267d95da12ca5f2a"
+    },
+    {
+      "path": "Output/ucr_inputs/UWaveGestureLibraryX.zip",
+      "bytes": 16072397,
+      "sha256": "10f1896bc32a2010778b71ceb1f1451e479fb711dd95bbc5eba820ef04b74133"
+    },
+    {
+      "path": "Output/ucr_inputs/UWaveGestureLibraryY.zip",
+      "bytes": 14951062,
+      "sha256": "4e7226d134e45da3f42f1654f811aea192e235e007d7c3705f7a6fab3207706a"
+    },
+    {
+      "path": "Output/ucr_inputs/UWaveGestureLibraryZ.zip",
+      "bytes": 16191835,
+      "sha256": "19311edd6c8b84a00c1d53a81f36a5f556e6f398a910467437c31e77cb3e4fd5"
+    },
+    {
+      "path": "Output/ucr_inputs/Wafer.zip",
+      "bytes": 6895222,
+      "sha256": "06032db83b3f6f3f39ef4b65433061dde9b2593b956caa1ad1ae9ad260a36be4"
+    },
+    {
+      "path": "Output/ucr_inputs/Wine.zip",
+      "bytes": 388159,
+      "sha256": "bb2ec5d1a14162c5f11e5bf770f0b5bac32776b66fad691e3b43f3276f25199f"
+    },
+    {
+      "path": "Output/ucr_inputs/WordSynonyms.zip",
+      "bytes": 3266497,
+      "sha256": "283e84d683baa9a5fa22bdeb4c63b1c253f847e329dc7f0132a378552aa9dc68"
+    },
+    {
+      "path": "Output/ucr_inputs/Worms.zip",
+      "bytes": 2583019,
+      "sha256": "5d027c8f26730fe257af506bd806ab41ca92ead3019d5536c23b52c78f2ee5c9"
+    },
+    {
+      "path": "Output/ucr_inputs/WormsTwoClass.zip",
+      "bytes": 2583157,
+      "sha256": "0aee2c063edb4e226fb5e2eb5cf95154c2ac63b595dd219bdfb0576a9cfe2c33"
+    },
+    {
+      "path": "Output/ucr_inputs/Yoga.zip",
+      "bytes": 20908976,
+      "sha256": "0d60db1d03c16e469b80a32705d9bbcadeddbb032d3b728ff2f55827207a2f29"
+    }
+  ],
+  "french": [
+    {
+      "path": "Output/french_audit_inputs/Asia_Pacific_ex_Japan_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+      "bytes": 758095,
+      "sha256": "7e421b1489295c1421ff2c967a0ce740c3e8f1db460b58c983c940c04dbec039"
+    },
+    {
+      "path": "Output/french_audit_inputs/Asia_Pacific_ex_Japan_3_Factors_Daily_CSV.zip",
+      "bytes": 65077,
+      "sha256": "19ebd35c21bd81b14a09c6872b40f694c1c2395911bc10aa0e4dc682d076bbf3"
+    },
+    {
+      "path": "Output/french_audit_inputs/Europe_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+      "bytes": 732292,
+      "sha256": "5c108d1b0a9ffe9fca49e25db7ca8cb89a39e8c537d5e0526e7c67e657cd05b5"
+    },
+    {
+      "path": "Output/french_audit_inputs/Europe_3_Factors_Daily_CSV.zip",
+      "bytes": 64819,
+      "sha256": "53598ec5af305d321ee93db492a32076fc882f976e67d27eba724d0266d20ad2"
+    },
+    {
+      "path": "Output/french_audit_inputs/Japan_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+      "bytes": 742971,
+      "sha256": "6659ce1c2508acbfd7cdf5d73b791d6c83b9c0fe171a299c43e25e8cbcd6c034"
+    },
+    {
+      "path": "Output/french_audit_inputs/Japan_3_Factors_Daily_CSV.zip",
+      "bytes": 66327,
+      "sha256": "3fd49c8815c017c0b95c0e47eb493369a1a86d38c0925985bea602237e9e8119"
+    },
+    {
+      "path": "Output/french_audit_inputs/North_America_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+      "bytes": 747359,
+      "sha256": "9e8dc01ffea7a63599204f9e35e94aded86f8bc05b23216bbe4b70e6c17e5baa"
+    },
+    {
+      "path": "Output/french_audit_inputs/North_America_3_Factors_Daily_CSV.zip",
+      "bytes": 65357,
+      "sha256": "591d2b0fa3b79284aabbb216ad760e29b3bc415d497c057bc7f936faa7bdd408"
+    },
+    {
+      "path": "Output/french_audit_inputs/RF.zip",
+      "bytes": 178326,
+      "sha256": "96c23b88e651cbfff3740a53f8225e59ee39893371e96385a1d8125ec2cd9c89"
+    }
+  ],
+  "pmlb": [
+    {
+      "path": "Output/pmlb_inputs/analcatdata_germangss.tsv.gz",
+      "bytes": 1383,
+      "sha256": "4addd55e891f926323ea9563b70754607f9ea0e14862a18bde1aa385ed27bfdb"
+    },
+    {
+      "path": "Output/pmlb_inputs/analcatdata_lawsuit.tsv.gz",
+      "bytes": 1594,
+      "sha256": "24829ec04c7bcf2a3681c929b9b0b9315d44f6557c6814c4bc398fc21617faf0"
+    },
+    {
+      "path": "Output/pmlb_inputs/auto_insurance_symboling.tsv.gz",
+      "bytes": 4000,
+      "sha256": "508c08fa0f4bc7554436252e43e720240c46e6a466bd43ac46db44167c9fa476"
+    },
+    {
+      "path": "Output/pmlb_inputs/biomed.tsv.gz",
+      "bytes": 2901,
+      "sha256": "fc59b38546bd80f92ac7e6b06f418808ee62097d5452c62aff607f792ffd529a"
+    },
+    {
+      "path": "Output/pmlb_inputs/breast_cancer_wisconsin_diagnostic.tsv.gz",
+      "bytes": 46773,
+      "sha256": "b3845ddf3afff808cd6449daa546caf4d8b18f109b7ebb2344990e4c37fea291"
+    },
+    {
+      "path": "Output/pmlb_inputs/bupa.tsv.gz",
+      "bytes": 2433,
+      "sha256": "169f66e07a933521e65fbcc4bdfeb1a2ad942441ae0aa48480fcb0a8e78e37a7"
+    },
+    {
+      "path": "Output/pmlb_inputs/clean2.tsv.gz",
+      "bytes": 1315427,
+      "sha256": "c6d768714b6ecfebeb8a1bab4cb45de7c86fddafa769d6de53f52b464ff18bb3"
+    },
+    {
+      "path": "Output/pmlb_inputs/coil2000.tsv.gz",
+      "bytes": 209415,
+      "sha256": "849976657dc371578819f225ce81eb9a76bd084ce743b5ff6753e415567c68dd"
+    },
+    {
+      "path": "Output/pmlb_inputs/congressional_voting_records.tsv.gz",
+      "bytes": 2098,
+      "sha256": "fbee2fea90f1e1ce3251869a84b87723e37ab6a512c515a4fb6b9f9d72e5ee0c"
+    },
+    {
+      "path": "Output/pmlb_inputs/dermatology.tsv.gz",
+      "bytes": 4499,
+      "sha256": "c8852ba546e92249debecd9a897cda3f94fd10872fa13c62eb14ab40e279166e"
+    },
+    {
+      "path": "Output/pmlb_inputs/ecoli.tsv.gz",
+      "bytes": 2527,
+      "sha256": "65b5b5ccc50a20d50008e94c78d1bc1a56aa1e02869a3d3f66d8e57c5aa8619e"
+    },
+    {
+      "path": "Output/pmlb_inputs/haberman.tsv.gz",
+      "bytes": 1040,
+      "sha256": "2f44ac12e09d2fd09d9ac70231cecbfbc333356339dec0509ad1ed96e36e94c0"
+    },
+    {
+      "path": "Output/pmlb_inputs/heart_disease_cleveland.tsv.gz",
+      "bytes": 3349,
+      "sha256": "f901a05ccbd6bd1701b83ea8baa1c454be72cb8c41b00e2cec1bb09d6154e691"
+    },
+    {
+      "path": "Output/pmlb_inputs/horse_colic_outcome.tsv.gz",
+      "bytes": 5178,
+      "sha256": "2ced489a1f314abe77f99f022eb34ad496e47e83e90a1d10947ea633aee367ac"
+    },
+    {
+      "path": "Output/pmlb_inputs/ionosphere.tsv.gz",
+      "bytes": 31351,
+      "sha256": "adb6fc877404f2b55f6d59fc7322265c733f5cf0ae6d7c2e52c3468733630023"
+    },
+    {
+      "path": "Output/pmlb_inputs/irish.tsv.gz",
+      "bytes": 1928,
+      "sha256": "b83ed3585be7a593faa1ae58d7021bed6ffa1af2e3d8298cdfb8f1bc2a0f2879"
+    },
+    {
+      "path": "Output/pmlb_inputs/movement_libras.tsv.gz",
+      "bytes": 62546,
+      "sha256": "77c9c61118e72c3f49f52fd5eda8ec95ce9a573cb2f1a51b15480966f320fc85"
+    },
+    {
+      "path": "Output/pmlb_inputs/penguins.tsv.gz",
+      "bytes": 2690,
+      "sha256": "416c13c9349eba384c5af4711f77a7761ffebcef23cb7e780f65172827b29087"
+    },
+    {
+      "path": "Output/pmlb_inputs/prnn_crabs.tsv.gz",
+      "bytes": 2263,
+      "sha256": "febe62b7a09352cc6e2ede0603c3ebcebe33f90ae567490458a401b806f3c756"
+    },
+    {
+      "path": "Output/pmlb_inputs/profb.tsv.gz",
+      "bytes": 5243,
+      "sha256": "dee348826f188c8aaa54cb4537f9dc27afd14b077d8484f451f92f46ee255675"
+    },
+    {
+      "path": "Output/pmlb_inputs/saheart.tsv.gz",
+      "bytes": 7378,
+      "sha256": "bd0e747cb0a16d9f68843ccd6fa0b0d382bb21f2c83ccbc222712426ee42274b"
+    },
+    {
+      "path": "Output/pmlb_inputs/sonar.tsv.gz",
+      "bytes": 28731,
+      "sha256": "64378cabaecdb50e2e1e644c1d6bc359f0627ebe313870ad09e1e41ed972529b"
+    },
+    {
+      "path": "Output/pmlb_inputs/spectf.tsv.gz",
+      "bytes": 15570,
+      "sha256": "664081130aa48fc189b2e1d3c44332f0b3eb1ee6d31b79af1643c137697677e4"
+    },
+    {
+      "path": "Output/pmlb_inputs/vowel.tsv.gz",
+      "bytes": 27386,
+      "sha256": "98d0239c98afa3d94847cd792ce07a316e67927b5e7a178a521fea6a14914eea"
+    }
+  ]
+}

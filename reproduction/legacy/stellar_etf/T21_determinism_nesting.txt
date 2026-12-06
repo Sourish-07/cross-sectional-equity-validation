@@ -1,0 +1,34 @@
+TEST: T21 determinism_nesting
+UNIVERSE: etf
+COMMAND: python -m src.multitrial.T21_determinism_nesting --universe etf
+STARTED: 2026-11-04T19:39:12.786847+00:00 / FINISHED: 2026-11-04T19:42:08.264258+00:00 / RUNTIME: 175.48s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify deterministic split-seeding and nested prefix equivalence.
+-----------------------------------------------------------------------
+Determinism, Split-Seeding Reproducibility, and Nested Grid Integrity Audit:
+Universe: etf (45 splits verified)
+
+(i) Fresh Subprocess Refit (3 splits x 6 trials: 4 linear + 2 tree):
+- Audited Splits: [0, 15, 30]
+- Maximum Absolute Discrepancy against stored N=30: 0.00e+00 (Criterion: <= 1e-9)
+- Selected Verification Details:
+  * Split 00 Trial sgd_alpha_1e-05: max diff = 0.00e+00
+  * Split 00 Trial hgb_depth_3_iter_50: max diff = 0.00e+00
+  * Split 15 Trial sgd_alpha_1e-05: max diff = 0.00e+00
+
+(ii) Independent N=7 Multi-Trial Grid Run (2 splits x 7 trials):
+- Audited Splits: [1, 5]
+- Maximum Absolute Discrepancy against stored N=30 prefix: 0.00e+00 (Criterion: <= 1e-9)
+
+(iii) Nested Grid Prefix Equivalence (All 45 splits):
+- Maximum Absolute Discrepancy (N=30 vs N=15, N=7): 0.00e+00 (Criterion: <= 1e-9)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+refit_max_diff = 0.000000
+indep_n7_max_diff = 0.000000
+prefix_max_diff = 0.000000
+audited_splits = 45
+PRE-DECLARED CRITERION: Differences <= 1e-9 across (i) fresh refits, (ii) independent N=7 runs, and (iii) derived subsets
+STATUS: PASS

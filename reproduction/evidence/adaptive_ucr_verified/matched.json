@@ -1,0 +1,16 @@
+{
+  "folds": 186,
+  "tasks": 62,
+  "affected": 3,
+  "gp_worse": 20,
+  "random_worse": 33,
+  "contradiction": 3,
+  "gp_worse_looks_better": 0,
+  "random_worse_looks_better": 3,
+  "material": 2,
+  "rate": 0.016129032258064516,
+  "interval": [
+    0.0,
+    0.03333333333333333
+  ]
+}

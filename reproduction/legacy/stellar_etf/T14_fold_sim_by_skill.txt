@@ -1,0 +1,41 @@
+TEST: T14 fold_sim_by_skill
+UNIVERSE: etf
+COMMAND: python -m src.foldscore.T14_fold_sim_by_skill --universe etf
+STARTED: 2026-11-01T22:08:06.905326+00:00 / FINISHED: 2026-11-01T22:08:44.156878+00:00 / RUNTIME: 37.25s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=87a0c528355f1c49  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate fold score response to genuine strategy skill under Gaussian and GARCH dynamics.
+-----------------------------------------------------------------------
+Fold Score Behavior Across Underlying Skill Levels:
+Universe: etf (3,709 days, 1,000 repetitions per skill level, vol=8.5% annual)
+
+(a) Gaussian i.i.d. Returns:
+True Sharpe 0.0: Mean Score=0.8386 [0.70, 1.00], Mean Corr=-0.8855, P(score >= 0.80)=86.0%
+True Sharpe 0.5: Mean Score=0.8408 [0.70, 1.00], Mean Corr=-0.8860, P(score >= 0.80)=87.0%
+True Sharpe 1.0: Mean Score=0.8382 [0.70, 1.00], Mean Corr=-0.8852, P(score >= 0.80)=85.6%
+True Sharpe 2.0: Mean Score=0.8430 [0.70, 1.00], Mean Corr=-0.8855, P(score >= 0.80)=87.5%
+
+(b) GARCH(1,1) Clustered Returns (alpha=0.08, beta=0.90):
+True Sharpe 0.0: Mean Score=0.8388 [0.70, 1.00], Mean Corr=-0.8678, P(score >= 0.80)=87.8%
+True Sharpe 0.5: Mean Score=0.8412 [0.70, 1.00], Mean Corr=-0.8681, P(score >= 0.80)=88.1%
+True Sharpe 1.0: Mean Score=0.8416 [0.70, 1.00], Mean Corr=-0.8656, P(score >= 0.80)=85.9%
+True Sharpe 2.0: Mean Score=0.8427 [0.70, 1.00], Mean Corr=-0.8671, P(score >= 0.80)=87.5%
+
+Takeaway:
+The fold score remains stubbornly high (mean ~ 0.80 - 0.86) across ALL skill levels,
+including for genuinely skilled strategies with true Sharpe 2.0.
+This confirms that high fold scores reflect the complement partition algebra
+rather than true absence of predictive skill.
+-----------------------------------------------------------------------
+KEY NUMBERS:
+gauss_score_sh_0 = 0.838600
+gauss_score_sh_5 = 0.840800
+gauss_score_sh_10 = 0.838200
+gauss_score_sh_20 = 0.843000
+garch_score_sh_0 = 0.838800
+garch_score_sh_5 = 0.841200
+garch_score_sh_10 = 0.841600
+garch_score_sh_20 = 0.842700
+PRE-DECLARED CRITERION: Document fold score invariance across skill levels (INFO)
+STATUS: INFO

@@ -1,0 +1,4 @@
+# Preserve the exact bytes cited in the evidence manifest.
+reproduction/evidence/** -text -whitespace
+paper/submission-3/** -text -whitespace
+reproduction/legacy/** -whitespace

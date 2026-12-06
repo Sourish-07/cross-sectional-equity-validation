@@ -1,0 +1,55 @@
+TEST: T20 multitrial_run_log
+UNIVERSE: etf
+COMMAND: python -m src.multitrial.T20_multitrial_run_log --universe etf
+STARTED: 2026-11-04T19:35:58.195090+00:00 / FINISHED: 2026-11-04T19:35:58.404495+00:00 / RUNTIME: 0.21s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify N=30 combinatorial grid completeness, stability, and resource metrics.
+-----------------------------------------------------------------------
+Multi-Trial N=30 Run Log & Performance Audit:
+Universe: etf (45 splits completed, 1,350 total trial evaluations)
+NaN Count in Metrics: 0
+
+Per-Trial Aggregate Performance Across Completed Splits:
+                      is_sharpe  oos_sharpe  is_auc  oos_auc
+trial_id                                                    
+hgb_depth_2_iter_100     0.6995      0.7695  0.5070   0.5145
+hgb_depth_2_iter_25      0.6480      0.7674  0.5073   0.5141
+hgb_depth_2_iter_50      0.6907      0.7741  0.5072   0.5145
+hgb_depth_3_iter_100     0.6927      0.7625  0.5067   0.5143
+hgb_depth_3_iter_150     0.6804      0.7450  0.5064   0.5141
+hgb_depth_3_iter_25      0.6959      0.7693  0.5075   0.5144
+hgb_depth_3_iter_50      0.7065      0.7629  0.5072   0.5146
+hgb_depth_3_iter_75      0.7005      0.7672  0.5069   0.5145
+hgb_depth_4_iter_100     0.6554      0.7421  0.5063   0.5140
+hgb_depth_4_iter_25      0.6711      0.7639  0.5074   0.5144
+hgb_depth_4_iter_50      0.6746      0.7584  0.5069   0.5143
+hgb_depth_4_iter_75      0.6609      0.7527  0.5066   0.5142
+hgb_depth_5_iter_100     0.6227      0.7420  0.5062   0.5137
+hgb_depth_5_iter_25      0.6367      0.7575  0.5072   0.5144
+hgb_depth_5_iter_50      0.6356      0.7497  0.5066   0.5141
+hgb_depth_5_iter_75      0.6268      0.7461  0.5063   0.5138
+hgb_depth_6_iter_100     0.6132      0.7383  0.5062   0.5136
+hgb_depth_6_iter_150     0.6143      0.7376  0.5061   0.5136
+hgb_depth_6_iter_25      0.6202      0.7469  0.5070   0.5141
+hgb_depth_6_iter_50      0.6291      0.7406  0.5065   0.5138
+sgd_alpha_0.0001         0.2111      0.0992  0.5011   0.5002
+sgd_alpha_0.0003         0.2778      0.2102  0.5027   0.5020
+sgd_alpha_0.001          0.4676      0.4252  0.5045   0.5031
+sgd_alpha_0.003          0.6207      0.5980  0.5067   0.5035
+sgd_alpha_0.01           0.7189      0.7208  0.5087   0.5044
+sgd_alpha_0.03           0.7158      0.8337  0.5105   0.5048
+sgd_alpha_0.1            0.5509      0.7340  0.5114   0.5050
+sgd_alpha_1e-05          0.1454      0.0691  0.4997   0.4999
+sgd_alpha_1e-06          0.1442      0.0213  0.4993   0.5000
+sgd_alpha_3e-05          0.1744      0.0958  0.5004   0.4999
+-----------------------------------------------------------------------
+KEY NUMBERS:
+n_splits = 45
+total_rows = 1350
+nan_count = 0
+mean_is_sharpe = 0.573382
+mean_oos_sharpe = 0.630025
+PRE-DECLARED CRITERION: 45 splits x 30 trials = 1,350 total rows without NaNs
+STATUS: PASS

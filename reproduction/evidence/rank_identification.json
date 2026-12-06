@@ -1,0 +1,35 @@
+{
+  "natural_splits.csv": {
+    "changed_winners": 714,
+    "pooled": {
+      "sign_identified": 45,
+      "both_win_and_loss_feasible": 665
+    },
+    "within_family": {
+      "sign_identified": 75,
+      "both_win_and_loss_feasible": 635
+    }
+  },
+  "equal_budget_20_splits.csv": {
+    "changed_winners": 686,
+    "pooled": {
+      "sign_identified": 111,
+      "both_win_and_loss_feasible": 570
+    },
+    "within_family": {
+      "sign_identified": 167,
+      "both_win_and_loss_feasible": 509
+    }
+  },
+  "same_horizon_splits.csv": {
+    "changed_winners": 245,
+    "pooled": {
+      "sign_identified": 44,
+      "both_win_and_loss_feasible": 199
+    },
+    "within_family": {
+      "sign_identified": 98,
+      "both_win_and_loss_feasible": 146
+    }
+  }
+}

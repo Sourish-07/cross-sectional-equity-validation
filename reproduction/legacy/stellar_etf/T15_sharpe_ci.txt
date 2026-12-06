@@ -1,0 +1,37 @@
+TEST: T15 sharpe_ci
+UNIVERSE: etf
+COMMAND: python -m src.foldscore.T15_sharpe_ci --universe etf
+STARTED: 2026-11-01T22:08:50.070574+00:00 / FINISHED: 2026-11-01T22:09:08.050343+00:00 / RUNTIME: 17.98s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=87a0c528355f1c49  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Estimate full-sample gross Sharpe ratio and dependence-aware bootstrap confidence intervals.
+-----------------------------------------------------------------------
+Full-Sample Gross Performance & Bootstrap Inference:
+Universe: etf (3,709 trading days)
+
+Gross Portfolio Metrics:
+Annualized Sharpe Ratio: 0.3358
+Mean Daily Return: 0.000115 (2.90% annualized)
+Daily Return Volatility: 0.005443 (8.64% annualized)
+
+Bootstrap 95% Confidence Intervals (N=2,000 resamples):
+- Stationary Bootstrap (mean block 21 days): [-0.1018, 0.7733]
+- Moving Block Bootstrap (fixed block 21 days): [-0.0693, 0.7391]
+
+Note on Fold Score CI:
+A bootstrap CI of the fold score itself is labelled UNINFORMATIVE because the fold score
+measures the partition complement algebra across folds; resampling dates destroys or distorts
+the fold boundaries and their exact complements.
+-----------------------------------------------------------------------
+KEY NUMBERS:
+full_sample_sharpe = 0.335785
+mean_daily_return = 0.000115
+daily_volatility = 0.005443
+n_trading_days = 3709
+sb_ci_lower_95 = -0.101760
+sb_ci_upper_95 = 0.773346
+mbb_ci_lower_95 = -0.069345
+mbb_ci_upper_95 = 0.739126
+PRE-DECLARED CRITERION: Document point estimates and stationary/moving block bootstrap CIs (INFO)
+STATUS: INFO

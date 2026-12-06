@@ -1,0 +1,42 @@
+TEST: T29 variance_decomposition
+UNIVERSE: etf
+COMMAND: python -m src.multitrial.T29_variance_decomposition --universe etf
+STARTED: 2026-11-04T19:38:03.689288+00:00 / FINISHED: 2026-11-04T19:38:04.197396+00:00 / RUNTIME: 0.51s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Decompose OOS Sharpe variance into temporal split share vs persistent model share.
+-----------------------------------------------------------------------
+Two-Way ANOVA Variance Decomposition of OOS Sharpe:
+Universe: etf
+
+ANOVA Formula:
+SS_total = SS_splits + SS_configs + SS_interaction
+Variance Shares: eta^2_split = SS_split / SS_total, eta^2_config = SS_config / SS_total
+
+Decomposition Table:
+Grid Size | Model Scope | Split Share (Regime) | Config Share (Model) | Residual Interaction
+N= 7      | Pooled      |  42.23%              |  18.05%              |  39.72%
+N=15      | Pooled      |  39.43%              |  19.81%              |  40.76%
+N=30      | Pooled      |  58.85%              |  13.27%              |  27.88%
+N=30      | Linear      |  36.04%              |  20.73%              |  43.23%
+N=30      | Tree        |  99.13%              |   0.03%              |   0.84%
+-----------------------------------------------------------------------
+KEY NUMBERS:
+share_split_pooled_n7 = 0.422258
+share_config_pooled_n7 = 0.180542
+share_resid_pooled_n7 = 0.397200
+share_split_pooled_n15 = 0.394264
+share_config_pooled_n15 = 0.198138
+share_resid_pooled_n15 = 0.407599
+share_split_pooled_n30 = 0.588536
+share_config_pooled_n30 = 0.132688
+share_resid_pooled_n30 = 0.278776
+share_split_linear_n30 = 0.360448
+share_config_linear_n30 = 0.207271
+share_resid_linear_n30 = 0.432281
+share_split_tree_n30 = 0.991325
+share_config_tree_n30 = 0.000314
+share_resid_tree_n30 = 0.008361
+PRE-DECLARED CRITERION: Document ANOVA variance shares across grid sizes and families (INFO)
+STATUS: INFO

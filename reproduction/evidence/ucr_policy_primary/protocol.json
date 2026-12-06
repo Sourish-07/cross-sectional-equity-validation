@@ -1,0 +1,230 @@
+{
+  "cohort": [
+    "ACSF1",
+    "Adiac",
+    "ArrowHead",
+    "BME",
+    "Beef",
+    "CBF",
+    "Car",
+    "ChlorineConcentration",
+    "CinCECGTorso",
+    "Coffee",
+    "Computers",
+    "CricketX",
+    "CricketY",
+    "CricketZ",
+    "DistalPhalanxOutlineAgeGroup",
+    "DistalPhalanxOutlineCorrect",
+    "DistalPhalanxTW",
+    "ECG200",
+    "ECG5000",
+    "EOGHorizontalSignal",
+    "EOGVerticalSignal",
+    "Earthquakes",
+    "EthanolLevel",
+    "FaceAll",
+    "FaceFour",
+    "FacesUCR",
+    "FiftyWords",
+    "Fish",
+    "FreezerRegularTrain",
+    "FreezerSmallTrain",
+    "GunPoint",
+    "GunPointAgeSpan",
+    "GunPointMaleVersusFemale",
+    "GunPointOldVersusYoung",
+    "Ham",
+    "Haptics",
+    "Herring",
+    "HouseTwenty",
+    "InlineSkate",
+    "InsectEPGRegularTrain",
+    "InsectWingbeatSound",
+    "ItalyPowerDemand",
+    "LargeKitchenAppliances",
+    "Lightning2",
+    "Lightning7",
+    "Mallat",
+    "Meat",
+    "MedicalImages",
+    "MiddlePhalanxOutlineAgeGroup",
+    "MiddlePhalanxOutlineCorrect",
+    "MiddlePhalanxTW",
+    "MixedShapesRegularTrain",
+    "MixedShapesSmallTrain",
+    "NonInvasiveFetalECGThorax1",
+    "NonInvasiveFetalECGThorax2",
+    "OSULeaf",
+    "OliveOil",
+    "PhalangesOutlinesCorrect",
+    "Phoneme",
+    "PigAirwayPressure",
+    "PigArtPressure",
+    "PigCVP",
+    "Plane",
+    "PowerCons",
+    "ProximalPhalanxOutlineAgeGroup",
+    "ProximalPhalanxOutlineCorrect",
+    "ProximalPhalanxTW",
+    "RefrigerationDevices",
+    "ScreenType",
+    "SemgHandGenderCh2",
+    "SemgHandMovementCh2",
+    "SemgHandSubjectCh2",
+    "ShapesAll",
+    "SmallKitchenAppliances",
+    "SmoothSubspace",
+    "SonyAIBORobotSurface2",
+    "Strawberry",
+    "SwedishLeaf",
+    "Symbols",
+    "SyntheticControl",
+    "ToeSegmentation1",
+    "ToeSegmentation2",
+    "Trace",
+    "TwoPatterns",
+    "UMD",
+    "UWaveGestureLibraryAll",
+    "UWaveGestureLibraryX",
+    "UWaveGestureLibraryY",
+    "UWaveGestureLibraryZ",
+    "Wine",
+    "WordSynonyms",
+    "Worms",
+    "WormsTwoClass",
+    "Yoga"
+  ],
+  "models_default_first": {
+    "raw_ridge": [
+      1.0,
+      0.01,
+      0.1,
+      10.0
+    ],
+    "spectral_ridge": [
+      1.0,
+      0.01,
+      0.1,
+      10.0
+    ],
+    "euclidean_knn": [
+      1,
+      3,
+      5,
+      9
+    ],
+    "summary_extra_trees": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "source_groups": {
+    "Wiimote": [
+      "AllGestureWiimote",
+      "PickupGestureWiimote",
+      "ShakeGestureWiimote"
+    ],
+    "Cricket": [
+      "Cricket"
+    ],
+    "HandRadiographs": [
+      "DistalPhalanx",
+      "MiddlePhalanx",
+      "ProximalPhalanx",
+      "Phalanges"
+    ],
+    "Dodger": [
+      "DodgerLoop"
+    ],
+    "EOG": [
+      "EOG"
+    ],
+    "Faces": [
+      "FaceAll",
+      "FaceFour",
+      "FacesUCR"
+    ],
+    "Ford": [
+      "Ford"
+    ],
+    "Freezer": [
+      "Freezer"
+    ],
+    "GestureMidAir": [
+      "GestureMidAir"
+    ],
+    "GesturePebble": [
+      "GesturePebble"
+    ],
+    "GunPoint": [
+      "GunPoint"
+    ],
+    "InsectEPG": [
+      "InsectEPG"
+    ],
+    "HouseholdAppliances": [
+      "LargeKitchenAppliances",
+      "SmallKitchenAppliances",
+      "RefrigerationDevices",
+      "ScreenType",
+      "ElectricDevices"
+    ],
+    "Lightning": [
+      "Lightning"
+    ],
+    "MixedShapes": [
+      "MixedShapes"
+    ],
+    "FetalECG": [
+      "NonInvasiveFetalECG"
+    ],
+    "Pig": [
+      "PigAirway",
+      "PigArt",
+      "PigCVP"
+    ],
+    "Semg": [
+      "SemgHand"
+    ],
+    "RobotSurface": [
+      "SonyAIBORobotSurface"
+    ],
+    "ToeSegmentation": [
+      "ToeSegmentation"
+    ],
+    "UWave": [
+      "UWave"
+    ],
+    "WordShapes": [
+      "FiftyWords",
+      "WordSynonyms"
+    ],
+    "Worms": [
+      "Worms"
+    ]
+  },
+  "known_overlap_exclusions": [
+    "Car",
+    "Phoneme",
+    "Wine"
+  ],
+  "synthetic_exclusions": [
+    "BME",
+    "CBF",
+    "ShapeletSim",
+    "SmoothSubspace",
+    "SyntheticControl",
+    "Trace",
+    "TwoPatterns",
+    "UMD"
+  ],
+  "limits": "24-2500 official training rows, 24-6000 test rows, 8-2048 samples per series",
+  "selection": "3 grouped validation folds inside official train; ties prefer default, then lexical ID",
+  "metric": "Accuracy on the official test partition",
+  "primary": "Test accuracy loss >=1 percentage point, averaged across the three fits, conditional on strictly favorable test rank for at least two fits.",
+  "gate": "At least 45 known source groups, reversal rate >=15%, 95% source-group bootstrap lower bound >10%",
+  "seed": 20261121
+}

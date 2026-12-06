@@ -1,0 +1,32 @@
+TEST: T02 seam_fix_verification
+UNIVERSE: etf
+COMMAND: python -m src.audits.T02_seam_fix_verification --universe etf
+STARTED: 2026-11-04T17:57:07.539490+00:00 / FINISHED: 2026-11-04T18:00:37.912062+00:00 / RUNTIME: 210.37s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=c7e195dcab63b9a1  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify that 31-day seam window is completely excluded and feature rolling history is reset.
+-----------------------------------------------------------------------
+Seam Fix Verification Report:
+Universe: etf
+Corrected Features: data\etf\processed\features.parquet (3,126,918 total rows)
+
+(a) Seam Exclusion Window Rows: 0 (Pre-declared criterion: 0)
+(d) Boundary Dates Around Seam:
+    Last Retained Pre-Seam Date: 2017-11-09
+    First Retained Post-Seam Date: 2017-12-27
+    Seam Dates Excluded: 0 trading dates
+
+(b) Random Row Recomputation (200 Pre-Seam + 200 Post-Seam across 338 tickers):
+    Rows Successfully Verified: 400
+    Maximum Absolute Discrepancy (ret_fwd): 2.81e-09 (Criterion: <= 1e-5)
+
+(c) No-Lookahead Cross-Sectional Integrity Check (10 truncated dates):
+    Maximum Absolute Discrepancy (Z-Scores & Ranks): 0.00e+00 (Criterion: <= 1e-5)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+seam_window_rows = 0
+max_recompute_diff = 0.000000
+max_lookahead_diff = 0.000000
+PRE-DECLARED CRITERION: Zero rows in seam exclusion window AND max_abs_diff <= 1e-5
+STATUS: PASS

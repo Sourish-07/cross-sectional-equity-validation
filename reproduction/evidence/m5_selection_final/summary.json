@@ -1,0 +1,75 @@
+{
+  "thresholds": {
+    "pooled_rank": {
+      "direction": -1,
+      "cutoff": 0.425,
+      "tie_probability": 0.4459016393442623
+    },
+    "within_family_rank": {
+      "direction": -1,
+      "cutoff": 0.5,
+      "tie_probability": 0.1642685851318945
+    },
+    "paired_diagnostic_gain": {
+      "direction": 1,
+      "cutoff": 0.0,
+      "tie_probability": 0.5738045738045738
+    }
+  },
+  "products": 240,
+  "series": 2360,
+  "decisions": 14160,
+  "changed_decisions": 11668,
+  "mean_rmsse": {
+    "rolling_validation": 0.7279258715698391,
+    "always_keep": 0.7308847061335587,
+    "always_default": 0.7304667721977948,
+    "pooled_rank": 0.7295514499992286,
+    "within_family_rank": 0.7278991426916658,
+    "paired_diagnostic_gain": 0.7290353036668463
+  },
+  "retention_on_changed_decisions": {
+    "pooled_rank": 0.49577856207534127,
+    "within_family_rank": 0.4974026606620087,
+    "paired_diagnostic_gain": 0.5081153778445515
+  },
+  "primary": {
+    "baseline": "rolling_validation",
+    "candidate": "paired_diagnostic_gain",
+    "mean_rmsse_reduction": -0.0011094320970072014,
+    "relative_reduction": -0.001524100379362268,
+    "product_bootstrap_95": [
+      -0.0027311358457817697,
+      0.00039760972595552594
+    ],
+    "mean_reduction_by_origin": {
+      "1773": -0.0037475362969705927,
+      "1801": -0.0018453711773425145,
+      "1829": 0.0006052578700335659,
+      "1857": -0.0017251969260923337,
+      "1885": 0.0012171782008741413,
+      "1913": -0.0011609242525452291
+    },
+    "passes_threshold": false
+  },
+  "exploratory_same_block": {
+    "changed_decisions": 11668,
+    "favorable_pooled": 6373,
+    "favorable_pooled_and_negative_gain": 2059,
+    "auroc_without_default": {
+      "pooled": 0.7224165904722022,
+      "within_family": 0.8557825555402984
+    }
+  },
+  "input_sha256": "4b4a47c44c38380d2a9168216fea8c9ff2f31b1ddb772f8a0995952a038b8aa0",
+  "source_tree_sha256": "ecdeb7cff9851919829a7f3ad6c627cb934970aa6996237a337736948311bef3",
+  "protocol_sha256": "4c2c4c5f61b5699e753604ebedeeb67ae3225f47c86577fddc7423617cb21b0c",
+  "packages": {
+    "numpy": "2.4.0",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "22.0.0"
+  },
+  "wall_seconds": 25.17
+}

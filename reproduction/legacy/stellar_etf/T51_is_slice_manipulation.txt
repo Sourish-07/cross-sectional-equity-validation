@@ -1,0 +1,41 @@
+TEST: T51 is_slice_manipulation
+UNIVERSE: etf
+COMMAND: python -m src.robustness.T51_is_slice_manipulation --universe etf
+STARTED: 2026-11-04T19:35:38.272688+00:00 / FINISHED: 2026-11-04T19:35:39.102170+00:00 / RUNTIME: 0.83s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=0c5728300ee4e319  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Examine the sensitivity of rank correlation and PBO to the chronological length of the IS holdout.
+-----------------------------------------------------------------------
+In-Sample Holdout Slice Manipulation Analysis (N=7 Grid):
+Universe: etf
+
+Varying IS Holdout Fraction:
+ holdout_frac  n_splits  observed_pbo  mean_pearson_r  median_pearson_r  mean_spearman_rho  frac_neg_r
+          0.1        45        0.4889          0.1992            0.4742             0.1694      0.4000
+          0.2        45        0.1333          0.5753            0.8775             0.4857      0.1333
+          0.4        45        0.1778          0.5589            0.7283             0.4762      0.1556
+
+Methodological Takeaway:
+Varying the length of the chronological in-sample holdout slice modulates the signal-to-noise ratio
+of in-sample configuration selection. Shorter slices (10%) carry higher estimation noise, reducing
+rank correlation with OOS performance; longer slices (40%) reduce training data available for fitting.
+-----------------------------------------------------------------------
+KEY NUMBERS:
+pbo_is_10 = 0.488889
+mean_r_is_10 = 0.199188
+median_r_is_10 = 0.474230
+mean_rho_is_10 = 0.169394
+frac_neg_r_is_10 = 0.400000
+pbo_is_20 = 0.133333
+mean_r_is_20 = 0.575316
+median_r_is_20 = 0.877487
+mean_rho_is_20 = 0.485700
+frac_neg_r_is_20 = 0.133333
+pbo_is_40 = 0.177778
+mean_r_is_40 = 0.558882
+median_r_is_40 = 0.728328
+mean_rho_is_40 = 0.476190
+frac_neg_r_is_40 = 0.155556
+PRE-DECLARED CRITERION: Document PBO, Pearson r (mean/median), Spearman rho, and neg-r share across {0.10, 0.20, 0.40} (INFO)
+STATUS: INFO

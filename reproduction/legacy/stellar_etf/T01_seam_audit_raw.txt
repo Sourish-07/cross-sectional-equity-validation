@@ -1,0 +1,34 @@
+TEST: T01 seam_audit_raw
+UNIVERSE: etf
+COMMAND: python -m src.audits.T01_seam_audit_raw --universe etf
+STARTED: 2026-11-01T21:59:07.839203+00:00 / FINISHED: 2026-11-01T21:59:14.791005+00:00 / RUNTIME: 6.95s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=f015495f1674c995  features=f54aada9a03690fa  code=b85b7dd6a5fcffd5  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Quantify anomalous return distributions and price splits at the 2017-11-10 raw seam.
+-----------------------------------------------------------------------
+Raw Snapshot Seam Discontinuity Audit:
+Seam Pair: 2017-11-10 -> 2017-11-13 (1228 common tickers)
+Control Pair: 2018-01-10 -> 2018-01-11 (1225 common tickers)
+
+Return Quantiles:
+Seam:    p01=-0.8791, p05=-0.7497, p50=-0.1529, p95=5.8456, p99=171.6935
+Control: p01=-0.0363, p05=-0.0108, p50=0.0056, p95=0.0218, p99=0.0428
+
+Share of Extreme Returns (|ret| > X):
+|ret| > 10%: Seam = 71.42%, Control = 0.16%
+|ret| > 30%: Seam = 29.72%, Control = 0.00%
+|ret| > 50%: Seam = 21.74%, Control = 0.00%
+|ret| > 75%: Seam = 13.11%, Control = 0.00%
+
+Volume Ratios (v1 / v0):
+Seam Median: 1.00, IQR: [0.49, 1.95]
+Control Median: 0.96, IQR: [0.60, 1.63]
+-----------------------------------------------------------------------
+KEY NUMBERS:
+seam_share_gt_30pct = 0.297231
+control_share_gt_30pct = 0.000000
+seam_common_tickers = 1228
+control_common_tickers = 1225
+PRE-DECLARED CRITERION: Document return quantiles, extreme return shares, and volume dispersion (INFO)
+STATUS: INFO

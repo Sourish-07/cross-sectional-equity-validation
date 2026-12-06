@@ -1,0 +1,95 @@
+{
+  "calibration_target_coverage": 0.5,
+  "calibration_series": 490,
+  "evaluation_series": 245,
+  "evaluation_series_by_frequency": {
+    "Daily": 37,
+    "Hourly": 44,
+    "Monthly": 43,
+    "Quarterly": 43,
+    "Weekly": 41,
+    "Yearly": 37
+  },
+  "thresholds": {
+    "pooled_rank": {
+      "diagnostic_column": "pooled_loss_rank",
+      "cutoff": 0.2708333333333333,
+      "direction": "lower",
+      "tune_probability_on_tie": 0.8333333333333334
+    },
+    "within_family_rank": {
+      "diagnostic_column": "matched_loss_rank",
+      "cutoff": 0.4166666666666667,
+      "direction": "lower",
+      "tune_probability_on_tie": 0.012987012987012988
+    },
+    "paired_diagnostic_gain": {
+      "diagnostic_column": "diagnostic_tuning_gain",
+      "cutoff": 0.04339534395382294,
+      "direction": "higher",
+      "tune_probability_on_tie": 1.0
+    }
+  },
+  "policies": {
+    "always_default": {
+      "tuning_rate": 0.0,
+      "mean_mase_reduction_vs_default": 0.0,
+      "share_tuned_and_harmed": 0.0
+    },
+    "always_tune": {
+      "tuning_rate": 1.0,
+      "mean_mase_reduction_vs_default": -0.07307486304497693,
+      "share_tuned_and_harmed": 0.5142857142857142
+    },
+    "random_half": {
+      "tuning_rate": 0.5,
+      "mean_mase_reduction_vs_default": -0.036537431522488464,
+      "share_tuned_and_harmed": 0.2571428571428571
+    },
+    "pooled_rank": {
+      "tuning_rate": 0.5170068027210885,
+      "mean_mase_reduction_vs_default": 0.212297350113497,
+      "share_tuned_and_harmed": 0.22585034013605443
+    },
+    "within_family_rank": {
+      "tuning_rate": 0.4470182878346144,
+      "mean_mase_reduction_vs_default": 0.20767057371948,
+      "share_tuned_and_harmed": 0.2011661807580175
+    },
+    "paired_diagnostic_gain": {
+      "tuning_rate": 0.49387755102040815,
+      "mean_mase_reduction_vs_default": 0.1739070172716283,
+      "share_tuned_and_harmed": 0.24081632653061225
+    }
+  },
+  "paired_comparisons": {
+    "within_family_rank_minus_pooled_rank": {
+      "mean_mase_reduction": -0.004626776394017014,
+      "series_bootstrap_95": [
+        -0.11640626021763482,
+        0.11472116473956852
+      ]
+    },
+    "paired_diagnostic_gain_minus_within_family_rank": {
+      "mean_mase_reduction": -0.03376355644785176,
+      "series_bootstrap_95": [
+        -0.18193728019890762,
+        0.09223756671076198
+      ]
+    },
+    "within_family_rank_minus_random_half": {
+      "mean_mase_reduction": 0.2442080052419685,
+      "series_bootstrap_95": [
+        0.06544218544005431,
+        0.42313644515795107
+      ]
+    },
+    "paired_diagnostic_gain_minus_always_tune": {
+      "mean_mase_reduction": 0.24698188031660523,
+      "series_bootstrap_95": [
+        0.052704098508382265,
+        0.4661834301920754
+      ]
+    }
+  }
+}

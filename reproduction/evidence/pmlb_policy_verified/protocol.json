@@ -1,0 +1,86 @@
+{
+  "pmlb_commit": "7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68",
+  "datasets": [
+    "analcatdata_germangss",
+    "analcatdata_lawsuit",
+    "auto_insurance_symboling",
+    "biomed",
+    "breast_cancer_wisconsin_diagnostic",
+    "bupa",
+    "clean2",
+    "coil2000",
+    "congressional_voting_records",
+    "dermatology",
+    "ecoli",
+    "haberman",
+    "heart_disease_cleveland",
+    "horse_colic_outcome",
+    "ionosphere",
+    "irish",
+    "movement_libras",
+    "penguins",
+    "prnn_crabs",
+    "profb",
+    "saheart",
+    "sonar",
+    "spectf",
+    "vowel"
+  ],
+  "seed": 20261121,
+  "grids_default_first": {
+    "logistic": [
+      "C",
+      [
+        1.0,
+        0.01,
+        0.1,
+        10.0,
+        100.0
+      ]
+    ],
+    "random_forest": [
+      "min_samples_leaf",
+      [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    ],
+    "extra_trees": [
+      "min_samples_leaf",
+      [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    ],
+    "hist_gradient_boosting": [
+      "max_leaf_nodes",
+      [
+        31,
+        3,
+        7,
+        15,
+        63
+      ]
+    ]
+  },
+  "tree_ensemble_size": 64,
+  "provenance_exclusions": {
+    "biomed": "Observation and hospital identifiers with uncertain grouping",
+    "horse_colic_outcome": "Post-treatment attributes in the released feature table",
+    "movement_libras": "Repeated subjects without a subject identifier",
+    "profb": "Final game scores are inputs"
+  },
+  "known_groups": "Molecules and speakers are split as units, and their IDs are removed from predictors.",
+  "other_identifiers": "Crab specimen index removed.",
+  "metric": "log loss",
+  "fit": "three grouped partitions using 3/1/1 of five folds, with distinct test folds",
+  "selection": "minimize validation log loss, prefer defaults, then lexical ID",
+  "primary": "4 nondefault settings per family, among strict above-median test winners",
+  "pass": "at least 18 datasets, strict-above-median loss rate >=15%, lower dataset-bootstrap bound >10%"
+}

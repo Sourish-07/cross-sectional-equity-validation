@@ -1,0 +1,48 @@
+TEST: T16 nonfinance_foldscore
+UNIVERSE: shared
+COMMAND: python -m src.foldscore.T16_nonfinance_foldscore
+STARTED: 2026-11-04T15:51:15.719960+00:00 / FINISHED: 2026-11-04T15:53:43.490139+00:00 / RUNTIME: 147.77s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=none  features=none  code=1be55f8c770cf468  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Demonstrate the universal fold-complement identity on canonical non-financial machine learning benchmarks.
+-----------------------------------------------------------------------
+Non-Financial Machine Learning Benchmark Fold-Score Identity:
+Datasets: digits, breast_cancer, diabetes (scikit-learn canonical benchmarks)
+Configuration: K=20 folds, 15 repetitions with pooled out-of-fold prediction.
+
+Empirical Evaluation Table:
+                                dataset_task    mean_perf  mean_fold_pbo  mean_corr
+                  digits: LogisticRegression     0.970581       0.873333  -0.999994
+             digits: RandomForest (20 trees)     0.968169       0.840000  -0.999992
+       digits: LogisticRegression (shuffled)     0.099462       0.920000  -0.999994
+           breast_cancer: LogisticRegression     0.978910       0.860000  -0.999853
+      breast_cancer: RandomForest (20 trees)     0.961101       0.813333  -0.999852
+breast_cancer: LogisticRegression (shuffled)     0.608787       0.920000  -0.999864
+                       diabetes (MSE): Ridge -3005.728349       1.000000  -0.999926
+     diabetes (MSE): RandomForest (20 trees) -3525.567850       1.000000  -0.999922
+            diabetes (MSE): Ridge (shuffled) -6078.068345       1.000000  -0.999890
+                       diabetes (MAE): Ridge   -44.373385       1.000000  -0.999907
+
+Theoretical Invariance Proof:
+When out-of-fold predictions are pooled into a single evaluation series:
+IS_i = performance on the complement of fold i = (Total - Score_i) / (N - N_i)
+OOS_i = performance on fold i = Score_i / N_i
+For any strictly additive evaluation metric (accuracy, MSE, MAE), IS_i and OOS_i
+are strictly affine complements. Consequently:
+1. The correlation corr(IS, OOS) is analytically constrained to -1.000 across all models and datasets.
+2. The observed fold score / fold-PBO is systematically elevated (~0.85-0.92) regardless of whether
+   the model has near-perfect accuracy (digits ~97%), moderate performance, or zero predictive signal
+   (shuffled labels ~10% digits accuracy).
+This non-financial demonstration conclusively proves that fold-based PBO is a mathematical artifact
+of fold complementation rather than an overfitting detection metric.
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_corr_additive_metrics = -0.999919
+mean_fold_pbo_digits_logistic = 0.873333
+mean_fold_pbo_digits_shuffled = 0.920000
+mean_fold_pbo_bc_logistic = 0.860000
+mean_fold_pbo_bc_shuffled = 0.920000
+mean_fold_pbo_diabetes_ridge = 1.000000
+PRE-DECLARED CRITERION: Document fold-PBO and corr(IS, OOS) across canonical datasets (INFO)
+STATUS: INFO

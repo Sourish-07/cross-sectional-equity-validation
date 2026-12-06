@@ -18,6 +18,7 @@ import sklearn
 import pyarrow
 
 from src.config import MASTER_SEED, get_universe_config, REPO_ROOT
+from src.source_hash import sha256_src_tree
 
 MAX_REPORT_BYTES = 300 * 1024  # 300 KB limit before truncation
 
@@ -58,21 +59,6 @@ def sha256_file(path: Path) -> str:
     except Exception:
         pass
     return h
-
-def sha256_src_tree() -> str:
-    """Computes deterministic composite SHA-256 digest across all .py files in src/."""
-    src_dir = REPO_ROOT / "src"
-    if not src_dir.exists():
-        return "none"
-    hasher = hashlib.sha256()
-    for py_file in sorted(src_dir.rglob("*.py")):
-        rel = py_file.relative_to(REPO_ROOT).as_posix()
-        hasher.update(rel.encode("utf-8"))
-        try:
-            hasher.update(py_file.read_bytes())
-        except Exception:
-            pass
-    return hasher.hexdigest()
 
 def get_git_commit() -> str:
     """Returns the current short or full git commit hash."""

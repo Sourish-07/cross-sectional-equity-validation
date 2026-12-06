@@ -1,5 +1,6 @@
-"""Orchestrates generation of all G01-G08 publication figures and their source text files.
-Enforces the strict rule: Zero mentions of 'Paper 1', 'Paper 2', 'single-model', or author names.
+"""Recreate legacy G01–G08 plots, including their illustrative data paths.
+
+For report-backed historical figures, use reproduction.build_market_figures.
 """
 import sys
 import argparse
@@ -16,6 +17,7 @@ from src.figures.G08_common_factor import generate_g08
 
 
 def generate_all_figures(universe: str) -> None:
+    print("Legacy figures include illustrative values. Use reproduction.build_market_figures for report-backed results.")
     universes = ["stellar", "etf"] if universe == "both" else [universe]
     generators = [
         ("G01", generate_g01),

@@ -1,3 +1,11 @@
 {
-  "evidence_values_tex_sha256_lf": "2e5b07d0ce3a1a3cde6526ff9cb078c3f91746cedc2a4c9dc696965d4051b0f1"
+  "evidence_values_tex_sha256_lf": "2e5b07d0ce3a1a3cde6526ff9cb078c3f91746cedc2a4c9dc696965d4051b0f1",
+  "submission_files_sha256": {
+    "main.pdf": "ae933fc9a93788f18fdec047c2142a2bdd0c73a6806145614c46656499e1548a",
+    "main.tex": "801bb459ce7545217ec111a925cebf49068376ec4dc9863328ad1dc171bacec4",
+    "policy_disagreement.pdf": "c74511d158378f6995d014f65cc3374bd84c7933742a4246749124bc8e6570c4",
+    "references.bib": "f3ee9b3a1685b125f6baee4c68e8ac18c2e1a6cbf1627449511d4bac92cff655",
+    "selection_revision_results.tex": "5ce19f1eb67c8a42e6fa0e0044eae144bc7c07de74b2d6350263e98d274c5b46",
+    "ucr_policy_gains.pdf": "5f22a54e9f8d63abf2a66580476916307441c3cbcc49cf17e1cd14cb40cf9201"
+  }
 }

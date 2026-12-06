@@ -26,7 +26,8 @@ The [paper directory](paper/submission-3/) includes the bibliography, figure PDF
 | Path | Contents |
 | --- | --- |
 | [`paper/submission-3/`](paper/submission-3/) | Current PDF, LaTeX, bibliography, figures, and template |
-| [`reproduction/README.md`](reproduction/README.md) | Claim-to-file map, dataset provenance, checkpoint contents, and rerun commands |
+| [Paper evidence by PDF page](reproduction/paper-lineage.md) | Every table and figure linked to its records, generator, and interpretation |
+| [`reproduction/README.md`](reproduction/README.md) | Dataset provenance, checkpoint contents, and rerun commands |
 | [`reproduction/evidence/`](reproduction/evidence/) | Protocols, trial ledgers, rank records, score tables, and summary files |
 | [`reproduction/legacy/`](reproduction/legacy/) | Earlier backtest diagnostics and figures that provide context for the extension |
 | [Full-stock and ETF results](data/README.md) | Saved Parquet checkpoints, prediction downloads, reports, figures, and their source files |

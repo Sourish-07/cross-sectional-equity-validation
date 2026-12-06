@@ -2,6 +2,8 @@
 
 ## Trace the paper to the records
 
+Use the [PDF page-by-page evidence map](paper-lineage.md) when reading the manuscript, including its appendix tables and figures.
+
 | Result in the manuscript | Evidence | Implementation |
 | --- | --- | --- |
 | Exact and rounded ranks on overlapping panels | [TabArena draws and UCR comparisons](evidence/panel_rank_final/) | [Rank certificate](../src/multitrial/rank_panel_certificate.py), [panel replay](../src/multitrial/panel_rank_audit.py), [independent solver](verify_panel_integer.py) |
@@ -12,7 +14,7 @@
 | Forecasting and validation-only checks | [M4](evidence/selection_study_final/m4/), [M4 replication](evidence/selection_study_final/m4_holdout/), [M5](evidence/m5_selection_final/), [rank warning](evidence/rank_warning/) | [M4 runner](../src/multitrial/run_m4_replication.py), [M5 runner](../src/multitrial/run_m5_selection.py), [warning audit](../src/multitrial/rank_warning.py) |
 | Portfolio scope check | [Regional walk-forward scores](evidence/reference_audit_public/) | [Public regional metrics](../src/multitrial/rank_replay_metrics.py) |
 
-The [manifest](evidence_manifest.json) ties input hashes to the LaTeX values. The verification command writes `evidence_values.tex`, `policy_disagreement.pdf`, `ucr_policy_gains.pdf`, and the rebuilt manifest. The [paper directory](../paper/submission-3/) contains the versions used in `main.pdf`.
+The [manifest](evidence_manifest.json) ties input hashes to the LaTeX values. The verification command writes `evidence_values.tex`, `policy_disagreement.pdf`, `ucr_policy_gains.pdf`, and the rebuilt manifest. Pass `--check-figures` to compare the rebuilt figures to the [versions used in the PDF](../paper/submission-3/) after normalizing creation timestamps.
 
 ## Public datasets and exact snapshots
 
@@ -36,6 +38,7 @@ python -m src.multitrial.budget_rank_audit --tabrepo Output/tabrepo_configs.csv 
 ```
 
 For the raw UCR refit, extract the anonymous supplement and use its `REPRODUCE.txt`. Its refit command checks every raw input hash and compares the resulting validation/test ledger to the package.
+An independent run from the published ZIP checked 94 raw input hashes and matched all 8,928 trial rows, 372 decision rows, and the equal-budget comparison. The [refit record](ucr-refit-verification.json) gives the exact release hash, command, and measured runtime.
 
 ## Historical computational checkpoints
 

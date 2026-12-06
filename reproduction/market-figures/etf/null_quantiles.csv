@@ -1,0 +1,4 @@
+method,p05,p50,p95,observed_fold_score
+Date permutation,0.7,0.8,1.0,0.9
+Circular shift,0.8,0.9,1.0,0.9
+Stationary bootstrap,0.7,0.8,1.0,0.9

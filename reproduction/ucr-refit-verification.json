@@ -1,0 +1,16 @@
+{
+  "source_release": "submission-3-reproduction-v1",
+  "command": "python reproduce.py --output verified_with_refit --ucr-inputs path/to/ucr_inputs",
+  "supplement_sha256": "93e7ae7ed54cc34d34aeba98d043a23b25cda9a157a45cd0bb82f63a01e09a81",
+  "checked_input_hashes": 94,
+  "retained_datasets": 62,
+  "trial_ledger_rows": 8928,
+  "decision_rows": 372,
+  "matched_tables": [
+    "ledger.parquet",
+    "decisions.parquet"
+  ],
+  "matched_equal_budget_comparison": true,
+  "wall_seconds": 396.13,
+  "cpu_seconds": 580.2
+}

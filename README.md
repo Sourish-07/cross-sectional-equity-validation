@@ -29,6 +29,7 @@ The [paper directory](paper/submission-3/) includes the bibliography, figure PDF
 | [`reproduction/README.md`](reproduction/README.md) | Claim-to-file map, dataset provenance, checkpoint contents, and rerun commands |
 | [`reproduction/evidence/`](reproduction/evidence/) | Protocols, trial ledgers, rank records, score tables, and summary files |
 | [`reproduction/legacy/`](reproduction/legacy/) | Earlier backtest diagnostics and figures that provide context for the extension |
+| [Historical research archive](reproduction/stellar-archive.md) | Full local-tree inventory, additional run outputs, older code, and upstream input locations |
 | [`src/multitrial/`](src/multitrial/) | Rank certificate, split-level audit, and experiment runners |
 | [`tests/`](tests/) | Logic checks, empirical replay checks, and historical pipeline tests |
 

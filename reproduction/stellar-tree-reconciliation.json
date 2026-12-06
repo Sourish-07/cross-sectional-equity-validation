@@ -1,0 +1,225 @@
+{
+  "assets": {
+    "stellar-experiments.zip": {
+      "bytes": 1638508,
+      "mapped_paths": 214,
+      "payload_files": 41,
+      "sha256": "06ac1cb25070d02acd72305c068c4fdf0c9f1c427de62091821743739851e716"
+    },
+    "stellar-historical-code.zip": {
+      "bytes": 85569,
+      "mapped_paths": 142,
+      "payload_files": 54,
+      "sha256": "5853bbeed44ccfd4adef22c6d5817dc763c2a330fdd261b722e83d3333381c98"
+    },
+    "stellar-market.zip": {
+      "bytes": 296948340,
+      "mapped_paths": 1282,
+      "payload_files": 532,
+      "sha256": "9b17154cba7a88a683f472641f3196ea30c15a8ca56de012b0bbe4dd2e735f99"
+    }
+  },
+  "directories": {
+    ".git": {
+      "git-metadata": {
+        "bytes": 808612480,
+        "files": 9240
+      }
+    },
+    ".gitattributes": {
+      "tracked": {
+        "bytes": 177,
+        "files": 1
+      }
+    },
+    ".gitignore": {
+      "tracked": {
+        "bytes": 338,
+        "files": 1
+      }
+    },
+    ".pytest_cache": {
+      "generated-cache": {
+        "bytes": 9193150,
+        "files": 5
+      }
+    },
+    "Lib": {
+      "local-python-environment": {
+        "bytes": 2407219266,
+        "files": 78584
+      }
+    },
+    "Output": {
+      "already-available": {
+        "bytes": 45327211,
+        "files": 414
+      },
+      "generated-cache": {
+        "bytes": 2923137,
+        "files": 280
+      },
+      "git-metadata": {
+        "bytes": 20259656,
+        "files": 26
+      },
+      "local-build-or-staging-copy": {
+        "bytes": 4696302061,
+        "files": 3028
+      },
+      "local-working-notes-or-logs": {
+        "bytes": 1421118,
+        "files": 76
+      },
+      "new-release-asset": {
+        "bytes": 2758566,
+        "files": 93
+      },
+      "upstream-or-pinned-input": {
+        "bytes": 1473467082,
+        "files": 173
+      }
+    },
+    "README.md": {
+      "tracked": {
+        "bytes": 3412,
+        "files": 1
+      }
+    },
+    "Scripts": {
+      "local-python-environment": {
+        "bytes": 4235958,
+        "files": 44
+      }
+    },
+    "TempChunks": {
+      "local-market-input": {
+        "bytes": 2094159889,
+        "files": 322
+      }
+    },
+    "__pycache__": {
+      "generated-cache": {
+        "bytes": 4703,
+        "files": 3
+      }
+    },
+    "_archive": {
+      "already-available": {
+        "bytes": 119250040,
+        "files": 146
+      },
+      "generated-cache": {
+        "bytes": 248584,
+        "files": 44
+      },
+      "local-market-input": {
+        "bytes": 10496626741,
+        "files": 12030
+      },
+      "local-source-material": {
+        "bytes": 22729915,
+        "files": 13
+      },
+      "local-working-notes-or-drafts": {
+        "bytes": 475078,
+        "files": 13
+      },
+      "new-release-asset": {
+        "bytes": 335621013,
+        "files": 534
+      }
+    },
+    "data": {
+      "already-available": {
+        "bytes": 135630230,
+        "files": 457
+      },
+      "generated-cache": {
+        "bytes": 89453,
+        "files": 1
+      },
+      "local-market-input": {
+        "bytes": 4131611918,
+        "files": 9
+      }
+    },
+    "etc": {
+      "local-python-environment": {
+        "bytes": 73,
+        "files": 1
+      }
+    },
+    "paper": {
+      "tracked": {
+        "bytes": 601168,
+        "files": 11
+      }
+    },
+    "pyvenv.cfg": {
+      "local-python-environment": {
+        "bytes": 325,
+        "files": 1
+      }
+    },
+    "reproduction": {
+      "generated-cache": {
+        "bytes": 9328,
+        "files": 2
+      },
+      "local-working-notes-or-drafts": {
+        "bytes": 129672,
+        "files": 93
+      },
+      "tracked": {
+        "bytes": 6426366,
+        "files": 185
+      }
+    },
+    "requirements-paper.txt": {
+      "tracked": {
+        "bytes": 117,
+        "files": 1
+      }
+    },
+    "requirements.txt": {
+      "tracked": {
+        "bytes": 2070,
+        "files": 1
+      }
+    },
+    "share": {
+      "local-python-environment": {
+        "bytes": 19058147,
+        "files": 10
+      }
+    },
+    "src": {
+      "generated-cache": {
+        "bytes": 790660,
+        "files": 101
+      },
+      "tracked": {
+        "bytes": 538980,
+        "files": 101
+      }
+    },
+    "stellar": {
+      "local-python-environment": {
+        "bytes": 2178459119,
+        "files": 73980
+      }
+    },
+    "tests": {
+      "generated-cache": {
+        "bytes": 151323,
+        "files": 13
+      },
+      "tracked": {
+        "bytes": 30605,
+        "files": 12
+      }
+    }
+  },
+  "tag": "stellar-research-archive-v1"
+}

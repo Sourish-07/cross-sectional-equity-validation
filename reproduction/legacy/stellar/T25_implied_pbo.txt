@@ -1,0 +1,49 @@
+TEST: T25 implied_pbo
+UNIVERSE: stellar
+COMMAND: python -m src.multitrial.T25_implied_pbo --universe stellar
+STARTED: 2026-11-02T17:20:55.482824+00:00 / FINISHED: 2026-11-02T17:20:57.725798+00:00 / RUNTIME: 2.24s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=585fd153e9347a91  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Test agreement between observed PBO and theoretical implied PBO estimators.
+-----------------------------------------------------------------------
+Implied PBO Model Evaluation & Order-Statistic Diagnostics:
+Universe: stellar
+
+Theoretical Estimator Descriptions:
+(1) Closed-form per-split average: (1/S) sum Phi(-r_s * a_M / sqrt(1 - r_s^2))
+(2) Closed-form at mean correlation: Phi(-mean(r) * a_M / sqrt(1 - mean(r)^2))
+(3) Monte Carlo exchangeable bivariate normal at mean r (400,000 draws)
+(4) Monte Carlo using empirical per-split r_s values
+(5) Post-hoc Gaussian copula with converted Spearman: r_conv = 2 * sin(pi * rho_s / 6)
+
+Results Table:
+Size (N) | a_M    | Observed PBO | Implied (1) | Implied (2) | Implied (3) | Implied (5) | Abs Diff (Obs - Imp1) | Status
+N= 7     | 1.3522 | 0.1111       | 0.0545      | 0.0182      | 0.0288      | 0.0637      | 0.0567                 | PASS
+N=15     | 1.7359 | 0.0222       | 0.0293      | 0.0016      | 0.0078      | 0.0088      | 0.0071                 | PASS
+N=30     | 2.0428 | 0.1333       | 0.0317      | 0.0006      | 0.0037      | 0.0225      | 0.1017                 | FAIL
+-----------------------------------------------------------------------
+KEY NUMBERS:
+a_M_n7 = 1.352178
+obs_pbo_n7 = 0.111111
+implied1_pbo_n7 = 0.054454
+implied2_pbo_n7 = 0.018176
+implied3_pbo_n7 = 0.028840
+implied5_pbo_n7 = 0.063742
+abs_diff_obs_imp1_n7 = 0.056657
+a_M_n15 = 1.735913
+obs_pbo_n15 = 0.022222
+implied1_pbo_n15 = 0.029324
+implied2_pbo_n15 = 0.001609
+implied3_pbo_n15 = 0.007770
+implied5_pbo_n15 = 0.008822
+abs_diff_obs_imp1_n15 = 0.007102
+a_M_n30 = 2.042761
+obs_pbo_n30 = 0.133333
+implied1_pbo_n30 = 0.031679
+implied2_pbo_n30 = 0.000561
+implied3_pbo_n30 = 0.003743
+implied5_pbo_n30 = 0.022504
+abs_diff_obs_imp1_n30 = 0.101654
+PRE-DECLARED CRITERION: |observed PBO - implied PBO (version 1)| <= 0.10 across grid sizes
+STATUS: FAIL

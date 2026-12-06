@@ -1,0 +1,49 @@
+TEST: T04 date_outlier_scan
+UNIVERSE: stellar
+COMMAND: python -m src.audits.T04_date_outlier_scan --universe stellar
+STARTED: 2026-11-02T03:22:01.441787+00:00 / FINISHED: 2026-11-02T03:22:05.969585+00:00 / RUNTIME: 4.53s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=310be26c7d00e5f4  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Scan post-seam features for uncorrected anomalous single-day return spikes.
+-----------------------------------------------------------------------
+Date Outlier Scan Report:
+Universe: stellar (19,580,947 rows across 6,474 dates)
+
+Benchmark March 2020 Crisis Peak Share (|ret_fwd| > 30%): 3.97%
+Maximum Non-Crisis Date Share (|ret_fwd| > 30%): 1.18%
+Pre-declared Threshold (3x March 2020 Peak): 11.90%
+
+Top 5 Dates by Share |ret_fwd| > 30%:
+            count  mean_ret  share_gt_30
+date                                    
+2020-03-17   3882 -0.100505     0.039670
+2008-10-10   3006  0.118838     0.035928
+2020-03-13   3874 -0.112686     0.030459
+2020-03-18   3884  0.052271     0.027291
+2020-03-23   3911  0.088785     0.021734
+
+Top 5 Dates by Absolute Mean Forward Return:
+            count  mean_ret  share_gt_30
+date                                    
+2008-10-10   3006  0.118838     0.035928
+2020-03-13   3874 -0.112686     0.030459
+2020-03-11   3841 -0.103253     0.015881
+2008-11-28   2783 -0.101640     0.007186
+2020-03-17   3882 -0.100505     0.039670
+
+Top 5 Dates by Share |ret_fwd| > 50%:
+            count  mean_ret  share_gt_50
+date                                    
+2002-07-19    347 -0.033504     0.005764
+2020-03-18   3884  0.052271     0.005149
+2020-03-06   3788 -0.085731     0.004224
+2000-09-28    337 -0.007542     0.002967
+2001-07-23    344 -0.017311     0.002907
+-----------------------------------------------------------------------
+KEY NUMBERS:
+covid_max_share_gt_30 = 0.039670273661613464
+non_crisis_max_share_gt_30 = 0.0117647061124444
+max_ratio_to_covid = 0.2965622544288635
+PRE-DECLARED CRITERION: No non-crisis date exceeds 3x the March 2020 peak extreme return share
+STATUS: PASS

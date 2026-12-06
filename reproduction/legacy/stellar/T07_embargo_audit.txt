@@ -1,0 +1,28 @@
+TEST: T07 embargo_audit
+UNIVERSE: stellar
+COMMAND: python -m src.audits.T07_embargo_audit --universe stellar
+STARTED: 2026-11-02T03:51:47.479391+00:00 / FINISHED: 2026-11-02T03:59:07.118575+00:00 / RUNTIME: 439.64s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=44abf8b072be3348  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify zero temporal overlap and strict enforcement of the 35-day embargo.
+-----------------------------------------------------------------------
+Cross-Validation Embargo & Boundary Audit:
+Universe: stellar
+
+Checked:
+- 20 Purged K-Folds
+- 45 Combinatorial CPCV Splits (C(10,2))
+- 45 Time-Ordered In-Sample (IS) Holdout Carves
+
+Results:
+All Train / Test / IS Sets Disjoint: True (Expected: True)
+Minimum Calendar-Day Embargo Gap Observed: 36 days
+Pre-declared Criterion: Disjoint sets AND min_gap >= 35 days
+-----------------------------------------------------------------------
+KEY NUMBERS:
+all_disjoint = 1
+min_calendar_gap_days = 36
+required_embargo_days = 35
+PRE-DECLARED CRITERION: Disjoint train/test/IS sets AND min_gap >= 35 calendar days
+STATUS: PASS

@@ -1,0 +1,30 @@
+TEST: T22 multitrial_pbo
+UNIVERSE: stellar
+COMMAND: python -m src.multitrial.T22_multitrial_pbo --universe stellar
+STARTED: 2026-11-02T17:20:46.640874+00:00 / FINISHED: 2026-11-02T17:20:47.134708+00:00 / RUNTIME: 0.49s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=585fd153e9347a91  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Quantify observed PBO across N=7, 15, 30 and compare against combinatorial chance levels.
+-----------------------------------------------------------------------
+Multi-Trial PBO Analysis across Grid Sizes:
+Universe: stellar
+
+Summary Table:
+Size (N) | Splits | Observed PBO | Exact Chance Level | Winner IS Sharpe | Winner OOS Sharpe | Winner Tree Share
+N= 7     |     45 | 0.1111       | 0.4286             | 1.3438           | 1.1793            | 4.4%
+N=15     |     45 | 0.0222       | 0.4667             | 1.4139           | 1.2651            | 4.4%
+N=30     |     45 | 0.1333       | 0.5000             | 1.4139           | 1.2651            | 4.4%
+-----------------------------------------------------------------------
+KEY NUMBERS:
+pbo_n7 = 0.111111
+pbo_n15 = 0.022222
+pbo_n30 = 0.133333
+chance_n7 = 0.428571
+chance_n15 = 0.466667
+chance_n30 = 0.500000
+tree_share_n7 = 0.044444
+tree_share_n15 = 0.044444
+tree_share_n30 = 0.044444
+PRE-DECLARED CRITERION: Document multi-trial PBO and winner performance across grid sizes (INFO)
+STATUS: INFO

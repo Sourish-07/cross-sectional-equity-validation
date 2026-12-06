@@ -1,0 +1,23 @@
+TEST: B00 verify_inputs
+UNIVERSE: stellar
+COMMAND: python -m src.audits.B00_verify_inputs --universe stellar
+STARTED: 2026-11-02T00:55:31.693412+00:00 / FINISHED: 2026-11-02T00:56:09.353430+00:00 / RUNTIME: 37.66s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=none  code=87a0c528355f1c49  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify existence and structural integrity of raw equity snapshot input.
+-----------------------------------------------------------------------
+Raw Snapshot Verification Report:
+Path: data\stellar\raw\master_stock_data_paper2_snapshot.csv
+File Size: 1847.89 MB (1,937,650,795 bytes)
+SHA-256: 742c150f46ef0e094495d831bb05f4a9e93b5b67b4e47cbd049da14f93a5facd
+Total Rows: 25,878,865
+Unique Tickers: 8,020
+Date Range: 2000-01-03 to 2026-01-05
+-----------------------------------------------------------------------
+KEY NUMBERS:
+size_mb = 1847.887797
+row_count = 25878865
+unique_tickers = 8020
+PRE-DECLARED CRITERION: Raw snapshot exists, rows > 1M, tickers > 100
+STATUS: PASS

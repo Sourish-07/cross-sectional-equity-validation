@@ -1,0 +1,31 @@
+TEST: T40 turnover
+UNIVERSE: stellar
+COMMAND: python -m src.costs.T40_turnover --universe stellar
+STARTED: 2026-11-02T04:17:41.574523+00:00 / FINISHED: 2026-11-02T04:19:14.485978+00:00 / RUNTIME: 92.91s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=ca949ba530ca7613  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify turnover accounting for entry/exit boundaries and compare against naive diff.
+-----------------------------------------------------------------------
+Portfolio Turnover Implementation & Calibration Audit:
+Universe: stellar (19,580,947 positions across 6,474 dates)
+
+1. Analytical Toy Panel Verification:
+- Known True Turnover: [1.0, 0.8, 0.3]
+- Computed Turnover:   [1.0, 0.8, 0.3]
+- Toy Panel Unit Test Status: PASS
+
+2. Full-Sample Daily Turnover Comparison:
+Metric                  | Corrected (Entries/Exits/Gaps) | Legacy Naive (diff only) | Underestimation Ratio
+-------------------------------------------------------------------------------------------------
+Mean Daily Turnover     | 0.4535                         | 0.4461                  | 1.02x
+Median Daily Turnover   | 0.4456                         | 0.4407                  | 1.01x
+95th Percentile Turnover| 0.6840                         | 0.6747                  | 1.01x
+-----------------------------------------------------------------------
+KEY NUMBERS:
+toy_panel_passed = 1
+mean_turnover_corrected = 0.453472
+mean_turnover_diff_only = 0.446116
+turnover_underestimation_ratio = 1.016489
+PRE-DECLARED CRITERION: Toy panel matches [1.0, 0.8, 0.3] exactly within 1e-10
+STATUS: PASS

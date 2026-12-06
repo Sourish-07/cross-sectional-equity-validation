@@ -1,0 +1,51 @@
+TEST: U01 unit_tests
+UNIVERSE: shared
+COMMAND: python -m src.audits.U01_unit_tests
+STARTED: 2026-11-21T03:08:33.441017+00:00 / FINISHED: 2026-11-21T03:08:47.940552+00:00 / RUNTIME: 14.50s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=none  features=none  code=747e957495012b90  git_commit=27ac628d77ebb2ad
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify portfolio formulas, selection-audit semantics, and boundary cases.
+-----------------------------------------------------------------------
+Pytest Execution Output:
+-----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.13.6, pytest-9.2.0, pluggy-1.7.0 -- .\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+plugins: anyio-4.9.0
+collecting ... collected 23 items
+
+tests/test_selection_audit.py::test_family_gain_and_ranks_answer_distinct_questions PASSED [  4%]
+tests/test_selection_audit.py::test_losing_configurations_change_rank_without_changing_selection_or_gain PASSED [  8%]
+tests/test_selection_audit.py::test_tied_validation_prefers_default_independently_of_test_scores_and_row_order PASSED [ 13%]
+tests/test_selection_audit.py::test_invalid_scores_are_rejected[duplicate] PASSED [ 17%]
+tests/test_selection_audit.py::test_invalid_scores_are_rejected[no_default] PASSED [ 21%]
+tests/test_selection_audit.py::test_invalid_scores_are_rejected[infinite] PASSED [ 26%]
+tests/test_selection_audit.py::test_macro_averaging_weights_data_sets_equally PASSED [ 30%]
+tests/test_selection_audit.py::test_tabrepo_loader_keeps_default_and_matched_random_budget PASSED [ 34%]
+tests/test_selection_audit.py::test_future_m4_values_do_not_affect_selection_or_diagnostic_scores PASSED [ 39%]
+tests/test_selection_audit.py::test_auroc_for_nondefault_winners_removes_default_ties PASSED [ 43%]
+tests/test_selection_audit.py::test_m4_policy_uses_diagnostic_values_and_rejects_overlapping_series PASSED [ 47%]
+tests/test_suite.py::test_01_fold_score_hand_example PASSED              [ 52%]
+tests/test_suite.py::test_02_multitrial_pbo_ties PASSED                  [ 56%]
+tests/test_suite.py::test_03_exhaustive_permutations PASSED              [ 60%]
+tests/test_suite.py::test_04_expected_max_normal PASSED                  [ 65%]
+tests/test_suite.py::test_05_spearman_pearson_conversion PASSED          [ 69%]
+tests/test_suite.py::test_06_build_weights_and_sharpe PASSED             [ 73%]
+tests/test_suite.py::test_07_is_carve_properties PASSED                  [ 78%]
+tests/test_suite.py::test_08_cpcv_properties PASSED                      [ 82%]
+tests/test_suite.py::test_09_features_bounded_vs_in_memory PASSED        [ 86%]
+tests/test_suite.py::test_10_turnover_with_gaps PASSED                   [ 91%]
+tests/test_suite.py::test_11_seam_exclusion_and_history_reset PASSED     [ 95%]
+tests/test_suite.py::test_12_reporting_formatting_and_hashes PASSED      [100%]
+
+============================= 23 passed in 11.54s =============================
+-----------------------------------------------------------------------
+KEY NUMBERS:
+tests_passed = 23
+tests_failed = 0
+tests_error = 0
+return_code = 0
+PRE-DECLARED CRITERION: Pytest completes successfully
+STATUS: PASS

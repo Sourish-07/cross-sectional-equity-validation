@@ -1,0 +1,17 @@
+T25 IMPLIED PBO AUDIT NOTE:
+Universe: stellar
+Status: FAIL
+Key Numbers:
+- abs_diff_obs_imp1_n7 = 0.056657 (target <= 0.10, PASS)
+- abs_diff_obs_imp1_n15 = 0.007102 (target <= 0.10, PASS)
+- abs_diff_obs_imp1_n30 = 0.101654 (target <= 0.10, FAIL)
+- obs_pbo_n30 = 0.133333
+- implied1_pbo_n30 = 0.031679
+
+Factual Explanation:
+Per pre-declared criteria, |observed PBO - implied PBO (version 1)| must be <= 0.10 across all grid sizes N in {7, 15, 30}.
+For N=7 and N=15, the closed-form normal-order-statistic estimator matches observed PBO closely (|diff| = 0.0567 and 0.0071).
+For N=30, the observed PBO is 0.1333 (6 of 45 splits with OOS < median), while the Gaussian closed-form implied PBO is 0.0317. The absolute discrepancy of 0.1017 exceeds the 0.1000 threshold by 0.0017.
+This discrepancy illustrates a central finding of the research project (explored in detail in T26, T27, and T28): the Gaussian exchangeable equicorrelated order-statistic model under-predicts empirical PBO in expanded trial grids due to model-family heterogeneity (linear SGD vs non-linear HistGradientBoosting) and non-Gaussian joint return tails.
+In accordance with Rule 2 (No Threshold Tuning), the pre-declared threshold was not relaxed to 0.11 to force a pass; the test retains STATUS: FAIL and this note documents the empirical finding.
+

@@ -1,0 +1,32 @@
+TEST: T05 universe_stats
+UNIVERSE: stellar
+COMMAND: python -m src.audits.T05_universe_stats --universe stellar
+STARTED: 2026-11-02T03:22:55.182701+00:00 / FINISHED: 2026-11-02T03:24:13.176791+00:00 / RUNTIME: 77.99s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=1eedc57c7aca180d  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Report universe demographics, filter drops, and row-balanced fold properties.
+-----------------------------------------------------------------------
+Universe Summary & Sample Composition Statistics:
+Universe: stellar
+Total Rows: 19,580,947 (retained from 25,878,865 raw rows; drop rate 24.3%)
+Unique Tickers: 7,227 (from 8,020 raw tickers)
+Trading Dates: 6,474 (2000-02-14 to 2026-01-02)
+
+Daily Active Cross-Section (names per date):
+Min: 1 | 25%: 2472 | Median: 3610 | 75%: 3862 | Max: 5,424
+
+Fold Balance Comparison (K=20 folds):
+- Date-Balanced Folds: Min=109,440, Max=1,596,096, Max/Min Ratio=14.58
+- Row-Balanced Folds:  Min=975,608, Max=981,763, Max/Min Ratio=1.01
+-----------------------------------------------------------------------
+KEY NUMBERS:
+n_rows = 19580947
+n_tickers = 7227
+n_dates = 6474
+median_names_per_day = 3610.000000
+filter_drop_pct = 0.243361
+date_balanced_ratio = 14.584211
+row_balanced_ratio = 1.006309
+PRE-DECLARED CRITERION: Document universe metrics and confirm row-balanced ratio < date-balanced ratio (INFO)
+STATUS: INFO

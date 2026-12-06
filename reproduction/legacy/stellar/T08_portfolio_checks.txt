@@ -1,0 +1,29 @@
+TEST: T08 portfolio_checks
+UNIVERSE: stellar
+COMMAND: python -m src.audits.T08_portfolio_checks --universe stellar
+STARTED: 2026-11-10T00:53:19.939175+00:00 / FINISHED: 2026-11-10T00:55:15.359753+00:00 / RUNTIME: 115.42s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=d65dd7d64c3171ad  git_commit=27ac628d77ebb2ad
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify portfolio weight normalization constraints and numerical precision of Sharpe calculation.
+-----------------------------------------------------------------------
+Portfolio Constraints & Implementation Verification:
+Universe: stellar (19,580,947 positions evaluated)
+
+Portfolio Constraint Checks:
+- Maximum Absolute Daily Weight Sum (Dollar Neutrality): 4.08e-02 (expected <= 1e-6)
+- Maximum Daily Gross Leverage: 1.000000 (expected <= 1.0)
+- Maximum Single-Position Absolute Weight: 0.050000 (cap: 0.05)
+
+Sharpe Implementation Numerical Equivalence:
+- Full-Sample Sharpe (Pandas groupby): -0.467352
+- Full-Sample Sharpe (Pure NumPy Vectorized): -0.467352
+- Absolute Difference: 7.59e-08 (Criterion: <= 1e-10)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+max_daily_weight_sum = 0.040833
+max_daily_gross_exposure = 1.000000
+max_weight_cap = 0.05000000074505806
+sharpe_impl_diff = 0.000000
+PRE-DECLARED CRITERION: Daily sum ~0, gross <= 1.0, cap <= 0.05, and Sharpe implementation diff <= 1e-10
+STATUS: FAIL

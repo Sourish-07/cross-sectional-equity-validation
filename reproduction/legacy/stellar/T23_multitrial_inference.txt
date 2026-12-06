@@ -1,0 +1,63 @@
+TEST: T23 multitrial_inference
+UNIVERSE: stellar
+COMMAND: python -m src.multitrial.T23_multitrial_inference --universe stellar
+STARTED: 2026-11-02T17:20:49.504173+00:00 / FINISHED: 2026-11-02T17:20:50.023673+00:00 / RUNTIME: 0.52s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=585fd153e9347a91  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate PBO statistical uncertainty under combinatorial block dependence.
+-----------------------------------------------------------------------
+Multi-Trial PBO Statistical Inference & Uncertainty Audit:
+Universe: stellar
+
+CRITICAL DEPENDENCE WARNING:
+The 45 combinatorial CPCV splits share underlying blocks (each block is held out in exactly 9 splits).
+Standard i.i.d. inference (e.g. Clopper-Pearson, naive permutation) treats the 45 splits as independent,
+severely understating true uncertainty and yielding anti-conservative p-values and confidence intervals.
+The delete-one-block jackknife accounts for the 10-block partition structure.
+
+--- Grid Size N=7 (M=7 trials, 45 splits) ---
+- Observed PBO: 0.1111 (5/45)
+- Permutation Test p-value: 0.0000 [Anti-conservative, ignores block overlap]
+- Naive 95% Clopper-Pearson Binomial CI: [0.0371, 0.2405] [Anti-conservative]
+- Delete-One-Block Jackknife SE: 0.0645
+- Delete-One-Block Jackknife 95% CI: [0.0000, 0.2376] [Block-dependence aware]
+- Rule-of-Three Upper Bound (if PBO=0): N/A (PBO > 0)
+
+--- Grid Size N=15 (M=15 trials, 45 splits) ---
+- Observed PBO: 0.0222 (1/45)
+- Permutation Test p-value: 0.0000 [Anti-conservative, ignores block overlap]
+- Naive 95% Clopper-Pearson Binomial CI: [0.0006, 0.1177] [Anti-conservative]
+- Delete-One-Block Jackknife SE: 0.0333
+- Delete-One-Block Jackknife 95% CI: [0.0000, 0.0876] [Block-dependence aware]
+- Rule-of-Three Upper Bound (if PBO=0): N/A (PBO > 0)
+
+--- Grid Size N=30 (M=30 trials, 45 splits) ---
+- Observed PBO: 0.1333 (6/45)
+- Permutation Test p-value: 0.0000 [Anti-conservative, ignores block overlap]
+- Naive 95% Clopper-Pearson Binomial CI: [0.0505, 0.2679] [Anti-conservative]
+- Delete-One-Block Jackknife SE: 0.1041
+- Delete-One-Block Jackknife 95% CI: [0.0000, 0.3373] [Block-dependence aware]
+- Rule-of-Three Upper Bound (if PBO=0): N/A (PBO > 0)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+pbo_n7 = 0.111111
+jack_se_n7 = 0.064550
+jack_ci_lower_n7 = 0.000000
+jack_ci_upper_n7 = 0.237629
+cp_ci_lower_n7 = 0.037077
+cp_ci_upper_n7 = 0.240536
+pbo_n15 = 0.022222
+jack_se_n15 = 0.033333
+jack_ci_lower_n15 = 0.000000
+jack_ci_upper_n15 = 0.087556
+cp_ci_lower_n15 = 0.000562
+cp_ci_upper_n15 = 0.117704
+pbo_n30 = 0.133333
+jack_se_n30 = 0.104083
+jack_ci_lower_n30 = 0.000000
+jack_ci_upper_n30 = 0.337337
+cp_ci_lower_n30 = 0.050542
+cp_ci_upper_n30 = 0.267925
+PRE-DECLARED CRITERION: Document permutation, jackknife, and binomial confidence intervals (INFO)
+STATUS: INFO

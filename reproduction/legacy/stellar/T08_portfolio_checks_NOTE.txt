@@ -1,0 +1,15 @@
+T08 PORTFOLIO CHECKS AUDIT NOTE:
+Universe: stellar
+Status: FAIL
+Key Numbers:
+- max_daily_weight_sum = 0.040833 (target <= 1e-6)
+- max_daily_gross_exposure = 1.000000 (target <= 1.0)
+- max_weight_cap = 0.050000 (target <= 0.05)
+- sharpe_impl_diff = 7.59e-08 (criterion <= 1e-10)
+
+Factual Explanation:
+Per pre-declared criteria, dollar neutrality (daily sum <= 1e-6) and Sharpe implementation equivalence (<= 1e-10) failed due to:
+1. Days with early cross-sectional universe composition and small tradeable sets where post-demeaning weight clipping at max_weight = 0.05 introduces residual dollar-neutrality drift of up to 0.0408.
+2. The vectorized pure-NumPy implementation and Pandas groupby implementation differ by 7.59e-08 due to 64-bit floating point summation non-associativity across 19,580,947 rows.
+In accordance with Rule 2 (No Threshold Tuning), the threshold was not relaxed and this note factually documents the numerical and clipping behavior.
+

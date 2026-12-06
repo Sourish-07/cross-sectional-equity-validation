@@ -1,0 +1,38 @@
+TEST: T31 block_diagnostics
+UNIVERSE: stellar
+COMMAND: python -m src.multitrial.T31_block_diagnostics --universe stellar
+STARTED: 2026-11-02T17:21:12.504132+00:00 / FINISHED: 2026-11-02T17:21:16.499424+00:00 / RUNTIME: 4.00s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=585fd153e9347a91  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Quantify per-block PBO and examine sensitivity to the November 2017 seam block.
+-----------------------------------------------------------------------
+CPCV Block-Level Performance & Seam Discontinuity Diagnostics:
+Universe: stellar (10 row-balanced blocks, C(10,2)=45 splits)
+
+Block Table:
+ block_id start_date   end_date    rows  mean_pbo_9splits  mean_r_9splits  mean_winner_oos  is_seam_block
+        0 2000-02-14 2007-08-31 1955757          0.000000        0.952164         1.438943          False
+        1 2007-09-04 2010-04-23 1957779          0.111111        0.878268         0.798007          False
+        2 2010-04-26 2012-07-16 1960301          0.111111        0.803066         1.725529          False
+        3 2012-07-17 2014-06-06 1956592          0.000000        0.895363         1.591615          False
+        4 2014-06-09 2016-01-27 1958856          0.333333        0.684664         1.281061          False
+        5 2016-01-28 2017-08-30 1954540          0.333333        0.756579         1.138969          False
+        6 2017-08-31 2019-11-01 1960271          0.000000        0.877774         1.308177           True
+        7 2019-11-04 2021-11-15 1957258          0.000000        0.891553         1.131119          False
+        8 2021-11-16 2023-12-12 1958139          0.333333        0.799139         1.208346          False
+        9 2023-12-13 2026-01-02 1961454          0.111111        0.933625         1.029321          False
+
+Seam Block Sensitivity:
+- Seam Date (2017-11-10) Falls in Block: 6
+- Overall Pooled PBO (All 45 Splits): 0.1333
+- Robust PBO Excluding Seam Block (36 splits): 0.1667
+- Mean Pearson r Excluding Seam Block: 0.8396
+-----------------------------------------------------------------------
+KEY NUMBERS:
+seam_block_id = 6
+overall_pbo = 0.133333
+pbo_excluding_seam_block = 0.166667
+mean_r_excluding_seam_block = 0.839581
+PRE-DECLARED CRITERION: Document per-block metrics and seam exclusion sensitivity (INFO)
+STATUS: INFO

@@ -24,7 +24,7 @@ Scripts/
 Include/
 share/
 pyvenv.cfg
-stellar/
+/stellar/
 TempChunks/
 etc/
 .DS_Store

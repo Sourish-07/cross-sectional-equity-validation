@@ -1,0 +1,20 @@
+TEST: B05 is_slice_runs
+UNIVERSE: stellar
+COMMAND: python -m src.audits.B05_is_slice_runs --universe stellar
+STARTED: 2026-11-02T17:21:27.420415+00:00 / FINISHED: 2026-11-02T20:37:41.561979+00:00 / RUNTIME: 11774.14s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=585fd153e9347a91  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Run N=7 combinatorial grid under varying IS holdout slice lengths (10%, 40%).
+-----------------------------------------------------------------------
+B05 IS Holdout Slice Sensitivity Runs (N=7):
+Completed runs for fractions: [0.1, 0.4]
+Directories:
+- is=10%: data\stellar\processed\multi_trial_summaries_n7_is10 (45 splits)
+- is=40%: data\stellar\processed\multi_trial_summaries_n7_is40 (45 splits)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+splits_is_10 = 45
+splits_is_40 = 45
+PRE-DECLARED CRITERION: Completed N=7 grid across test splits for holdout fractions 0.10 and 0.40
+STATUS: PASS

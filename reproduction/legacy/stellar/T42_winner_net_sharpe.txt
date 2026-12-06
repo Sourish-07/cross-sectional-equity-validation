@@ -1,0 +1,40 @@
+TEST: T42 winner_net_sharpe
+UNIVERSE: stellar
+COMMAND: python -m src.costs.T42_winner_net_sharpe --universe stellar
+STARTED: 2026-11-04T16:15:58.104186+00:00 / FINISHED: 2026-11-04T16:15:58.297383+00:00 / RUNTIME: 0.19s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=26c4bb4199b8b1e4  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate net transaction-cost-adjusted performance of selected IS-winners.
+-----------------------------------------------------------------------
+N=30 In-Sample Winner Out-of-Sample Net Performance:
+Universe: stellar (45 split winners evaluated)
+
+Net Sharpe Summary Table:
+Metric       | Gross OOS Sharpe | Net 5 bps Sharpe | Net 10 bps Sharpe | Net 20 bps Sharpe
+-----------------------------------------------------------------------------------------
+Mean         | +1.2651           | -0.0520         | -1.3681          | -3.9950
+Median       | +1.3480           | +0.1115         | -0.8609          | -3.0176
+25th Pct     | +1.0151           | -0.3698         | -1.6409          | -4.6741
+75th Pct     | +1.5351           | +0.4634         | -0.5734          | -2.1570
+IQR          | 0.5200           | 0.8332         | 1.0675          | 2.5171
+
+Mean Daily Winner Turnover: 0.6210
+Max Verification Discrepancy against N=30 Grid: 1.25e-07
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_winner_oos_gross = 1.265108
+mean_winner_oos_5bps = -0.051963
+mean_winner_oos_10bps = -1.368089
+mean_winner_oos_20bps = -3.994969
+median_winner_oos_gross = 1.348045
+median_winner_oos_5bps = 0.111501
+median_winner_oos_10bps = -0.860907
+median_winner_oos_20bps = -3.017550
+iqr_winner_oos_gross = 0.519983
+iqr_winner_oos_5bps = 0.833152
+iqr_winner_oos_10bps = 1.067488
+iqr_winner_oos_20bps = 2.517116
+mean_winner_turnover = 0.620965
+PRE-DECLARED CRITERION: Document IS-winner gross and net Sharpe across splits at 0, 5, 10, 20 bps (INFO)
+STATUS: INFO

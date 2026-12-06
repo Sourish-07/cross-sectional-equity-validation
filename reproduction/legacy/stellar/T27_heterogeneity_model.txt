@@ -1,0 +1,35 @@
+TEST: T27 heterogeneity_model
+UNIVERSE: stellar
+COMMAND: python -m src.multitrial.T27_heterogeneity_model --universe stellar
+STARTED: 2026-11-02T17:21:03.000268+00:00 / FINISHED: 2026-11-02T17:21:04.517379+00:00 / RUNTIME: 1.52s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=585fd153e9347a91  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate two-group mixture model accounting for family heterogeneity in PBO.
+-----------------------------------------------------------------------
+Two-Group Model Family Heterogeneity Simulation:
+Universe: stellar (200,000 Monte Carlo draws per grid size)
+
+Empirical Family Parameters (from N=30 splits):
+- Linear Family: Mean Pearson r = 0.8772, IS Dispersion SD = 0.6604
+- Tree Family:   Mean Pearson r = 0.7270, IS Dispersion SD = 0.0530
+
+Simulation Results:
+Grid Size | Composition (Lin/Tree) | Observed Pooled PBO | Predicted Mixture PBO | Difference
+N= 7      |  4 Lin /  3 Tree     | 0.1111              | 0.0468                 | 0.0643
+N=15      | 10 Lin /  5 Tree     | 0.0222              | 0.0142                 | 0.0080
+N=30      | 10 Lin / 20 Tree     | 0.1333              | 0.0197                 | 0.1136
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_r_lin = 0.877198
+mean_r_tree = 0.727048
+mean_sd_lin = 0.660419
+mean_sd_tree = 0.052961
+sim_pbo_mixture_n7 = 0.046800
+obs_pbo_n7 = 0.111111
+sim_pbo_mixture_n15 = 0.014195
+obs_pbo_n15 = 0.022222
+sim_pbo_mixture_n30 = 0.019720
+obs_pbo_n30 = 0.133333
+PRE-DECLARED CRITERION: Document two-group predicted vs observed PBO across grid sizes (INFO)
+STATUS: INFO

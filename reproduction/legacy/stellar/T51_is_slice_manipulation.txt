@@ -1,0 +1,41 @@
+TEST: T51 is_slice_manipulation
+UNIVERSE: stellar
+COMMAND: python -m src.robustness.T51_is_slice_manipulation --universe stellar
+STARTED: 2026-11-04T15:38:28.586017+00:00 / FINISHED: 2026-11-04T15:38:29.631421+00:00 / RUNTIME: 1.05s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=e4809a10176f3452  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Examine the sensitivity of rank correlation and PBO to the chronological length of the IS holdout.
+-----------------------------------------------------------------------
+In-Sample Holdout Slice Manipulation Analysis (N=7 Grid):
+Universe: stellar
+
+Varying IS Holdout Fraction:
+ holdout_frac  n_splits  observed_pbo  mean_pearson_r  median_pearson_r  mean_spearman_rho  frac_neg_r
+          0.1        45        0.1333          0.7086            0.8107             0.5608      0.0667
+          0.2        45        0.1111          0.8400            0.9429             0.7321      0.0222
+          0.4        45        0.0222          0.7905            0.9386             0.7194      0.0222
+
+Methodological Takeaway:
+Varying the length of the chronological in-sample holdout slice modulates the signal-to-noise ratio
+of in-sample configuration selection. Shorter slices (10%) carry higher estimation noise, reducing
+rank correlation with OOS performance; longer slices (40%) reduce training data available for fitting.
+-----------------------------------------------------------------------
+KEY NUMBERS:
+pbo_is_10 = 0.133333
+mean_r_is_10 = 0.708550
+median_r_is_10 = 0.810709
+mean_rho_is_10 = 0.560779
+frac_neg_r_is_10 = 0.066667
+pbo_is_20 = 0.111111
+mean_r_is_20 = 0.839954
+median_r_is_20 = 0.942888
+mean_rho_is_20 = 0.732121
+frac_neg_r_is_20 = 0.022222
+pbo_is_40 = 0.022222
+mean_r_is_40 = 0.790525
+median_r_is_40 = 0.938624
+mean_rho_is_40 = 0.719380
+frac_neg_r_is_40 = 0.022222
+PRE-DECLARED CRITERION: Document PBO, Pearson r (mean/median), Spearman rho, and neg-r share across {0.10, 0.20, 0.40} (INFO)
+STATUS: INFO

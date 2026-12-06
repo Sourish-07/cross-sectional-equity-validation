@@ -12,6 +12,8 @@ python -m reproduction.verify_archive path/to/downloaded/zips
 
 The verifier checks the outer ZIP and every payload file. Each ZIP contains an `origin-map.csv` from the original local path and SHA-256 to its canonical copy. Targets marked `branch:` refer to this checkout, `git:` to a historical tree, and `release:` to a member in this release or the [Submission 3 release](https://github.com/Sourish-07/cross-sectional-equity-validation/releases/tag/submission-3-reproduction-v1). Byte-identical copies and text copies differing only in line endings or local Windows profile paths share a target. Machine-specific profile paths were normalized in archived text when present. Extract into a separate workspace to browse the archived directory layout.
 
+Use the [file index](stellar-archive-index.csv) to look up published paths without downloading the ZIPs. The [two-universe results index](../data/README.md) links the current checkout's saved grids, reports, and figures.
+
 | Asset | Original locations and contents |
 | --- | --- |
 | `stellar-experiments.zip` | `Output/` experiment runs, including alternate rank analyses, M4 and M5 score and policy tables, PMLB pilot and sensitivity records, and regional walk-forward replays |

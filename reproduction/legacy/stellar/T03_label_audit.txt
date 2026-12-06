@@ -1,0 +1,29 @@
+TEST: T03 label_audit
+UNIVERSE: stellar
+COMMAND: python -m src.audits.T03_label_audit --universe stellar
+STARTED: 2026-11-02T03:20:56.244302+00:00 / FINISHED: 2026-11-02T03:21:15.500314+00:00 / RUNTIME: 19.26s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=bda0057babc62ca9  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify forward return alignment and quantify calendar gap distributions.
+-----------------------------------------------------------------------
+Forward-Label Calendar Gap Distribution:
+Universe: stellar (19,580,947 total rows, 19,573,720 valid consecutive observations)
+
+Calendar Day Gap to Next Observation:
+- 1 Day (Consecutive Trading Day): 77.97%
+- 2-3 Days (Standard Weekend): 18.73%
+- 4-7 Days (Long Weekend / Holiday): 3.12%
+- >7 Days (Extended Discontinuity / Halt): 0.19%
+
+Summary:
+The feature pipeline strictly enforces next snapshot-wide trading day alignment.
+Extended gaps (>7 days) are cleanly excluded from forward-return label conditioning.
+-----------------------------------------------------------------------
+KEY NUMBERS:
+share_gap_1day = 0.779654
+share_gap_weekend = 0.187269
+share_gap_4_to_7days = 0.031173
+share_gap_gt_7days = 0.001904
+PRE-DECLARED CRITERION: Audit calendar day gaps and confirm adjacent trading day alignment (INFO)
+STATUS: INFO

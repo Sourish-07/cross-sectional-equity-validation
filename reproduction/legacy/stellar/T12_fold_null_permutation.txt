@@ -1,0 +1,40 @@
+TEST: T12 fold_null_permutation
+UNIVERSE: stellar
+COMMAND: python -m src.foldscore.T12_fold_null_permutation --universe stellar
+STARTED: 2026-11-02T04:08:21.843059+00:00 / FINISHED: 2026-11-02T04:09:30.615016+00:00 / RUNTIME: 68.77s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=87f16472059440c8  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Evaluate fold score against a date-permutation null distribution.
+-----------------------------------------------------------------------
+Fold Score Permutation Null Distribution:
+Universe: stellar (2,000 date-shuffled permutations)
+
+CRITICAL METHODOLOGICAL CAVEAT:
+Permuting daily returns across dates completely destroys temporal serial dependence,
+volatility clustering, and regime shifts. This null tests only whether the observed score
+differs from an exchangeable-date reference, NOT whether it reflects model skill.
+
+Results:
+Observed Fold Score: 0.9000
+Observed IS/OOS Correlation: -0.5671
+
+Permutation Null Statistics:
+- Mean Null Score: 0.8634
+- Quantiles: p05=0.7000, p50=0.9000, p95=1.0000
+- Mean Null Correlation: -0.8359
+- P(null >= obs): 0.5905
+- P(null <= obs): 0.8815
+-----------------------------------------------------------------------
+KEY NUMBERS:
+observed_fold_score = 0.900000
+observed_corr = -0.567096
+null_mean_score = 0.863350
+null_p05 = 0.700000
+null_p50 = 0.900000
+null_p95 = 1.000000
+p_val_ge_obs = 0.590500
+p_val_le_obs = 0.881500
+null_mean_corr = -0.835887
+PRE-DECLARED CRITERION: Compute null statistics and document that permutation destroys serial dependence (INFO)
+STATUS: INFO

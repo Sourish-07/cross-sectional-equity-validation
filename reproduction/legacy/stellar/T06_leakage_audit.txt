@@ -1,0 +1,25 @@
+TEST: T06 leakage_audit
+UNIVERSE: stellar
+COMMAND: python -m src.audits.T06_leakage_audit --universe stellar
+STARTED: 2026-11-02T03:25:22.992271+00:00 / FINISHED: 2026-11-02T03:25:32.607092+00:00 / RUNTIME: 9.61s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=9407ba9a50aeffdd  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Verify zero lookahead or label leakage via feature inspection and shuffled-target controls.
+-----------------------------------------------------------------------
+Information Leakage Audit Report:
+Universe: stellar
+Tested Feature Columns: ['mom_5_z', 'mom_5_rank', 'mr_5_z', 'mr_5_rank', 'vol_20_z', 'vol_20_rank', 'rel_volume_z', 'rel_volume_rank']
+Forbidden Columns Checked: ['close', 'date', 'dollar_vol', 'high', 'liquidity', 'low', 'open', 'ret', 'ret_fwd', 'segment', 'source', 'target', 'ticker', 'volume']
+Forbidden Columns Present in X: None (PASSED)
+
+Shuffled-Label AUC Test (within-date label permutation, 5 folds):
+Per-Fold AUCs: [0.4994, 0.5006, 0.5013, 0.501, 0.4984]
+Mean Shuffled AUC: 0.5001 (Pre-declared tolerance: 0.50 +/- 0.01)
+-----------------------------------------------------------------------
+KEY NUMBERS:
+forbidden_cols_count = 0
+mean_shuffled_auc = 0.500148
+shuffled_auc_dev = 0.000148
+PRE-DECLARED CRITERION: Zero forbidden columns AND shuffled mean AUC in 0.50 +/- 0.01
+STATUS: PASS

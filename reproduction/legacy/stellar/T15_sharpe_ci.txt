@@ -1,0 +1,37 @@
+TEST: T15 sharpe_ci
+UNIVERSE: stellar
+COMMAND: python -m src.foldscore.T15_sharpe_ci --universe stellar
+STARTED: 2026-11-02T04:15:43.947713+00:00 / FINISHED: 2026-11-02T04:17:06.819745+00:00 / RUNTIME: 82.87s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=ca949ba530ca7613  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Estimate full-sample gross Sharpe ratio and dependence-aware bootstrap confidence intervals.
+-----------------------------------------------------------------------
+Full-Sample Gross Performance & Bootstrap Inference:
+Universe: stellar (6,474 trading days)
+
+Gross Portfolio Metrics:
+Annualized Sharpe Ratio: -0.4674
+Mean Daily Return: -0.000193 (-4.87% annualized)
+Daily Return Volatility: 0.006566 (10.42% annualized)
+
+Bootstrap 95% Confidence Intervals (N=2,000 resamples):
+- Stationary Bootstrap (mean block 21 days): [-0.8242, -0.0984]
+- Moving Block Bootstrap (fixed block 21 days): [-0.8088, -0.0752]
+
+Note on Fold Score CI:
+A bootstrap CI of the fold score itself is labelled UNINFORMATIVE because the fold score
+measures the partition complement algebra across folds; resampling dates destroys or distorts
+the fold boundaries and their exact complements.
+-----------------------------------------------------------------------
+KEY NUMBERS:
+full_sample_sharpe = -0.467352
+mean_daily_return = -0.000193
+daily_volatility = 0.006566
+n_trading_days = 6474
+sb_ci_lower_95 = -0.824245
+sb_ci_upper_95 = -0.098352
+mbb_ci_lower_95 = -0.808783
+mbb_ci_upper_95 = -0.075226
+PRE-DECLARED CRITERION: Document point estimates and stationary/moving block bootstrap CIs (INFO)
+STATUS: INFO

@@ -1,0 +1,26 @@
+TEST: B02 single_model_run
+UNIVERSE: stellar
+COMMAND: python -m src.audits.B02_single_model_run --universe stellar
+STARTED: 2026-11-02T04:26:25.586532+00:00 / FINISHED: 2026-11-02T04:26:26.490182+00:00 / RUNTIME: 0.90s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=c335988c07e01fe3  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Adopt or compute 20-fold out-of-fold single-model predictions and per-fold performance.
+-----------------------------------------------------------------------
+B02 Single-Model Adoption Verified:
+Candidate Predictions: data\stellar\processed\predictions.parquet
+Status: Adopted existing 20-fold OOF predictions.
+Verification Details: Full universe predictions match 20-fold CV metadata (19,580,947 rows, 0 NaNs).
+Max Absolute Difference across test folds: 0.00e+00
+
+20-Fold Summary:
+Mean AUC: 0.5052
+Mean OOS Sharpe: 0.0197
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_auc = 0.505200
+mean_oos_sharpe = 0.019659
+max_diff_test_folds = 0.000000
+adopted = 1
+PRE-DECLARED CRITERION: OOF predictions match specification within 1e-9 across folds, mean AUC > 0.50
+STATUS: PASS

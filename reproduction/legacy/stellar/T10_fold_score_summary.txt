@@ -1,0 +1,51 @@
+TEST: T10 fold_score_summary
+UNIVERSE: stellar
+COMMAND: python -m src.foldscore.T10_fold_score_summary --universe stellar
+STARTED: 2026-11-02T04:05:16.174540+00:00 / FINISHED: 2026-11-02T04:06:44.759274+00:00 / RUNTIME: 88.58s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=136894129efad6e9  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Report 20-fold out-of-fold single-model performance, complement fold score, and IS/OOS correlation.
+-----------------------------------------------------------------------
+Fold-Based Score Summary ("Single-Model PBO"):
+Universe: stellar (20 row-balanced folds, 35-day embargo)
+
+20-Fold Performance Table:
+ fold  train_days  test_days      auc  is_sharpe  oos_sharpe
+    1        4924       1526 0.499310  -0.207040   -1.038447
+    2        6054        372 0.506336  -0.519823    1.567523
+    3        6091        336 0.502404  -0.475719   -0.696308
+    4        6097        329 0.513695  -0.387197   -1.567312
+    5        6135        291 0.517668  -0.490169    0.960938
+    6        6154        271 0.516987  -0.525908    1.236448
+    7        6172        253 0.511416  -0.443493   -2.100654
+    8        6204        222 0.511097  -0.488362    0.637439
+    9        6215        210 0.513662  -0.503783    0.865772
+   10        6224        203 0.508993  -0.516615    2.114582
+   11        6217        212 0.509692  -0.461779   -1.490030
+   12        6242        184 0.525944  -0.471854    1.855848
+   13        6179        245 0.508469  -0.484998   -0.192885
+   14        6155        271 0.513962  -0.496657    0.195163
+   15        6161        264 0.500569  -0.399411   -1.261956
+   16        6176        249 0.519408  -0.445477   -0.874932
+   17        6169        257 0.498047  -0.485244   -0.214124
+   18        6163        264 0.507889  -0.450750   -0.698043
+   19        6167        261 0.516565  -0.493053    1.041602
+   20        6197        254 0.519237  -0.491776    0.052575
+
+Summary Statistics:
+Mean IS Sharpe: -0.4620 (std: 0.0683)
+Mean OOS Sharpe: 0.0197 (std: 1.1975)
+Mean Fold AUC: 0.5111
+
+Observed Fold-Complement Score: 0.9000
+Correlation between IS and OOS Sharpe: -0.5671
+-----------------------------------------------------------------------
+KEY NUMBERS:
+fold_score = 0.900000
+corr_is_oos = -0.567096
+mean_is_sharpe = -0.461955
+mean_oos_sharpe = 0.019660
+mean_auc = 0.511068
+PRE-DECLARED CRITERION: Document 20-fold metrics, fold score, and correlation (INFO)
+STATUS: INFO

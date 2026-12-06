@@ -1,0 +1,22 @@
+TEST: B03 multitrial_run
+UNIVERSE: stellar
+COMMAND: python -m src.audits.B03_multitrial_run --universe stellar
+STARTED: 2026-11-02T14:42:03.478713+00:00 / FINISHED: 2026-11-02T17:20:30.242136+00:00 / RUNTIME: 9506.76s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=585fd153e9347a91  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Adopt or resume 45-split x 30-trial combinatorial cross-validation grid.
+-----------------------------------------------------------------------
+B03 Multi-Trial N=30 Status:
+Directory: data\stellar\processed\multi_trial_summaries_n30
+Initial State: Found 20 valid 30-trial combo files out of 45.
+Final State:
+Completed Combos: 45 of 45
+Total Evaluation Rows: 1350
+-----------------------------------------------------------------------
+KEY NUMBERS:
+completed_splits = 45
+total_trial_rows = 1350
+is_complete_45 = 1
+PRE-DECLARED CRITERION: 45 splits x 30 trials = 1,350 total rows without NaNs
+STATUS: PASS

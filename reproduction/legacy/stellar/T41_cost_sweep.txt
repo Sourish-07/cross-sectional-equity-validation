@@ -1,0 +1,36 @@
+TEST: T41 cost_sweep
+UNIVERSE: stellar
+COMMAND: python -m src.costs.T41_cost_sweep --universe stellar
+STARTED: 2026-11-02T04:19:49.075932+00:00 / FINISHED: 2026-11-02T04:22:49.659157+00:00 / RUNTIME: 180.58s
+SEED: 20261101
+INPUT HASHES: raw_snapshot=742c150f46ef0e09  features=14d25e9d60d44cc7  code=c335988c07e01fe3  git_commit=7cba5dfe6d89eb9c
+PACKAGES: python=3.13.6, numpy=2.4.0, pandas=2.3.3, scipy=1.16.3, scikit-learn=1.8.0, pyarrow=22.0.0
+PURPOSE: Estimate baseline net Sharpe under 0, 5, 10, 20 bps transaction costs with bootstrap CIs.
+-----------------------------------------------------------------------
+Baseline Model Transaction Cost Sweep:
+Universe: stellar (6,474 trading days)
+Mean Daily Corrected Turnover: 0.4535
+
+Net Performance Table:
+Cost (bps) | Net Sharpe | 95% Stationary-Bootstrap CI | Annualized Return | Annualized Vol
+ 0 bps     |    -0.4674 | [-0.8242, -0.0984]           |  -4.87%            |  10.42%
+ 5 bps     |    -1.0155 | [-1.3700, -0.6367]           | -10.59%            |  10.42%
+10 bps     |    -1.5634 | [-1.9635, -1.2138]           | -16.30%            |  10.43%
+20 bps     |    -2.6575 | [-3.1136, -2.2335]           | -27.73%            |  10.43%
+-----------------------------------------------------------------------
+KEY NUMBERS:
+mean_daily_turnover = 0.453472
+sharpe_0bps = -0.467352
+ci_lower_0bps = -0.824245
+ci_upper_0bps = -0.098352
+sharpe_5bps = -1.015494
+ci_lower_5bps = -1.370003
+ci_upper_5bps = -0.636713
+sharpe_10bps = -1.563392
+ci_lower_10bps = -1.963478
+ci_upper_10bps = -1.213846
+sharpe_20bps = -2.657538
+ci_lower_20bps = -3.113587
+ci_upper_20bps = -2.233541
+PRE-DECLARED CRITERION: Document net Sharpe and stationary bootstrap CIs across cost levels (INFO)
+STATUS: INFO

@@ -44,6 +44,8 @@ The original [preprint tree](https://github.com/Sourish-07/cross-sectional-equit
 
 ## Publication checks
 
+The [follow-up preservation audit](preservation-audit.md) maps the later prediction-column release, independently replayed portfolio weight diagnostics, execution logs, and the market-source inventory.
+
 The [two-universe results index](../data/README.md) links the 455 saved grid and split Parquets and the ETF predictions in the branch tree. The full-stock predictions are in the release asset because that file exceeds GitHub's ordinary Git file limit. The archive bundles and their member checksums were validated after downloading them from GitHub.
 
 The Submission 3 build directories were also checked for distinct saved CSV, Parquet, JSON and PNG results. Of the evidence and verification paths inspected, 439 were byte-identical to material already in the branch or release. Four differed. Three were intermediate evidence manifests for older builds, and the fourth was an independent UCR refit summary with matching result records and different measured runtimes. The archived manuscript remains the exact current Submission 3 version.

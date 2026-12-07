@@ -28,6 +28,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "Output" / "reproduced-submission-3")
     parser.add_argument("--assets", type=Path, help="Also verify the release ZIPs in this directory")
+    parser.add_argument("--historical-predictions", type=Path,
+                        help="Also verify the historical prediction-columns ZIP")
     parser.add_argument("--check-figures", action="store_true",
                         help="Compare regenerated figure PDFs, ignoring creation timestamps")
     args = parser.parse_args()
@@ -41,6 +43,11 @@ def main() -> None:
         for name, item in assets.items():
             if digest(args.assets / name) != item["sha256"]:
                 raise ValueError(f"Release checksum mismatch: {name}")
+    if args.historical_predictions:
+        release = json.loads((REPRODUCTION / "historical-predictions-release.json").read_bytes())
+        if digest(args.historical_predictions) != release["sha256"]:
+            raise ValueError("Historical prediction release checksum mismatch")
+        print("Historical prediction archive verified.")
 
     build(evidence, args.output)
     generated = json.loads((args.output / "evidence_manifest.json").read_bytes())

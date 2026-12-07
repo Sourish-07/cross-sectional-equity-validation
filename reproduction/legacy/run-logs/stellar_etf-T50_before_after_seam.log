@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo-root>\src\robustness\T50_before_after_seam.py", line 119, in <module>
+    run_t50(args.universe)
+    ~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo-root>\src\robustness\T50_before_after_seam.py", line 76, in run_t50
+    Multi-Trial PBO (N=7)                | {pre_pbo_n7:.4f}            | {0.200 if universe == 'etf' else 'TBD':.4s}               | Collapses dramatically towards low overfitting
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unknown format code 's' for object of type 'float'

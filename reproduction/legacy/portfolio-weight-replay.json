@@ -1,0 +1,28 @@
+{
+  "stellar": {
+    "source_sha256": "67490d67acdf41b6f4b6694eed0f69a7beac3da6e22451f46ea72271cdf885c7",
+    "rows": 19580947,
+    "trading_dates": 6474,
+    "dates_with_clipping": 23,
+    "max_abs_daily_net": 0.040833257138729095,
+    "worst_date": "2003-06-20",
+    "unclipped_net_on_worst_date": 3.6954879760742188e-06,
+    "clipped_positions_on_worst_date": 1,
+    "max_gross": 1.0000001192092896,
+    "max_position": 0.05000000074505806,
+    "meets_t08_neutrality_threshold": false
+  },
+  "etf": {
+    "source_sha256": "193bdc832fe4942ddce4f1723e570eb3873465f33f4de95a893d98b7743ba383",
+    "rows": 3126918,
+    "trading_dates": 3709,
+    "dates_with_clipping": 0,
+    "max_abs_daily_net": 5.427282303571701e-06,
+    "worst_date": "2019-02-19",
+    "unclipped_net_on_worst_date": -5.420297384262085e-06,
+    "clipped_positions_on_worst_date": 0,
+    "max_gross": 1.0000001192092896,
+    "max_position": 0.038067031651735306,
+    "meets_t08_neutrality_threshold": false
+  }
+}

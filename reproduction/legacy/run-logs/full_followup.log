@@ -1,0 +1,248 @@
+
+START ['<repo-root>\\Scripts\\python.exe', '-u', '<repo-root>\\src\\fold_null_stream_research.py', '<repo-root>\\reruns\\full_v2\\data\\processed\\features.parquet', '<repo-root>\\reruns\\full_v2\\cv_stream_work', '<repo-root>\\reruns\\full_v2\\results', '--pbo-output', '<repo-root>\\reruns\\full_v2\\data\\processed\\pbo_results.parquet']
+{'folds': 20, 'days': 6474, 'observed_pbo': np.float64(0.9), 'observed_corr': np.float64(-0.5670963904581516), 'null_pbo_mean': np.float64(0.8637500000000001), 'null_corr_mean': np.float64(-0.8396635581331089), 'p_null_ge_obs': np.float64(0.6035), 'p_null_le_obs': np.float64(0.895)}
+Reference permutes days and does not preserve serial dependence.
+EXIT 0
+
+START ['<repo-root>\\Scripts\\python.exe', '-u', '<repo-root>\\src\\run_multi_trial_stream_research.py', '<repo-root>\\reruns\\full_v2\\data\\processed\\features.parquet', '<repo-root>\\reruns\\full_v2\\cv_stream_work', '<repo-root>\\reruns\\full_v2\\data\\processed\\multi_trial_summaries_n30']
+Split 0: fit 12,375,106, IS 3,120,457, OOS 3,913,536
+  sgd_alpha_1e-05: IS 1.080, OOS 1.147
+  sgd_alpha_0.0001: IS 2.369, OOS 1.563
+  sgd_alpha_0.001: IS 1.637, OOS 1.144
+  sgd_alpha_0.01: IS 1.079, OOS 0.776
+<repo-root>\Lib\site-packages\joblib\externals\loky\backend\context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "<repo-root>\Lib\site-packages\joblib\externals\loky\backend\context.py", line 247, in _count_physical_cores
+    cpu_count_physical = _count_physical_cores_win32()
+  File "<repo-root>\Lib\site-packages\joblib\externals\loky\backend\context.py", line 299, in _count_physical_cores_win32
+    cpu_info = subprocess.run(
+        "wmic CPU Get NumberOfCores /Format:csv".split(),
+        capture_output=True,
+        text=True,
+    )
+  File "<local-profile>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-profile>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-profile>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+  hgb_depth_3_iter_50: IS 0.347, OOS -0.033
+  hgb_depth_5_iter_50: IS 0.451, OOS 0.085
+  hgb_depth_3_iter_100: IS 0.347, OOS -0.033
+  sgd_alpha_1e-06: IS 0.144, OOS -0.298
+  sgd_alpha_3e-05: IS 1.665, OOS 1.391
+  sgd_alpha_0.0003: IS 2.206, OOS 1.102
+  sgd_alpha_0.003: IS 1.337, OOS 1.101
+  sgd_alpha_0.03: IS 0.747, OOS 0.429
+  sgd_alpha_0.1: IS 0.596, OOS 0.280
+  hgb_depth_2_iter_50: IS 0.340, OOS -0.035
+  hgb_depth_4_iter_50: IS 0.416, OOS 0.089
+  hgb_depth_6_iter_50: IS 0.438, OOS 0.057
+  hgb_depth_3_iter_25: IS 0.327, OOS -0.055
+  hgb_depth_3_iter_75: IS 0.347, OOS -0.033
+  hgb_depth_3_iter_150: IS 0.347, OOS -0.033
+  hgb_depth_5_iter_25: IS 0.499, OOS -0.073
+  hgb_depth_5_iter_75: IS 0.443, OOS 0.123
+  hgb_depth_5_iter_100: IS 0.427, OOS 0.167
+  hgb_depth_2_iter_100: IS 0.399, OOS -0.040
+  hgb_depth_4_iter_100: IS 0.420, OOS 0.131
+  hgb_depth_6_iter_100: IS 0.441, OOS 0.060
+  hgb_depth_2_iter_25: IS 0.267, OOS -0.162
+  hgb_depth_4_iter_25: IS 0.390, OOS -0.043
+  hgb_depth_6_iter_25: IS 0.451, OOS -0.054
+  hgb_depth_4_iter_75: IS 0.420, OOS 0.131
+  hgb_depth_6_iter_150: IS 0.441, OOS 0.060
+Saved <repo-root>\reruns\full_v2\data\processed\multi_trial_summaries_n30\combo_000.parquet
+Split 1: fit 12,251,549, IS 3,087,201, OOS 3,916,058
+  sgd_alpha_1e-05: IS -0.482, OOS -1.553
+  sgd_alpha_0.0001: IS 0.080, OOS -0.873
+  sgd_alpha_0.001: IS 1.359, OOS 0.319
+  sgd_alpha_0.01: IS 1.007, OOS 1.151
+  hgb_depth_3_iter_50: IS 0.687, OOS 0.652
+  hgb_depth_5_iter_50: IS 0.731, OOS 0.709
+  hgb_depth_3_iter_100: IS 0.687, OOS 0.652
+  sgd_alpha_1e-06: IS -1.053, OOS -2.475
+  sgd_alpha_3e-05: IS -0.235, OOS -1.080
+  sgd_alpha_0.0003: IS 0.701, OOS -0.611
+  sgd_alpha_0.003: IS 1.447, OOS 1.273
+  sgd_alpha_0.03: IS 0.687, OOS 0.822
+  sgd_alpha_0.1: IS 0.537, OOS 0.645
+  hgb_depth_2_iter_50: IS 0.632, OOS 0.621
+  hgb_depth_4_iter_50: IS 0.765, OOS 0.745
+  hgb_depth_6_iter_50: IS 0.719, OOS 0.855
+  hgb_depth_3_iter_25: IS 0.646, OOS 0.623
+  hgb_depth_3_iter_75: IS 0.687, OOS 0.652
+  hgb_depth_3_iter_150: IS 0.687, OOS 0.652
+  hgb_depth_5_iter_25: IS 0.726, OOS 0.676
+  hgb_depth_5_iter_75: IS 0.731, OOS 0.709
+  hgb_depth_5_iter_100: IS 0.731, OOS 0.709
+  hgb_depth_2_iter_100: IS 0.677, OOS 0.620
+  hgb_depth_4_iter_100: IS 0.763, OOS 0.772
+  hgb_depth_6_iter_100: IS 0.719, OOS 0.855
+  hgb_depth_2_iter_25: IS 0.483, OOS 0.544
+  hgb_depth_4_iter_25: IS 0.720, OOS 0.687
+  hgb_depth_6_iter_25: IS 0.716, OOS 0.805
+  hgb_depth_4_iter_75: IS 0.763, OOS 0.772
+  hgb_depth_6_iter_150: IS 0.719, OOS 0.855
+Saved <repo-root>\reruns\full_v2\data\processed\multi_trial_summaries_n30\combo_001.parquet
+Split 2: fit 12,228,977, IS 3,083,491, OOS 3,912,349
+  sgd_alpha_1e-05: IS 0.207, OOS -1.218
+  sgd_alpha_0.0001: IS 0.629, OOS -0.091
+  sgd_alpha_0.001: IS 1.531, OOS 1.598
+  sgd_alpha_0.01: IS 1.273, OOS 1.347
+  hgb_depth_3_iter_50: IS 0.433, OOS 0.196
+  hgb_depth_5_iter_50: IS 0.449, OOS 0.199
+  hgb_depth_3_iter_100: IS 0.448, OOS 0.279
+  sgd_alpha_1e-06: IS -0.528, OOS -0.966
+  sgd_alpha_3e-05: IS -0.129, OOS -1.313
+  sgd_alpha_0.0003: IS 1.582, OOS 1.520
+  sgd_alpha_0.003: IS 1.481, OOS 1.626
+  sgd_alpha_0.03: IS 0.703, OOS 0.624
+  sgd_alpha_0.1: IS 0.499, OOS 0.406
+  hgb_depth_2_iter_50: IS 0.433, OOS 0.154
+  hgb_depth_4_iter_50: IS 0.455, OOS 0.348
+  hgb_depth_6_iter_50: IS 0.385, OOS 0.215
+  hgb_depth_3_iter_25: IS 0.382, OOS 0.101
+  hgb_depth_3_iter_75: IS 0.460, OOS 0.234
+  hgb_depth_3_iter_150: IS 0.448, OOS 0.279
+  hgb_depth_5_iter_25: IS 0.449, OOS 0.199
+  hgb_depth_5_iter_75: IS 0.449, OOS 0.199
+  hgb_depth_5_iter_100: IS 0.449, OOS 0.199
+  hgb_depth_2_iter_100: IS 0.473, OOS 0.230
+  hgb_depth_4_iter_100: IS 0.437, OOS 0.396
+  hgb_depth_6_iter_100: IS 0.385, OOS 0.215
+  hgb_depth_2_iter_25: IS 0.313, OOS 0.016
+  hgb_depth_4_iter_25: IS 0.422, OOS 0.232
+  hgb_depth_6_iter_25: IS 0.385, OOS 0.215
+  hgb_depth_4_iter_75: IS 0.437, OOS 0.396
+  hgb_depth_6_iter_150: IS 0.385, OOS 0.215
+Saved <repo-root>\reruns\full_v2\data\processed\multi_trial_summaries_n30\combo_002.parquet
+Split 3: fit 12,212,284, IS 3,076,071, OOS 3,914,613
+  sgd_alpha_1e-05: IS -0.371, OOS -0.455
+  sgd_alpha_0.0001: IS 1.294, OOS 1.308
+  sgd_alpha_0.001: IS 1.543, OOS 1.586
+  sgd_alpha_0.01: IS 1.142, OOS 1.142
+  hgb_depth_3_iter_50: IS 0.408, OOS 0.347
+  hgb_depth_5_iter_50: IS 0.389, OOS 0.415
+  hgb_depth_3_iter_100: IS 0.408, OOS 0.347
+  sgd_alpha_1e-06: IS -0.498, OOS -0.662
+  sgd_alpha_3e-05: IS 1.255, OOS 1.476
+  sgd_alpha_0.0003: IS 1.340, OOS 1.426
+  sgd_alpha_0.003: IS 1.639, OOS 1.607
+  sgd_alpha_0.03: IS 0.659, OOS 0.707
+  sgd_alpha_0.1: IS 0.506, OOS 0.592
+  hgb_depth_2_iter_50: IS 0.391, OOS 0.325
+  hgb_depth_4_iter_50: IS 0.437, OOS 0.426
+  hgb_depth_6_iter_50: IS 0.417, OOS 0.415
+  hgb_depth_3_iter_25: IS 0.335, OOS 0.291
+  hgb_depth_3_iter_75: IS 0.408, OOS 0.347
+  hgb_depth_3_iter_150: IS 0.408, OOS 0.347
+  hgb_depth_5_iter_25: IS 0.389, OOS 0.415
+  hgb_depth_5_iter_75: IS 0.389, OOS 0.415
+  hgb_depth_5_iter_100: IS 0.389, OOS 0.415
+  hgb_depth_2_iter_100: IS 0.389, OOS 0.344
+  hgb_depth_4_iter_100: IS 0.437, OOS 0.426
+  hgb_depth_6_iter_100: IS 0.417, OOS 0.415
+  hgb_depth_2_iter_25: IS 0.222, OOS 0.230
+  hgb_depth_4_iter_25: IS 0.418, OOS 0.362
+  hgb_depth_6_iter_25: IS 0.417, OOS 0.415
+  hgb_depth_4_iter_75: IS 0.437, OOS 0.426
+  hgb_depth_6_iter_150: IS 0.417, OOS 0.415
+Saved <repo-root>\reruns\full_v2\data\processed\multi_trial_summaries_n30\combo_003.parquet
+Split 4: fit 12,200,044, IS 3,076,071, OOS 3,910,297
+  sgd_alpha_1e-05: IS 0.868, OOS 1.479
+  sgd_alpha_0.0001: IS 1.554, OOS 1.800
+  sgd_alpha_0.001: IS 1.443, OOS 1.399
+  sgd_alpha_0.01: IS 0.981, OOS 0.842
+  hgb_depth_3_iter_50: IS 0.512, OOS 0.169
+  hgb_depth_5_iter_50: IS 0.495, OOS 0.340
+  hgb_depth_3_iter_100: IS 0.512, OOS 0.169
+  sgd_alpha_1e-06: IS -0.701, OOS -0.930
+  sgd_alpha_3e-05: IS 1.209, OOS 1.743
+  sgd_alpha_0.0003: IS 1.556, OOS 1.535
+  sgd_alpha_0.003: IS 1.411, OOS 1.356
+  sgd_alpha_0.03: IS 0.637, OOS 0.509
+  sgd_alpha_0.1: IS 0.528, OOS 0.437
+  hgb_depth_2_iter_50: IS 0.426, OOS 0.146
+  hgb_depth_4_iter_50: IS 0.500, OOS 0.368
+  hgb_depth_6_iter_50: IS 0.498, OOS 0.225
+  hgb_depth_3_iter_25: IS 0.447, OOS 0.165
+  hgb_depth_3_iter_75: IS 0.512, OOS 0.169
+  hgb_depth_3_iter_150: IS 0.512, OOS 0.169
+  hgb_depth_5_iter_25: IS 0.507, OOS 0.322
+  hgb_depth_5_iter_75: IS 0.495, OOS 0.340
+  hgb_depth_5_iter_100: IS 0.495, OOS 0.340
+  hgb_depth_2_iter_100: IS 0.459, OOS 0.213
+  hgb_depth_4_iter_100: IS 0.475, OOS 0.407
+  hgb_depth_6_iter_100: IS 0.498, OOS 0.225
+  hgb_depth_2_iter_25: IS 0.348, OOS 0.091
+  hgb_depth_4_iter_25: IS 0.515, OOS 0.268
+  hgb_depth_6_iter_25: IS 0.508, OOS 0.219
+  hgb_depth_4_iter_75: IS 0.475, OOS 0.407
+  hgb_depth_6_iter_150: IS 0.498, OOS 0.225
+Saved <repo-root>\reruns\full_v2\data\processed\multi_trial_summaries_n30\combo_004.parquet
+Split 5: fit 12,213,596, IS 3,076,071, OOS 3,916,028
+  sgd_alpha_1e-05: IS 1.332, OOS 1.526
+  sgd_alpha_0.0001: IS 1.516, OOS 1.564
+  sgd_alpha_0.001: IS 1.729, OOS 1.506
+  sgd_alpha_0.01: IS 1.103, OOS 1.018
+  hgb_depth_3_iter_50: IS 0.461, OOS 0.591
+  hgb_depth_5_iter_50: IS 0.512, OOS 0.715
+  hgb_depth_3_iter_100: IS 0.482, OOS 0.669
+  sgd_alpha_1e-06: IS 0.891, OOS 0.660
+  sgd_alpha_3e-05: IS 1.558, OOS 1.634
+  sgd_alpha_0.0003: IS 1.730, OOS 1.531
+  sgd_alpha_0.003: IS 1.674, OOS 1.532
+  sgd_alpha_0.03: IS 0.602, OOS 0.518
+  sgd_alpha_0.1: IS 0.460, OOS 0.385
+  hgb_depth_2_iter_50: IS 0.454, OOS 0.462
+  hgb_depth_4_iter_50: IS 0.489, OOS 0.644
+  hgb_depth_6_iter_50: IS 0.539, OOS 0.706
+  hgb_depth_3_iter_25: IS 0.391, OOS 0.417
+  hgb_depth_3_iter_75: IS 0.482, OOS 0.669
+  hgb_depth_3_iter_150: IS 0.482, OOS 0.669
+  hgb_depth_5_iter_25: IS 0.494, OOS 0.537
+  hgb_depth_5_iter_75: IS 0.512, OOS 0.715
+  hgb_depth_5_iter_100: IS 0.512, OOS 0.715
+  hgb_depth_2_iter_100: IS 0.519, OOS 0.580
+  hgb_depth_4_iter_100: IS 0.489, OOS 0.644
+  hgb_depth_6_iter_100: IS 0.539, OOS 0.706
+  hgb_depth_2_iter_25: IS 0.287, OOS 0.285
+  hgb_depth_4_iter_25: IS 0.460, OOS 0.514
+  hgb_depth_6_iter_25: IS 0.501, OOS 0.650
+  hgb_depth_4_iter_75: IS 0.489, OOS 0.644
+  hgb_depth_6_iter_150: IS 0.539, OOS 0.706
+Saved <repo-root>\reruns\full_v2\data\processed\multi_trial_summaries_n30\combo_005.parquet
+Split 6: fit 12,244,839, IS 3,083,491, OOS 3,913,015
+  sgd_alpha_1e-05: IS -0.849, OOS -1.147
+  sgd_alpha_0.0001: IS 1.079, OOS 0.933
+  sgd_alpha_0.001: IS 1.541, OOS 1.235
+  sgd_alpha_0.01: IS 1.421, OOS 1.267
+  hgb_depth_3_iter_50: IS 0.377, OOS 0.081
+  hgb_depth_5_iter_50: IS 0.418, OOS 0.119
+  hgb_depth_3_iter_100: IS 0.377, OOS 0.081
+  sgd_alpha_1e-06: IS -0.636, OOS -1.191
+  sgd_alpha_3e-05: IS 0.339, OOS 0.573
+  sgd_alpha_0.0003: IS 1.564, OOS 1.005
+  sgd_alpha_0.003: IS 1.568, OOS 1.310
+  sgd_alpha_0.03: IS 0.851, OOS 0.699
+  sgd_alpha_0.1: IS 0.407, OOS 0.125

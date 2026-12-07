@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo-root>\src\audits\B02_single_model_run.py", line 150, in <module>
+    run_b02(args.universe)
+    ~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo-root>\src\audits\B02_single_model_run.py", line 109, in run_b02
+    run_cv_streaming(features_path, preds_path, cfg["cv_work"], fold_results_path)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo-root>\src\pipeline\run_cv.py", line 164, in run_cv_streaming
+    scaler.partial_fit(x[order[b_idx]])
+                         ~~~~~^^^^^^^
+  File "<repo-root>\Lib\site-packages\numpy\_core\memmap.py", line 360, in __getitem__
+    res = super().__getitem__(index)
+IndexError: index 19580947 is out of bounds for axis 0 with size 19580947

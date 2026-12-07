@@ -32,6 +32,7 @@ The [paper directory](paper/submission-3/) includes the bibliography, figure PDF
 | [`reproduction/legacy/`](reproduction/legacy/) | Earlier backtest diagnostics and figures that provide context for the extension |
 | [Full-stock and ETF results](data/README.md) | Saved Parquet checkpoints, prediction downloads, reports, figures, and their source files |
 | [Historical research archive](reproduction/stellar-archive.md) | Full local-tree inventory, additional run outputs, older code, and upstream input locations |
+| [Publication follow-up audit](reproduction/preservation-audit.md) | Recovered prediction data, run logs, a portfolio-weight replay, and exact local-source hashes |
 | [`src/multitrial/`](src/multitrial/) | Rank certificate, split-level audit, and experiment runners |
 | [`tests/`](tests/) | Logic checks, empirical replay checks, and historical pipeline tests |
 

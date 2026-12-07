@@ -1,0 +1,30 @@
+{
+  "release": "stellar-preserved-outputs-v1",
+  "asset": "historical-prediction-columns.zip",
+  "bytes": 254536039,
+  "sha256": "d574fdfe59ff870004ac6fd79992c8b5ce9f86ba39423390f2b51b7f06d6d5ed",
+  "files": {
+    "live_oos_predictions.parquet": {
+      "rows": 8409351,
+      "columns": [
+        "date",
+        "ticker",
+        "pred"
+      ],
+      "source_sha256": "75bb7bc4af3c677eb9135211b5612c02317955adbcac2724b03ace08cd8b398b",
+      "sha256": "611050cdcf13c2872e0496fd7fa940fa45c070e9ee901934f2c6a43870ba4380",
+      "bytes": 82332652
+    },
+    "oos_predictions.parquet": {
+      "rows": 25827598,
+      "columns": [
+        "date",
+        "ticker",
+        "prediction"
+      ],
+      "source_sha256": "5bfb1f643cefb9c6a57a4c0f0f03717fc0704e9a516b55209537e5007eb74643",
+      "sha256": "c0df509def169d2a90edcc686ad9b92c66d885d651274969cc6e231f53115a77",
+      "bytes": 172202335
+    }
+  }
+}
